@@ -120,6 +120,28 @@ local S = {
         keySpeed = "None", keyMoon = "None", keyNoclip = "None",
         keyFly = "None", keyVaults = "None", keyDrop = "None",
         keyDouble = "None", keyNoclipV = "None", keyFake = "None",
+        -- A0-перенос (VDOpenSRC)
+        perfMode = false, fpsCap = "Без лимита",
+        rtxBoost = false, rtxSat = 25, rtxContrast = 12,
+        cineDof = false,
+        customFog = false, fogStart = 0, fogEnd = 800, fogColor = { 120, 160, 200 },
+        customLight = false, lightColor = { 255, 255, 255 }, lightBright = 20,
+        sunRays = false, sunRaysInt = 10,
+        skybox = "Из игры",
+        auraFx = false, auraColor = { 255, 120, 40 }, auraRate = 25, auraSize = 10,
+        genSound = false, genSoundId = "rbxassetid://124429695332529",
+        dbdSounds = false, dbdVolume = 30,
+        noBlind = false,
+        rainbowChar = false, rainbowMode = "Аура",
+        walkEmote = false,
+        blockInteract = false,
+        noLandSlow = false,
+        spearTraj = false,
+        spectators = false,
+        perk1 = "Нет", perk2 = "Нет", perk3 = "Нет",
+        hiddenMods = false, leapCd = 0, m2Cd = 0,
+        keyHeal = "None", keyTraj = "None", keyPerf = "None", keyStopAnim = "None",
+        keyHiddenLeap = "None", keyHiddenM2 = "None",
 }
 
 local function copyTable(src)
@@ -1640,7 +1662,38 @@ function pageFor(id)
         mk("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }, sf)
         mk("UIPadding", { PaddingTop = UDim.new(0, 2), PaddingBottom = UDim.new(0, 10), PaddingRight = UDim.new(0, 4), PaddingLeft = UDim.new(0, 2) }, sf)
         pages[id] = pg
-        PAGE_BUILD[id](sf)
+        -- Защита: вкладка никогда не остаётся пустой — при ошибке показываем текст
+        local ok, err = pcall(PAGE_BUILD[id], sf)
+        if not ok then
+                local box = mk("Frame", {
+                        BackgroundColor3 = Color3.fromRGB(60, 24, 28),
+                        Size = UDim2.new(1, -2, 0, 84),
+                        LayoutOrder = 9999,
+                        BorderSizePixel = 0,
+                }, sf)
+                corner(box, 12)
+                label(box, "Ошибка сборки вкладки: " .. tostring(err), 11, FONT_MED, "text", {
+                        Position = UDim2.fromOffset(10, 8),
+                        Size = UDim2.new(1, -20, 0, 60),
+                        TextWrapped = true,
+                })
+                local retry = mk("TextButton", {
+                        Text = "Повторить",
+                        Font = FONT_BOLD,
+                        TextSize = 11,
+                        TextColor3 = Color3.fromRGB(235, 240, 245),
+                        BackgroundColor3 = Color3.fromRGB(120, 44, 52),
+                        Size = UDim2.fromOffset(96, 26),
+                        Position = UDim2.fromOffset(10, 52),
+                        AutoButtonColor = true,
+                }, box)
+                corner(retry, 8)
+                retry.Activated:Connect(function()
+                        pages[id] = nil
+                        pg:Destroy()
+                        selectTab(id)
+                end)
+        end
         return pg
 end
 
@@ -5181,6 +5234,791 @@ local function cardKeyEx(page, spec, order)
         return c
 end
 
+--──────────────── V2: функции, перенесённые из A0 (VDOpenSRC) ────────
+do
+        E.vfx = {}
+
+        local function vfxAdd(inst)
+                table.insert(E.vfx, inst)
+                return inst
+        end
+
+        -- Полная очистка созданных V2-эффектов
+        function E.vfxClear()
+                for _, inst in ipairs(E.vfx) do
+                        pcall(function() inst:Destroy() end)
+                end
+                E.vfx = {}
+        end
+
+        -- 1) Перк-лоадаут (Remotes.Shop.EquipPerk / UnequipPerk)
+        local PERKS = {
+                "Нет", "None", "Group Project", "No Pain No Gain", "On Screen Fear", "Flowstate",
+                "Adrenaline", "Sprint Burst", "Self Care", "Decisive Strike", "Dead Hard",
+                "Iron Will", "Resilience", "Prove Thyself", "Kindred", "Spine Chill",
+                "Urban Evasion", "Borrowed Time", "We're Gonna Live Forever", "Blast Mine", "Flashbang",
+        }
+        E.PERK_LIST = PERKS
+        function E.perkApply()
+                local ok, err = pcall(function()
+                        local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("Remotes")
+                        local shop = remotes and remotes:FindFirstChild("Shop")
+                        local unequip = shop and shop:FindFirstChild("UnequipPerk")
+                        local equip = shop and shop:FindFirstChild("EquipPerk")
+                        if not equip or not unequip then
+                                error("ремоуты магазина не найдены (зайдите в раунд)")
+                        end
+                        unequip:FireServer(3)
+                        task.wait(0.05)
+                        unequip:FireServer(2)
+                        task.wait(0.05)
+                        unequip:FireServer(1)
+                        task.wait(0.05)
+                        local slots = { S.perk1, S.perk2, S.perk3 }
+                        for i = 3, 1, -1 do
+                                local p = slots[i]
+                                if p and p ~= "Нет" and p ~= "None" and p ~= "" then
+                                        equip:FireServer(p, i)
+                                        task.wait(0.05)
+                                end
+                        end
+                end)
+                if ok then
+                        notify("Перки", "Лоадаут применён", "success")
+                else
+                        notify("Перки", "Ошибка: " .. tostring(err), "error")
+                end
+        end
+
+        -- 2) Радуга персонажа (Highlight: заливка или контур)
+        local rainbowConn = nil
+        function E.rainbowApply(on)
+                if rainbowConn then
+                        pcall(function() rainbowConn:Disconnect() end)
+                        rainbowConn = nil
+                end
+                local function clearHighlight()
+                        pcall(function()
+                                local c = LocalPlayer.Character
+                                local h = c and c:FindFirstChild("RockUI_Rainbow")
+                                if h then h:Destroy() end
+                        end)
+                end
+                clearHighlight()
+                if not on then return end
+                local hue = 0
+                rainbowConn = RunService.RenderStepped:Connect(function(dt)
+                        pcall(function()
+                                local c = LocalPlayer.Character
+                                local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                                if not hrp then return end
+                                local h = c:FindFirstChild("RockUI_Rainbow")
+                                if S.rainbowMode == "Контур" and h then
+                                        -- в режиме контура убираем заливку
+                                        h.FillTransparency = 1
+                                end
+                                if not h then
+                                        h = Instance.new("Highlight")
+                                        h.Name = "RockUI_Rainbow"
+                                        h.FillTransparency = (S.rainbowMode == "Контур") and 1 or 0.35
+                                        h.OutlineTransparency = (S.rainbowMode == "Контур") and 0 or 1
+                                        h.Parent = c
+                                end
+                                hue = (hue + dt * 0.35) % 1
+                                local col = Color3.fromHSV(hue, 1, 1)
+                                if S.rainbowMode == "Контур" then
+                                        h.OutlineColor = col
+                                        h.OutlineTransparency = 0
+                                        h.FillTransparency = 1
+                                else
+                                        h.FillColor = col
+                                        h.FillTransparency = 0.35
+                                        h.OutlineTransparency = 1
+                                end
+                        end)
+                end)
+        end
+
+        -- 3) Ходьба во время эмоута: держим WalkSpeed при зажатых WASD
+        function E.walkEmoteApply(on)
+                if not on then return end
+                task.spawn(function()
+                        while S.walkEmote do
+                                task.wait(0.1)
+                                pcall(function()
+                                        local c = LocalPlayer.Character
+                                        local h = c and c:FindFirstChildOfClass("Humanoid")
+                                        if not h or h.Health <= 0 then return end
+                                        local pressing = UserInputService:IsKeyDown(Enum.KeyCode.W)
+                                                or UserInputService:IsKeyDown(Enum.KeyCode.A)
+                                                or UserInputService:IsKeyDown(Enum.KeyCode.S)
+                                                or UserInputService:IsKeyDown(Enum.KeyCode.D)
+                                                or UserInputService:IsKeyDown(Enum.KeyCode.Up)
+                                                or UserInputService:IsKeyDown(Enum.KeyCode.Down)
+                                        if pressing and h.WalkSpeed < 4 and h.MoveDirection.Magnitude == 0 then
+                                                h.WalkSpeed = 16
+                                        end
+                                end)
+                        end
+                end)
+        end
+
+        -- 4) Стоп-анимация
+        function E.stopAnim()
+                pcall(function()
+                        local c = LocalPlayer.Character
+                        local h = c and c:FindFirstChildOfClass("Humanoid")
+                        local an = h and h:FindFirstChildOfClass("Animator")
+                        if an then
+                                for _, tr in ipairs(an:GetPlayingAnimationTracks()) do
+                                        tr:Stop(0)
+                                end
+                        end
+                end)
+                notify("Анимации", "Все анимации остановлены", "info")
+        end
+
+        -- 5) Без ослепления фонариком (гасим Blur-эффекты)
+        local blindConns = {}
+        function E.noBlindApply(on)
+                for _, cn in ipairs(blindConns) do
+                        pcall(function() cn:Disconnect() end)
+                end
+                blindConns = {}
+                if not on then return end
+                local function scan(root)
+                        pcall(function()
+                                for _, e in ipairs(root:GetDescendants()) do
+                                        if e:IsA("BlurEffect") and e.Size > 0 then
+                                                e.Size = 0
+                                        end
+                                end
+                        end)
+                end
+                scan(Lighting)
+                pcall(function() scan(workspace.CurrentCamera) end)
+                table.insert(blindConns, Lighting.DescendantAdded:Connect(function(e)
+                        if e:IsA("BlurEffect") then
+                                task.wait()
+                                pcall(function() e.Size = 0 end)
+                        end
+                end))
+                pcall(function()
+                        table.insert(blindConns, workspace.CurrentCamera.DescendantAdded:Connect(function(e)
+                                if e:IsA("BlurEffect") then
+                                        task.wait()
+                                        pcall(function() e.Size = 0 end)
+                                end
+                        end))
+                end)
+        end
+
+        -- 6) Блокировка взаимодействия с досками/окнами (ProximityPrompt off)
+        local blockedPrompts = {}
+        local blockConn = nil
+        local function isMapInteract(inst)
+                local n = inst.Name:lower()
+                local ok = pcall(function()
+                        local p = inst.Parent
+                        while p and p ~= workspace do
+                                local pn = p.Name:lower()
+                                if pn:find("pallet") or pn:find("window") or pn:find("vault") then return true end
+                                p = p.Parent
+                        end
+                end)
+                if ok and inst:IsA("ProximityPrompt") then
+                        if n:find("pallet") or n:find("vault") or n:find("window") or n:find("vaulttrigger") then return true end
+                end
+                return ok
+        end
+        function E.blockInteractApply(on)
+                if blockConn then
+                        pcall(function() blockConn:Disconnect() end)
+                        blockConn = nil
+                end
+                if not on then
+                        for _, pr in ipairs(blockedPrompts) do
+                                pcall(function() pr.Enabled = true end)
+                        end
+                        blockedPrompts = {}
+                        return
+                end
+                blockedPrompts = {}
+                pcall(function()
+                        local map = workspace:FindFirstChild("Map")
+                        local roots = { workspace }
+                        if map then table.insert(roots, 1, map) end
+                        for _, root in ipairs(roots) do
+                                for _, pr in ipairs(root:GetDescendants()) do
+                                        if pr:IsA("ProximityPrompt") and pr.Enabled and isMapInteract(pr) then
+                                                pr.Enabled = false
+                                                table.insert(blockedPrompts, pr)
+                                        end
+                                end
+                        end
+                end)
+                blockConn = workspace.DescendantAdded:Connect(function(pr)
+                        task.wait()
+                        pcall(function()
+                                if S.blockInteract and pr:IsA("ProximityPrompt") and pr.Enabled and isMapInteract(pr) then
+                                        pr.Enabled = false
+                                        table.insert(blockedPrompts, pr)
+                                end
+                            end)
+                end)
+        end
+
+        -- 7) Без замедления после посадки (атрибут Speed как у убийцы в VD)
+        local landConn = nil
+        function E.noLandSlowApply(on)
+                if landConn then
+                        pcall(function() landConn:Disconnect() end)
+                        landConn = nil
+                end
+                if not on then return end
+                landConn = RunService.Heartbeat:Connect(function()
+                        pcall(function()
+                                local c = LocalPlayer.Character
+                                local h = c and c:FindFirstChildOfClass("Humanoid")
+                                if h and h:GetState() == Enum.HumanoidStateType.Landed then
+                                        if c:GetAttribute("Speed") and c:GetAttribute("Speed") < 16 then
+                                                c:SetAttribute("Speed", 16)
+                                        end
+                                end
+                        end)
+                end)
+        end
+
+        -- 8) Скрытые моды (Hidden): Leap/M2 без кулдауна (клиентская копия контроллера)
+        do
+                local hiddenActive = false
+                function E.hiddenLeap()
+                        if not S.hiddenMods or hiddenActive then return end
+                        local c = LocalPlayer.Character
+                        local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                        local h = c and c:FindFirstChildOfClass("Humanoid")
+                        if not hrp or not h or h.Health <= 0 then return end
+                        hiddenActive = true
+                        pcall(function()
+                                local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("Remotes")
+                                local kill = remotes and remotes:FindFirstChild("Killers")
+                                local hidden = kill and kill:FindFirstChild("Hidden")
+                                local leap = hidden and hidden:FindFirstChild("Leap")
+                                if leap then leap:FireServer(true) end
+                                -- прыжок по взгляду (как doAimableArchJump в A0)
+                                local cam = workspace.CurrentCamera
+                                h:ChangeState(Enum.HumanoidStateType.Physics)
+                                local look = cam.CFrame.LookVector
+                                local pitch = math.asin(math.clamp(look.Y, -1, 1))
+                                local flat = Vector3.new(look.X, 0, look.Z)
+                                if flat.Magnitude <= 0 then
+                                        flat = Vector3.new(hrp.CFrame.LookVector.X, 0, hrp.CFrame.LookVector.Z)
+                                end
+                                local jm = (S.jumpMult or 100) / 100
+                                local dm = (S.jumpDistMult or 100) / 100
+                                hrp.Velocity = flat.Unit * (math.cos(pitch) * 0.3 + 0.7) * 65 * dm
+                                        + Vector3.new(0, (math.max(0, math.sin(pitch)) * 30 + 20) * 1.5 * jm, 0)
+                                task.delay(0.8, function()
+                                        pcall(function()
+                                                h:ChangeState(Enum.HumanoidStateType.Landed)
+                                                if c then c:SetAttribute("Speed", 18.7) end
+                                                if leap then leap:FireServer(false) end
+                                        end)
+                                        hiddenActive = false
+                                end)
+                        end)
+                        task.delay(3, function() hiddenActive = false end)
+                end
+
+                function E.hiddenM2()
+                        if not S.hiddenMods then return end
+                        pcall(function()
+                                local c = LocalPlayer.Character
+                                local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                                if not hrp then return end
+                                local remotes = game:GetService("ReplicatedStorage"):FindFirstChild("Remotes")
+                                local kill = remotes and remotes:FindFirstChild("Killers")
+                                local hidden = kill and kill:FindFirstChild("Hidden")
+                                if not hidden then
+                                        notify("Скрытые моды", "Ремоуты Hidden не найдены (нужен этот убийца)", "warn")
+                                        return
+                                end
+                                local prep = hidden:FindFirstChild("preparem2")
+                                local m2 = hidden:FindFirstChild("M2")
+                                if prep then prep:Fire() end
+                                local hitbox = Instance.new("Part")
+                                hitbox.Size = Vector3.new(1, 3, 2)
+                                hitbox.Transparency = 1
+                                hitbox.CanCollide = false
+                                hitbox.Massless = true
+                                hitbox.CFrame = hrp.CFrame * CFrame.new(0, 0.5, -2)
+                                hitbox.Name = "RockUI_M2Hitbox"
+                                hitbox.Parent = c
+                                local targets, wall = {}, false
+                                local done = false
+                                local function finish()
+                                        if done then return end
+                                        done = true
+                                        pcall(function() hitbox:Destroy() end)
+                                        if m2 then m2:FireServer(targets, wall) end
+                                        if #targets > 0 then
+                                                notify("Скрытые моды", "M2 попадание: " .. #targets, "success")
+                                        end
+                                end
+                                hitbox.Touched:Connect(function(hit)
+                                        if not hit or not hit.Parent then return end
+                                        if hit == workspace.Terrain or hit:IsDescendantOf(c) then return end
+                                        if hit:FindFirstAncestorWhichIsA("Accessory") then return end
+                                        local mdl = hit:FindFirstAncestorOfClass("Model")
+                                        if mdl and mdl ~= c and mdl:FindFirstChildOfClass("Humanoid") then
+                                                if not mdl:GetAttribute("Knocked") and not mdl:GetAttribute("IsHooked") then
+                                                        table.insert(targets, mdl)
+                                                        finish()
+                                                end
+                                                return
+                                        end
+                                        if hit.Name ~= "Hurtbox" and hit.Transparency < 0.05 then
+                                                wall = true
+                                                finish()
+                                        end
+                                end)
+                                task.delay(0.5, finish)
+                        end)
+                end
+        end
+
+        -- 9) Траектория копья Veil (линия баллистики при заряде)
+        do
+                local trajLine = nil
+                function E.spearTrajRender()
+                        local show = S.spearTraj and E.myRole() == "Killer"
+                        if not show then
+                                if trajLine then trajLine.Visible = false end
+                                return
+                        end
+                        local cam = workspace.CurrentCamera
+                        local c = LocalPlayer.Character
+                        local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                        if not cam or not hrp then
+                                if trajLine then trajLine.Visible = false end
+                                return
+                        end
+                        if not Drawing or not trajLine then
+                                if Drawing then
+                                        trajLine = Drawing.new("Line")
+                                        trajLine.Thickness = 2
+                                        trajLine.Color = Color3.fromRGB(0, 255, 255)
+                                        trajLine.Transparency = 0.9
+                                end
+                        end
+                        if not trajLine then return end
+                        local ok, from, to = pcall(function()
+                                local origin = cam.CFrame.Position + cam.CFrame.LookVector * 2
+                                local vel = cam.CFrame.LookVector * (S.spearSpeed or 165)
+                                local dt = 0.016
+                                for i = 1, 60 do
+                                        vel = vel + Vector3.new(0, -(S.spearGravity or 98) * dt, 0)
+                                        origin = origin + vel * dt
+                                end
+                                return cam.CFrame.Position, origin
+                        end)
+                        if ok and from and to then
+                                local sp, ep = cam:WorldToViewportPoint(from), cam:WorldToViewportPoint(to)
+                                trajLine.From = Vector2.new(sp.X, sp.Y)
+                                trajLine.To = Vector2.new(ep.X, ep.Y)
+                                trajLine.Visible = true
+                        else
+                                trajLine.Visible = false
+                        end
+                end
+                RunService.RenderStepped:Connect(function()
+                        pcall(E.spearTrajRender)
+                end)
+        end
+
+        -- 10) Режим производительности (FPS Boost)
+        local perfState = nil
+        function E.perfApply(on)
+                pcall(function()
+                        if on then
+                                if not perfState then
+                                        perfState = { gs = Lighting.GlobalShadows }
+                                end
+                                Lighting.GlobalShadows = false
+                                pcall(function() settings().Rendering.QualityLevel = 1 end)
+                                task.spawn(function()
+                                        for _, d in ipairs(workspace:GetDescendants()) do
+                                                if d:IsA("ParticleEmitter") and d.Enabled then
+                                                        d.Enabled = false
+                                                end
+                                                if d:IsA("Decal") or d:IsA("Texture") then
+                                                        d.Transparency = 1
+                                                end
+                                        end
+                                end)
+                        else
+                                if perfState then
+                                        Lighting.GlobalShadows = perfState.gs
+                                        perfState = nil
+                                end
+                                pcall(function() settings().Rendering.QualityLevel = 21 end)
+                        end
+                end)
+        end
+
+        -- 11) Лимит FPS (setfpscap)
+        function E.fpsCapApply()
+                pcall(function()
+                        if setfpscap then
+                                local map = { ["60"] = 60, ["120"] = 120, ["144"] = 144, ["240"] = 240 }
+                                local v = map[S.fpsCap]
+                                if S.fpsCap == "Без лимита" then
+                                        setfpscap(1000)
+                                elseif v then
+                                        setfpscap(v)
+                                end
+                        end
+                end)
+        end
+
+        -- 12) RTX-бустер (ColorCorrection)
+        function E.rtxApply()
+                local old = Lighting:FindFirstChild("RockUI_RTX")
+                if old then old:Destroy() end
+                if not S.rtxBoost then return end
+                pcall(function()
+                        local cc = Instance.new("ColorCorrectionEffect")
+                        cc.Name = "RockUI_RTX"
+                        cc.Saturation = (S.rtxSat or 25) / 100
+                        cc.Contrast = (S.rtxContrast or 12) / 100
+                        cc.Brightness = 0.02
+                        cc.Parent = Lighting
+                        vfxAdd(cc)
+                end)
+        end
+
+        -- 13) Кинематик DOF
+        function E.dofApply()
+                local old = Lighting:FindFirstChild("RockUI_DOF")
+                if old then old:Destroy() end
+                if not S.cineDof then return end
+                pcall(function()
+                        local dof = Instance.new("DepthOfFieldEffect")
+                        dof.Name = "RockUI_DOF"
+                        dof.FarIntensity = 0.35
+                        dof.FocusDistance = 22
+                        dof.InfocusRadius = 12
+                        dof.NearIntensity = 0.6
+                        dof.Parent = Lighting
+                        vfxAdd(dof)
+                end)
+        end
+
+        -- 14) Свой туман
+        local fogState = nil
+        function E.fogApply()
+                pcall(function()
+                        if S.customFog then
+                                if not fogState then
+                                        fogState = { fs = Lighting.FogStart, fe = Lighting.FogEnd, fc = Lighting.FogColor }
+                                end
+                                local col = S.fogColor or { 120, 160, 200 }
+                                Lighting.FogStart = S.fogStart or 0
+                                Lighting.FogEnd = S.fogEnd or 800
+                                Lighting.FogColor = Color3.fromRGB(col[1] or 120, col[2] or 160, col[3] or 200)
+                        elseif fogState then
+                                Lighting.FogStart = fogState.fs
+                                Lighting.FogEnd = fogState.fe
+                                Lighting.FogColor = fogState.fc
+                                fogState = nil
+                        end
+                end)
+        end
+
+        -- 15) Свой свет (ambient + яркость)
+        local lightState = nil
+        function E.lightApply()
+                pcall(function()
+                        if S.customLight then
+                                if not lightState then
+                                        lightState = { a = Lighting.Ambient, oa = Lighting.OutdoorAmbient, b = Lighting.Brightness }
+                                end
+                                local col = S.lightColor or { 255, 255, 255 }
+                                local c = Color3.fromRGB(col[1] or 255, col[2] or 255, col[3] or 255)
+                                Lighting.Ambient = c
+                                Lighting.OutdoorAmbient = c
+                                Lighting.Brightness = (S.lightBright or 20) / 10
+                        elseif lightState then
+                                Lighting.Ambient = lightState.a
+                                Lighting.OutdoorAmbient = lightState.oa
+                                Lighting.Brightness = lightState.b
+                                lightState = nil
+                        end
+                end)
+        end
+
+        -- 16) Солнечные лучи
+        function E.raysApply()
+                local old = Lighting:FindFirstChild("RockUI_V2Rays")
+                if old then old:Destroy() end
+                if not S.sunRays then return end
+                pcall(function()
+                        local r = Instance.new("SunRaysEffect")
+                        r.Name = "RockUI_V2Rays"
+                        r.Intensity = (S.sunRaysInt or 10) / 100
+                        r.Parent = Lighting
+                        vfxAdd(r)
+                end)
+        end
+
+        -- 17) Скайбокс (пресеты из A0)
+        local SKY_PRESETS = {
+                ["Space Galaxy"] = {
+                        Bk = "rbxassetid://159454299", Dn = "rbxassetid://159454296",
+                        Ft = "rbxassetid://159454293", Lf = "rbxassetid://159454286",
+                        Rt = "rbxassetid://159454300", Up = "rbxassetid://159454288",
+                },
+                ["Purple Nebula"] = {
+                        Bk = "rbxassetid://605519965", Dn = "rbxassetid://605520184",
+                        Ft = "rbxassetid://605520478", Lf = "rbxassetid://605520779",
+                        Rt = "rbxassetid://605521175", Up = "rbxassetid://605521363",
+                },
+        }
+        local skySaved = {}
+        function E.skyApply()
+                pcall(function()
+                        local my = Lighting:FindFirstChild("RockUI_Sky")
+                        if my then my:Destroy() end
+                        if S.skybox == "Из игры" then
+                                for _, sk in ipairs(skySaved) do
+                                        if not sk.Parent then sk.Parent = Lighting end
+                                end
+                                skySaved = {}
+                                return
+                        end
+                        local preset = SKY_PRESETS[S.skybox]
+                        if not preset then return end
+                        for _, sk in ipairs(Lighting:GetChildren()) do
+                                if sk:IsA("Sky") and sk.Name ~= "RockUI_Sky" then
+                                        if not table.find(skySaved, sk) then
+                                                table.insert(skySaved, sk)
+                                        end
+                                        sk.Parent = nil
+                                end
+                        end
+                        local sky = Instance.new("Sky")
+                        sky.Name = "RockUI_Sky"
+                        sky.SkyboxBk = preset.Bk
+                        sky.SkyboxDn = preset.Dn
+                        sky.SkyboxFt = preset.Ft
+                        sky.SkyboxLf = preset.Lf
+                        sky.SkyboxRt = preset.Rt
+                        sky.SkyboxUp = preset.Up
+                        sky.CelestialBodiesShown = true
+                        sky.Parent = Lighting
+                end)
+        end
+
+        -- 18) Аура-частицы (Hellfire из A0)
+        function E.auraApply()
+                pcall(function()
+                        local c = LocalPlayer.Character
+                        local hrp = c and c:FindFirstChild("HumanoidRootPart")
+                        local old = hrp and hrp:FindFirstChild("RockUI_Aura")
+                        if old then old:Destroy() end
+                        if not S.auraFx or not hrp then return end
+                        local col = S.auraColor or { 255, 120, 40 }
+                        local pe = Instance.new("ParticleEmitter")
+                        pe.Name = "RockUI_Aura"
+                        pe.Texture = "rbxassetid://258128463"
+                        pe.Color = ColorSequence.new(Color3.fromRGB(col[1] or 255, col[2] or 120, col[3] or 40))
+                        pe.LightEmission = 1
+                        pe.LightInfluence = 0
+                        pe.Lifetime = NumberRange.new(0.5, 1.2)
+                        pe.Speed = NumberRange.new(3, 7)
+                        pe.SpreadAngle = Vector2.new(45, 45)
+                        pe.Acceleration = Vector3.new(0, 12, 0)
+                        pe.Rate = S.auraRate or 25
+                        pe.Size = NumberSequence.new((S.auraSize or 10) / 10)
+                        pe.Parent = hrp
+                end)
+        end
+
+        -- 19) Кастомный звук завершения генератора
+        local genSoundConn = nil
+        local function normAssetId(txt)
+                txt = tostring(txt or ""):gsub("%s+", "")
+                if txt == "" then return "rbxassetid://124429695332529" end
+                if txt:find("^rbxassetid://") or txt:find("^http") then return txt end
+                local num = txt:match("%d+")
+                if num then return "rbxassetid://" .. num end
+                return txt
+        end
+        function E.playPreviewSound()
+                pcall(function()
+                        local s = Instance.new("Sound")
+                        s.SoundId = normAssetId(S.genSoundId)
+                        s.Volume = 1
+                        s.Parent = workspace.CurrentCamera or workspace
+                        s:Play()
+                        task.delay(4, function() s:Destroy() end)
+                end)
+                notify("Звук генератора", "Проигрываю превью", "info")
+        end
+        function E.genSoundApply(on)
+                if genSoundConn then
+                        pcall(function() genSoundConn:Disconnect() end)
+                        genSoundConn = nil
+                end
+                if not on then return end
+                genSoundConn = workspace.DescendantAdded:Connect(function(obj)
+                        if not obj:IsA("Sound") or obj.Name ~= "Done" then return end
+                        local hb = obj.Parent
+                        local gen = hb and hb.Parent
+                        if not gen then return end
+                        task.wait()
+                        pcall(function()
+                                local s = Instance.new("Sound")
+                                s.SoundId = normAssetId(S.genSoundId)
+                                s.Volume = 1
+                                s.Parent = gen
+                                s:Play()
+                                task.delay(6, function() s:Destroy() end)
+                        end)
+                end)
+        end
+
+        -- 20) DBD-звуки скил-чеков (загрузка через writefile + getcustomasset)
+        do
+                local DBD_URLS = {
+                        warning = "https://litter.catbox.moe/ecl7cj.wav",
+                        great = "https://litter.catbox.moe/ll5kn5.ogg",
+                        confirm = "https://litter.catbox.moe/74xuuk.ogg",
+                }
+                local dbdSoundsCache = {}
+                local dbdConn = nil
+                local function loadDbd(name)
+                        if dbdSoundsCache[name] then return dbdSoundsCache[name] end
+                        local ok, asset = pcall(function()
+                                local path = "RockUI_DBD_" .. name .. ".bin"
+                                if writefile and isfile and isfile(path) then
+                                        return getcustomasset and getcustomasset(path)
+                                end
+                                local data = game:HttpGet(DBD_URLS[name])
+                                writefile(path, data)
+                                return getcustomasset and getcustomasset(path)
+                        end)
+                        if ok and asset then
+                                dbdSoundsCache[name] = asset
+                        end
+                        return dbdSoundsCache[name]
+                end
+                local function playDbd(name, vol)
+                        pcall(function()
+                                local asset = loadDbd(name)
+                                if not asset then return end
+                                local s = Instance.new("Sound")
+                                s.SoundId = asset
+                                s.Volume = (S.dbdVolume or 30) / 30
+                                s.Parent = workspace.CurrentCamera or workspace
+                                s:Play()
+                                task.delay(4, function() s:Destroy() end)
+                        end)
+                end
+                function E.dbdSoundsApply(on)
+                        if dbdConn then
+                                pcall(function() dbdConn:Disconnect() end)
+                                dbdConn = nil
+                        end
+                        if not on then return end
+                        task.spawn(function()
+                                for n in pairs(DBD_URLS) do
+                                        pcall(loadDbd, n)
+                                end
+                        end)
+                        pcall(function()
+                                local pg = LocalPlayer:FindFirstChildOfClass("PlayerGui")
+                                if not pg then return end
+                                dbdConn = pg.ChildAdded:Connect(function(ch)
+                                        if ch.Name == "SkillCheckPromptGui" or ch.Name == "SkillCheckPromptGui-con" then
+                                                playDbd("warning")
+                                        end
+                                end)
+                        end)
+                end
+                E.dbdPlay = playDbd
+        end
+
+        -- 21) Список наблюдателей
+        do
+                local specGui = nil
+                function E.spectatorApply(on)
+                        if specGui then
+                                specGui:Destroy()
+                                specGui = nil
+                        end
+                        if not on then return end
+                        pcall(function()
+                                local gui = Instance.new("ScreenGui")
+                                gui.Name = "RockUI_Spectators"
+                                gui.ResetOnSpawn = false
+                                gui.IgnoreGuiInset = true
+                                gui.DisplayOrder = 880
+                                gui.Parent = E.guiParent or game:GetService("CoreGui")
+                                local box = Instance.new("Frame")
+                                box.BackgroundColor3 = Color3.fromRGB(10, 16, 12)
+                                box.BackgroundTransparency = 0.25
+                                box.Size = UDim2.fromOffset(170, 30)
+                                box.Position = UDim2.new(1, -182, 0, 8)
+                                box.Parent = gui
+                                Instance.new("UICorner", box).CornerRadius = UDim.new(0, 10)
+                                local title = Instance.new("TextLabel")
+                                title.BackgroundTransparency = 1
+                                title.Text = "Наблюдатели"
+                                title.Font = Enum.Font.GothamBold
+                                title.TextSize = 11
+                                title.TextColor3 = Color3.fromRGB(140, 255, 200)
+                                title.Size = UDim2.new(1, -12, 0, 22)
+                                title.Position = UDim2.fromOffset(10, 4)
+                                title.TextXAlignment = Enum.TextXAlignment.Left
+                                title.Parent = box
+                                local list = Instance.new("TextLabel")
+                                list.Name = "List"
+                                list.BackgroundTransparency = 1
+                                list.Text = "—"
+                                list.Font = Enum.Font.Gotham
+                                list.TextSize = 10
+                                list.TextColor3 = Color3.fromRGB(225, 235, 230)
+                                list.Position = UDim2.fromOffset(10, 24)
+                                list.Size = UDim2.new(1, -20, 0, 16)
+                                list.TextXAlignment = Enum.TextXAlignment.Left
+                                list.Parent = box
+                                specGui = gui
+                                task.spawn(function()
+                                        while S.spectators and gui.Parent do
+                                                local names = {}
+                                                pcall(function()
+                                                        for _, pl in ipairs(Players:GetPlayers()) do
+                                                                local tm = pl.Team and pl.Team.Name:lower() or ""
+                                                                if tm:find("spectat") then
+                                                                        table.insert(names, pl.DisplayName)
+                                                                end
+                                                        end
+                                                end)
+                                                pcall(function()
+                                                        list.Text = (#names > 0) and table.concat(names, ", ") or "—"
+                                                        box.Size = UDim2.fromOffset(170, 30 + math.max(1, #names) * 14)
+                                                        list.Size = UDim2.new(1, -20, 0, math.max(1, #names) * 14 + 4)
+                                                end)
+                                                task.wait(1)
+                                        end
+                                        if gui then gui:Destroy() specGui = nil end
+                                end)
+                        end)
+                end
+        end
+end
+
 --────────────────── Слушатели боковых эффектов ───────────────────────
 do
         local watchPrev = {}
@@ -5192,6 +6030,33 @@ do
                 { key = "backdropStyle", fn = function() pcall(E.applyBackdrop) end },
                 { key = "backdropIntensity", fn = function() pcall(E.applyBackdrop) end },
                 { key = "backdropMotion", fn = function() pcall(E.applyBackdrop) end },
+                -- V2 (A0-перенос)
+                { key = "rainbowChar", fn = function(v) pcall(E.rainbowApply, v) end },
+                { key = "rainbowMode", fn = function(v) if S.rainbowChar then pcall(E.rainbowApply, false) pcall(E.rainbowApply, true) end end },
+                { key = "walkEmote", fn = function(v) pcall(E.walkEmoteApply, v) end },
+                { key = "noBlind", fn = function(v) pcall(E.noBlindApply, v) end },
+                { key = "blockInteract", fn = function(v) pcall(E.blockInteractApply, v) end },
+                { key = "noLandSlow", fn = function(v) pcall(E.noLandSlowApply, v) end },
+                { key = "perfMode", fn = function(v) pcall(E.perfApply, v) end },
+                { key = "fpsCap", fn = function() pcall(E.fpsCapApply) end },
+                { key = "rtxBoost", fn = function() pcall(E.rtxApply) end },
+                { key = "rtxSat", fn = function() if S.rtxBoost then pcall(E.rtxApply) end end },
+                { key = "rtxContrast", fn = function() if S.rtxBoost then pcall(E.rtxApply) end end },
+                { key = "cineDof", fn = function() pcall(E.dofApply) end },
+                { key = "customFog", fn = function() pcall(E.fogApply) end },
+                { key = "fogStart", fn = function() if S.customFog then pcall(E.fogApply) end end },
+                { key = "fogEnd", fn = function() if S.customFog then pcall(E.fogApply) end end },
+                { key = "customLight", fn = function() pcall(E.lightApply) end },
+                { key = "lightBright", fn = function() if S.customLight then pcall(E.lightApply) end end },
+                { key = "sunRays", fn = function() pcall(E.raysApply) end },
+                { key = "sunRaysInt", fn = function() if S.sunRays then pcall(E.raysApply) end end },
+                { key = "skybox", fn = function() pcall(E.skyApply) end },
+                { key = "auraFx", fn = function() pcall(E.auraApply) end },
+                { key = "auraRate", fn = function() if S.auraFx then pcall(E.auraApply) end end },
+                { key = "auraSize", fn = function() if S.auraFx then pcall(E.auraApply) end end },
+                { key = "genSound", fn = function(v) pcall(E.genSoundApply, v) end },
+                { key = "dbdSounds", fn = function(v) pcall(E.dbdSoundsApply, v) end },
+                { key = "spectators", fn = function(v) pcall(E.spectatorApply, v) end },
         }
         task.spawn(function()
                 while true do
@@ -5244,6 +6109,13 @@ do
         E.registerHotkey({ key = "keyDouble", name = "Двойной удар", toggle = mkToggle("doubleTap", "Двойной удар"), active = function() return S.doubleTap end })
         E.registerHotkey({ key = "keyNoclipV", name = "Ноклип окон", toggle = mkToggle("noclipVaults", "Ноклип окон"), active = function() return S.noclipVaults end })
         E.registerHotkey({ key = "keyFake", name = "Фейклаг", toggle = mkToggle("fakeLag", "Фейклаг"), active = function() return S.fakeLag end })
+        -- V2 (A0-перенос)
+        E.registerHotkey({ key = "keyHeal", name = "Мгнов. лечение", toggle = mkToggle("autoHeal", "Мгнов. лечение"), active = function() return S.autoHeal end })
+        E.registerHotkey({ key = "keyTraj", name = "Траектория копья", toggle = mkToggle("spearTraj", "Траектория копья"), active = function() return S.spearTraj end })
+        E.registerHotkey({ key = "keyPerf", name = "FPS Boost", toggle = mkToggle("perfMode", "FPS Boost"), active = function() return S.perfMode end })
+        E.registerHotkey({ key = "keyStopAnim", name = "Стоп-анимация", toggle = function() E.stopAnim() end, active = function() return false end })
+        E.registerHotkey({ key = "keyHiddenLeap", name = "Leap без КД", toggle = function() E.hiddenLeap() end, active = function() return S.hiddenMods end })
+        E.registerHotkey({ key = "keyHiddenM2", name = "M2 без КД", toggle = function() E.hiddenM2() end, active = function() return S.hiddenMods end })
 end
 
 --────────────────────── Страницы вкладок ( cards ) ───────────────────
@@ -5435,6 +6307,42 @@ PAGE_BUILD.survivor = function(sf)
         cardButton(sf, { title = "Спастись с крючка", sub = "Анти-кемп заряд + SelfUnHook", label = "Пуск", accent = true, fn = function() E.selfUnhook() end, cw = 76 }, o) o = o + 1
         cardButton(sf, { title = "Сбросить все доски", sub = "PalletDropEvent по карте", label = "Сброс", fn = function() E.dropAllPallets() end, cw = 90 }, o) o = o + 1
         cardButton(sf, { title = "Телепорт к выходу", sub = "К ближайшему финишу", label = "ТП", fn = function() E.tpEscape() end, cw = 60 }, o) o = o + 1
+        -- A0-перенос
+        cardToggle(sf, {
+                title = "Радуга персонажа", sub = "Плавающее подсвечивание (A0)",
+                featured = true, key = "rainbowChar", cw = 60,
+                onSet = function(v) notify("Радуга", v and "включена" or "выключена", v and "success" or "info") end,
+        }, o) o = o + 1
+        cardDropdown(sf, {
+                title = "Режим радуги", key = "rainbowMode", bw = 110,
+                options = { "Аура", "Контур" },
+                onSet = function()
+                        if S.rainbowChar then
+                                pcall(E.rainbowApply, false)
+                                pcall(E.rainbowApply, true)
+                        end
+                end,
+        }, o) o = o + 1
+        cardToggle(sf, { title = "Ходьба во время эмоута", sub = "WASD работает под анимацией", key = "walkEmote", cw = 60 }, o) o = o + 1
+        cardToggle(sf, { title = "Без ослепления", sub = "Гасит Blur от фонарика", key = "noBlind", cw = 60 }, o) o = o + 1
+        cardToggle(sf, { title = "Блок досок/окон", sub = "Запрещает взаимодействие (маппер)", key = "blockInteract", cw = 60 }, o) o = o + 1
+        cardToggle(sf, { title = "Без замедления после падения", sub = "Атрибут Speed не просаживается", key = "noLandSlow", cw = 60 }, o) o = o + 1
+        cardButton(sf, { title = "Стоп-анимация", sub = "Сбрасывает все проигрываемые анимации", label = "Стоп", fn = function() E.stopAnim() end, cw = 76 }, o) o = o + 1
+        -- Перк-лоадаут
+        cardDropdown(sf, {
+                title = "Перк слот 1", sub = "Применение через Remotes.Shop", key = "perk1", bw = 120,
+                options = E.PERK_LIST,
+        }, o) o = o + 1
+        cardDropdown(sf, {
+                title = "Перк слот 2", key = "perk2", bw = 120,
+                options = E.PERK_LIST,
+        }, o) o = o + 1
+        cardDropdown(sf, {
+                title = "Перк слот 3", key = "perk3", bw = 120,
+                options = E.PERK_LIST,
+        }, o) o = o + 1
+        cardButton(sf, { title = "Применить перки", sub = "Требуется быть в раунде", label = "Экипировать", accent = true, fn = function() E.perkApply() end, cw = 100 }, o) o = o + 1
+        cardToggle(sf, { title = "Список наблюдателей", sub = "Кто смотрит за вами сверху справа", key = "spectators", cw = 60 }, o) o = o + 1
 end
 
 PAGE_BUILD.killer = function(sf)
@@ -5459,6 +6367,21 @@ PAGE_BUILD.killer = function(sf)
                 featured = true, key = "farmKiller", cw = 60,
                 onSet = function(v) notify("Ферма", v and "включена" or "выключена", v and "success" or "info") end,
         }, o) o = o + 1
+        -- A0-перенос
+        cardToggle(sf, {
+                title = "Скрытые моды (Hidden)", sub = "Leap/M2 без кулдауна, свой прыжок",
+                featured = true, key = "hiddenMods", cw = 60,
+                onSet = function(v)
+                        S.keyHiddenLeap = v and "Q" or "None"
+                        S.keyHiddenM2 = v and "MB2" or "None"
+                        notify("Скрытые моды", v and "включены: Q = leap, ПКМ = M2" or "выключены", v and "success" or "info")
+                end,
+        }, o) o = o + 1
+        cardButton(sf, { title = "Leap без кулдауна", sub = "Прыжок по взгляду + атрибут Speed", label = "Q", fn = function() E.hiddenLeap() end, cw = 60 }, o) o = o + 1
+        cardButton(sf, { title = "M2 без кулдауна", sub = "Хитбокс + Remotes.Killers.Hidden.M2", label = "M2", fn = function() E.hiddenM2() end, cw = 60 }, o) o = o + 1
+        cardToggle(sf, { title = "Траектория копья", sub = "Баллистическая линия Veil (только убийца)", key = "spearTraj", cw = 60 }, o) o = o + 1
+        cardSlider(sf, { title = "Скорость копья", key = "spearSpeed", min = 50, max = 165 }, o) o = o + 1
+        cardSlider(sf, { title = "Гравитация копья", key = "spearGravity", min = 40, max = 140 }, o) o = o + 1
 end
 
 PAGE_BUILD.move = function(sf)
@@ -5540,6 +6463,64 @@ PAGE_BUILD.visual = function(sf)
         cardToggle(sf, { title = "Показывать убийцу", key = "bannerKiller", cw = 60 }, o) o = o + 1
         cardToggle(sf, { title = "Показывать FPS", key = "bannerFps", cw = 60 }, o) o = o + 1
         cardToggle(sf, { title = "Показывать пинг", key = "bannerPing", cw = 60 }, o) o = o + 1
+        -- A0-перенос: производительность и графика
+        cardToggle(sf, {
+                title = "Режим производительности", sub = "FPS Boost: тени, частицы, декали (A0)",
+                featured = true, key = "perfMode", cw = 60,
+                onSet = function(v) notify("FPS Boost", v and "включён" or "выключен", v and "success" or "info") end,
+        }, o) o = o + 1
+        cardDropdown(sf, {
+                title = "Лимит FPS", sub = "setfpscap (если поддерживается)", key = "fpsCap", bw = 110,
+                options = { "Без лимита", "60", "120", "144", "240" },
+                onSet = function() pcall(E.fpsCapApply) end,
+        }, o) o = o + 1
+        cardToggle(sf, {
+                title = "RTX-бустер", sub = "Насыщенность и контраст как в A0",
+                featured = true, key = "rtxBoost", cw = 60,
+                onSet = function(v) notify("RTX", v and "включён" or "выключен", v and "success" or "info") end,
+        }, o) o = o + 1
+        cardSlider(sf, { title = "Насыщенность %", key = "rtxSat", min = 0, max = 100 }, o) o = o + 1
+        cardSlider(sf, { title = "Контраст %", key = "rtxContrast", min = 0, max = 100 }, o) o = o + 1
+        cardToggle(sf, { title = "Кинематик DOF", sub = "Глубина резкости (A0 Cinematic)", key = "cineDof", cw = 60 }, o) o = o + 1
+        cardToggle(sf, { title = "Свой туман", sub = "FogStart / FogEnd / цвет", key = "customFog", cw = 60 }, o) o = o + 1
+        cardSlider(sf, { title = "Туман: начало", key = "fogStart", min = 0, max = 300 }, o) o = o + 1
+        cardSlider(sf, { title = "Туман: конец", key = "fogEnd", min = 100, max = 2000 }, o) o = o + 1
+        cardColor(sf, { title = "Цвет тумана", key = "fogColor", cw = 52 }, o) o = o + 1
+        cardToggle(sf, { title = "Свой свет", sub = "Ambient / OutdoorAmbient / яркость", key = "customLight", cw = 60 }, o) o = o + 1
+        cardColor(sf, { title = "Цвет света", key = "lightColor", cw = 52 }, o) o = o + 1
+        cardSlider(sf, { title = "Яркость ×10", key = "lightBright", min = 0, max = 50 }, o) o = o + 1
+        cardToggle(sf, { title = "Солнечные лучи", sub = "God Rays (A0 SunRays)", key = "sunRays", cw = 60 }, o) o = o + 1
+        cardSlider(sf, { title = "Сила лучей %", key = "sunRaysInt", min = 0, max = 100 }, o) o = o + 1
+        cardDropdown(sf, {
+                title = "Скайбокс", sub = "Пресеты из A0", key = "skybox", bw = 110,
+                options = { "Из игры", "Space Galaxy", "Purple Nebula" },
+                onSet = function(opt)
+                        pcall(E.skyApply)
+                        if opt ~= "Из игры" then notify("Скайбокс", opt, "info") end
+                end,
+        }, o) o = o + 1
+        -- A0-перенос: эффекты и звук
+        cardToggle(sf, {
+                title = "Аура-частицы", sub = "Hellfire вокруг персонажа (A0)",
+                featured = true, key = "auraFx", cw = 60,
+                onSet = function(v) notify("Аура", v and "включена" or "выключена", v and "success" or "info") end,
+        }, o) o = o + 1
+        cardColor(sf, { title = "Цвет ауры", key = "auraColor", cw = 52 }, o) o = o + 1
+        cardSlider(sf, { title = "Плотность частиц", key = "auraRate", min = 5, max = 100 }, o) o = o + 1
+        cardSlider(sf, { title = "Размер частиц ×10", key = "auraSize", min = 1, max = 50 }, o) o = o + 1
+        cardToggle(sf, { title = "Звук генератора", sub = "Своя мелодия при завершении (A0)", key = "genSound", cw = 60 }, o) o = o + 1
+        cardButton(sf, {
+                title = "ID звука генератора", sub = "rbxassetid://…", label = "Задать",
+                fn = function(holder)
+                        openTextPopup(holder or sf, "ID звука генератора", S.genSoundId or "", function(txt)
+                                S.genSoundId = txt
+                                notify("Звук генератора", "ID сохранён", "success")
+                        end)
+                end, cw = 84,
+        }, o) o = o + 1
+        cardButton(sf, { title = "Прослушать звук", label = "▶", fn = function() E.playPreviewSound() end, cw = 60 }, o) o = o + 1
+        cardToggle(sf, { title = "DBD-звуки чеков", sub = "Сигналы как в Dead by Daylight", key = "dbdSounds", cw = 60 }, o) o = o + 1
+        cardSlider(sf, { title = "Громкость DBD", key = "dbdVolume", min = 0, max = 100 }, o) o = o + 1
 end
 
 PAGE_BUILD.configs = function(sf)
@@ -5621,6 +6602,13 @@ PAGE_BUILD.settings = function(sf)
         cardKeyEx(sf, { title = "Хоткей: Двойной удар", key = "keyDouble", cw = 100 }, o) o = o + 1
         cardKeyEx(sf, { title = "Хоткей: Ноклип окон", key = "keyNoclipV", cw = 100 }, o) o = o + 1
         cardKeyEx(sf, { title = "Хоткей: Фейклаг", key = "keyFake", cw = 100 }, o) o = o + 1
+        -- V2 (A0-перенос)
+        cardKeyEx(sf, { title = "Хоткей: Лечение", key = "keyHeal", cw = 100 }, o) o = o + 1
+        cardKeyEx(sf, { title = "Хоткей: Траектория", key = "keyTraj", cw = 100 }, o) o = o + 1
+        cardKeyEx(sf, { title = "Хоткей: FPS Boost", key = "keyPerf", cw = 100 }, o) o = o + 1
+        cardKeyEx(sf, { title = "Хоткей: Стоп-анимация", key = "keyStopAnim", cw = 100 }, o) o = o + 1
+        cardKeyEx(sf, { title = "Хоткей: Leap без КД", key = "keyHiddenLeap", cw = 100 }, o) o = o + 1
+        cardKeyEx(sf, { title = "Хоткей: M2 без КД", key = "keyHiddenM2", cw = 100 }, o) o = o + 1
 end
 
 --────────────────── Правые панели (быстрые настройки) ────────────────
@@ -5677,6 +6665,9 @@ PANELS.visual = {
                 { t = "slider", key = "crossSize", label = "Размер прицела", min = 4, max = 30, w = 128 },
                 { t = "toggle", key = "fullbright", label = "Фуллбрайт" },
                 { t = "toggle", key = "noFog", label = "Без тумана" },
+                { t = "toggle", key = "perfMode", label = "FPS Boost" },
+                { t = "toggle", key = "rtxBoost", label = "RTX-бустер" },
+                { t = "toggle", key = "cineDof", label = "Кинематик DOF" },
         },
 }
 PANELS.configs = {
