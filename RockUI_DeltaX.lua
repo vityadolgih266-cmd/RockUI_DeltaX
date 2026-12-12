@@ -1043,6 +1043,7 @@ local function card(page, title, ico, desc)
         end
         -- тело карточки
         local body = mk("Frame", {
+                Position = UDim2.new(0, 0, 0, headH),
                 Size = UDim2.new(1, 0, 0, 0), BackgroundTransparency = 1,
                 AutomaticSize = Enum.AutomaticSize.Y, ZIndex = 13,
         }, c)
