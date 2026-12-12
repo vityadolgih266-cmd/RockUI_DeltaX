@@ -897,7 +897,7 @@ return (function (...)
                 local d = readfile or make_readfile or (syn and syn.readfile)
                 local f = isfile or (syn and syn.isfile)
                 return c ~= nil and (d ~= nil and f ~= nil)
-            end, { "Config Save/Load", "Lifetime Stats";
+            end, { "Lifetime Stats";
             "Popup Preferences";
             "Auto Hop Re-inject"}) registerCapability("firesignal", "FireSignal", function ()
                 return typeof(firesignal) == "function"
@@ -2278,47 +2278,19 @@ return (function (...)
             end
         end
         local ub = serializeTable(v)
-        local vb = {["activeProfile"] = "Default", ["profiles"] = {}} function saveConfigs() pcall(function ()
-                local c = writefile or make_writefile or (syn and syn.writefile)
-                if not c then
-                    return
+        local vb = {["activeProfile"] = "Default", ["profiles"] = {}} function saveConfigs() end
+        function loadConfigs() pcall(function ()
+                local rf = isfile or (syn and syn.isfile)
+                local df = delfile or (syn and syn.delfile)
+                if rf and df then
+                    if rf("VD_Configs.json") then
+                        pcall(df, "VD_Configs.json")
+                    end
+                    if rf("VD_Settings.json") then
+                        pcall(df, "VD_Settings.json")
+                    end
                 end
-                local d = {["activeProfile"] = vb.activeProfile, ["profiles"] = {}}
-                for c, f in pairs(vb.profiles) do
-                    d.profiles[c] = serializeTable(f)
-                end
-                c(nb, (game:GetService("HttpService")):JSONEncode(d))
             end)
-        end
-        function loadConfigs() vb.profiles.Default = serializeTable(v)
-            local c = readfile or make_readfile or (syn and syn.readfile)
-            local d = isfile or (syn and syn.isfile)
-            if c then
-                if d and d(nb) then
-                    pcall(function ()
-                        local d = c(nb)
-                        if d and d ~= "" then
-                            local c = (game:GetService("HttpService")):JSONDecode(d)
-                            if c and c.profiles then
-                                vb.activeProfile = c.activeProfile or "Default"
-                                for c, d in pairs(c.profiles) do
-                                    local f = {} deserializeTable(f, serializeTable(v)) deserializeTable(f, d) vb.profiles[c] = f
-                                end
-                            end
-                        end
-                    end)
-                elseif d and d(ob) then
-                    pcall(function ()
-                        local d = c(ob)
-                        if d and d ~= "" then
-                            local c = (game:GetService("HttpService")):JSONDecode(d)
-                            if c then
-                                local d = {} deserializeTable(d, serializeTable(v)) deserializeTable(d, c) vb.profiles.Default = d saveConfigs()
-                            end
-                        end
-                    end)
-                end
-            end
         end
         function normalizeSettings() pcall(function ()
                 if type(v.SpeedBoost) ~= "number" then
@@ -3031,8 +3003,8 @@ return (function (...)
             else
                 vb.activeProfile = "Default" deserializeTable(v, vb.profiles.Default)
             end
-            if v.FirstRunVersion ~= "v1.6.5_Premium" then
-                v.FirstRunVersion = "v1.6.5_Premium" saveSettings()
+            if v.FirstRunVersion ~= "v1.0_Premium" then
+                v.FirstRunVersion = "v1.0_Premium" saveSettings()
             end
             normalizeSettings()
             if not q() then
@@ -7036,7 +7008,7 @@ return (function (...)
         end)) titleBar = Instance.new("Frame") titleBar.Size = UDim2.new(1, 0, 0, UI.TitleH) titleBar.BackgroundColor3 = UI.Sidebar titleBar.BackgroundTransparency = 0.05 titleBar.BorderSizePixel = 0 titleBar.Parent = mainFrame
         local pc = Instance.new("Frame") pc.Size = UDim2.new(1, 0, 0, 1) pc.Position = UDim2.new(0, 0, 1, - 1) pc.BackgroundColor3 = UI.StrokeDim pc.BorderSizePixel = 0 pc.Parent = titleBar
         local qc = Instance.new("TextLabel") qc.Name = "TitleLogo" qc.Size = UDim2.new(0, 150, 1, 0) qc.Position = UDim2.new(0,
-        16, 0, 0) qc.BackgroundTransparency = 1 qc.RichText = true qc.Text = "<b>HYPNOSIS</b>  <font color='#7b7e8c'><font size='10'>v1.6.5</font></font>" qc.TextColor3 = UI.Text qc.Font = Enum.Font.Ubuntu qc.TextSize = 13.5 qc.TextXAlignment = Enum.TextXAlignment.Left qc.Parent = titleBar minBtn = Instance.new("TextButton") minBtn.Size = UDim2.new(0,
+        16, 0, 0) qc.BackgroundTransparency = 1 qc.RichText = true qc.Text = "<b>HYPNOSIS</b>  <font color='#7b7e8c'><font size='10'>1.0</font></font>" qc.TextColor3 = UI.Text qc.Font = Enum.Font.Ubuntu qc.TextSize = 13.5 qc.TextXAlignment = Enum.TextXAlignment.Left qc.Parent = titleBar minBtn = Instance.new("TextButton") minBtn.Size = UDim2.new(0,
         24, 0, 24) minBtn.Position = UDim2.new(1, - 54, 0.5, - 12) minBtn.BackgroundTransparency = 1 minBtn.Text = "\226\128\148" minBtn.TextColor3 = UI.TextSub minBtn.Font = Enum.Font.Ubuntu minBtn.TextSize = 14 minBtn.AutoButtonColor = false minBtn.Parent = titleBar minBtn.MouseEnter:Connect(function ()(TweenService:Create(minBtn,
             TweenInfo.new(0.15), {["TextColor3"] = Color3.fromRGB(255, 255, 255)})):Play()
         end) minBtn.MouseLeave:Connect(function ()(TweenService:Create(minBtn, TweenInfo.new(0.15), {["TextColor3"] = UI.TextSub})):Play()
@@ -7328,9 +7300,8 @@ return (function (...)
             ["teleport"] = "Teleport";
             ["teleports"] = "Teleport";
             ["visual"] = "Visuals", ["visuals"] = "Visuals";
-            ["config"] = "Config";
-            ["configs"] = "Config";
-            ["community"] = "Community"}
+            ["config"] = "Settings";
+            ["configs"] = "Settings"}
             if f then
                 local c = ((tostring(f)):lower()):gsub("%s+", "")
                 if g[c] then
@@ -7457,7 +7428,7 @@ return (function (...)
                 local f = Instance.new("TextLabel") f.Size = UDim2.new(1, 0, 0, 20) f.Position = UDim2.new(0, 0,
                 0, 14) f.BackgroundTransparency = 1 f.Text = "No features found" f.TextColor3 = UI.Text f.Font = UI.Font or Enum.Font.Ubuntu f.TextSize = 13.5 f.Parent = c
                 local g = Instance.new("TextLabel") g.Size = UDim2.new(1, 0, 0, 16) g.Position = UDim2.new(0, 0,
-                0, 36) g.BackgroundTransparency = 1 g.Text = "Try searching for:ESP, Farm, Speed, Noclip, Aimbot, Visuals, Config..." g.TextColor3 = UI.Muted g.Font = UI.Font or
+                0, 36) g.BackgroundTransparency = 1 g.Text = "Try searching for:ESP, Farm, Speed, Noclip, Aimbot, Visuals..." g.TextColor3 = UI.Muted g.Font = UI.Font or
                 Enum.Font.Ubuntu g.TextSize = 11 g.Parent = c table.insert(renderedResultCards, c)
                 return
             end
@@ -7551,8 +7522,7 @@ return (function (...)
                 local d = {["Combat"] = "swords";
                 ["Home"] = "home", ["Self"] = "activity", ["ESP"] = "eye", ["Farm"] = "zap";
                 ["Teleport"] = "map-pin", ["Visuals"] = "layers";
-                ["Config"] = "sliders";
-                ["Community"] = "cloud"}
+                ["Settings"] = "sliders"}
                 local f = d[c]
                 if f then
                     local c = t or (syn and syn.getcustomasset)
@@ -7797,7 +7767,7 @@ return (function (...)
             end
             local function w()
                 if not q() and j then
-                    showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning") u(false)
+                    showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning") u(false)
                     return
                 end
                 local c = not t u(c)
@@ -7859,7 +7829,7 @@ return (function (...)
             end)
             local t = function ()
                 if not q() and j then
-                    showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning")
+                    showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
                     return
                 end
                 pcall(g)
@@ -7903,7 +7873,7 @@ return (function (...)
             end
             l.MouseButton1Click:Connect(function ()
                 if not q() and h then
-                    showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning") o(false)
+                    showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning") o(false)
                     return
                 end
                 o(not n) g(n)
@@ -7955,7 +7925,7 @@ return (function (...)
                 end
             end) k.MouseButton1Click:Connect(function ()
                 if not q() and g then
-                    showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning")
+                    showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
                     return
                 end
                 u()
@@ -8030,13 +8000,13 @@ return (function (...)
             end
             u.MouseButton1Click:Connect(function ()
                 if not q() and j then
-                    showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning") E(false)
+                    showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning") E(false)
                     return
                 end
                 E(not C) g(C)
             end) n.MouseButton1Click:Connect(function ()
                 if not q() and j then
-                    showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning")
+                    showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
                     return
                 end
                 D()
@@ -8049,7 +8019,7 @@ return (function (...)
             if s then
                 local c = createKeybindButton(o, i, function ()
                     if not q() and j then
-                        showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning")
+                        showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
                         return
                     end
                     local c = not C E(c) g(c)
@@ -8149,7 +8119,7 @@ return (function (...)
                         end
                     end) k.MouseButton1Click:Connect(function ()
                         if not q() and j then
-                            showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning")
+                            showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
                             return
                         end
                         A = f t.Text = tostring(d) C(false) D()
@@ -8178,7 +8148,7 @@ return (function (...)
             end
             n.MouseButton1Click:Connect(function ()
                 if not q() and j then
-                    showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning")
+                    showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
                     return
                 end
                 C()
@@ -8245,7 +8215,7 @@ return (function (...)
             end
             w.FocusLost:Connect(function ()
                 if not q() and o then
-                    showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning") w.Text = u(v)
+                    showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning") w.Text = u(v)
                     return
                 end
                 local c = w.Text:gsub("[^%d%.%-]", "")
@@ -8280,7 +8250,7 @@ return (function (...)
             local E = false x.InputBegan:Connect(function (c)
                 if c.UserInputType == Enum.UserInputType.MouseButton1 or c.UserInputType == Enum.UserInputType.Touch then
                     if not q() and o then
-                        showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning")
+                        showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
                         return
                     end
                     E = true C(c)
@@ -8327,7 +8297,7 @@ return (function (...)
                 16, 21) r.Font = Enum.Font.Ubuntu r.TextSize = 10 r.AutoButtonColor = true r.Parent = o;
                 (Instance.new("UICorner", r)).CornerRadius = UDim.new(0, 5) r.MouseButton1Click:Connect(function ()
                     if not q() and k then
-                        showNotification("Premium Feature", "Unlock Premium in Config tab!", "warning")
+                        showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
                         return
                     end
                     if j then
@@ -12069,33 +12039,7 @@ return (function (...)
             end
         end
         Kc()
-        local function Lc() tabConfig = createTab("Config", "rbxassetid://7734058803", "Configs") do
-                local function d()
-                    local c = { "None"}
-                    local d = { "None"}
-                    local f = {}
-                    for c, d in pairs(vb.profiles) do
-                        table.insert(f, c)
-                    end
-                    table.sort(f, function (c, d)
-                        if c == "Default" then
-                            return true
-                        end
-                        if d == "Default" then
-                            return false
-                        end
-                        return c:lower() < d:lower()
-                    end)
-                    for f, g in ipairs(f) do
-                        table.insert(c, g) table.insert(d, g)
-                    end
-                    if controlRegistry.SurvivorConfigProfile and controlRegistry.SurvivorConfigProfile.updateOptions then
-                        controlRegistry.SurvivorConfigProfile.updateOptions(c, d, v.SurvivorConfigProfile)
-                    end
-                    if controlRegistry.KillerConfigProfile and controlRegistry.KillerConfigProfile.updateOptions then
-                        controlRegistry.KillerConfigProfile.updateOptions(c, d, v.KillerConfigProfile)
-                    end
-                end
+        local function Lc() tabConfig = createTab("Settings", "rbxassetid://7734058803", "Settings") do
                 createSection(tabConfig, "Premium License +", UI.Accent)
                 local f = Instance.new("Frame") f.Size = UDim2.new(1, 0, 0, 80) f.BackgroundColor3 = UI.Card f.BackgroundTransparency = 0.5 f.Parent = tabConfig;
                 (Instance.new("UICorner", f)).CornerRadius = UDim.new(0, UI.CardRadius);
@@ -12153,112 +12097,6 @@ return (function (...)
                             h() j.Text = ""
                         end
                     end)
-                end) createSection(tabConfig, "Profile Management", UI.Accent)
-                local p = Instance.new("Frame") p.Size = UDim2.new(1, 0, 0, 50) p.BackgroundColor3 = UI.Card p.BackgroundTransparency = 0.5 p.Parent = tabConfig;
-                (Instance.new("UICorner", p)).CornerRadius = UDim.new(0, UI.CardRadius);
-                (Instance.new("UIStroke", p)).Color = UI.Stroke
-                local r = Instance.new("TextLabel") r.Size = UDim2.new(1, - 20, 1, 0) r.Position = UDim2.new(0, 10,
-                0, 0) r.BackgroundTransparency = 1 r.Text = "Create multiple configurations (e.g.Killer, Survivor) to quickly save and switch your settings." r.TextColor3 = UI.TextSub r.Font = Enum.Font.Ubuntu r.TextSize = 12 r.TextWrapped = true r.TextXAlignment = Enum.TextXAlignment.Left r.Parent = p
-                local t = Instance.new("Frame") t.Size = UDim2.new(1, 0, 0, 80) t.BackgroundColor3 = UI.Card t.BackgroundTransparency = 0.5 t.Parent = tabConfig;
-                (Instance.new("UICorner", t)).CornerRadius = UDim.new(0, UI.CardRadius)
-                local u = Instance.new("UIStroke", t) u.Color = UI.Stroke
-                local x = Instance.new("Frame") x.Size = UDim2.new(1, - 24, 0, 32) x.Position = UDim2.new(0, 12,
-                0, 10) x.BackgroundColor3 = UI.Elevated x.BorderSizePixel = 0 x.Parent = t;
-                (Instance.new("UICorner", x)).CornerRadius = UDim.new(0, 5)
-                local y = Instance.new("UIStroke", x) y.Color = UI.Stroke
-                local z = Instance.new("TextBox") z.Size = UDim2.new(1, - 20, 1, 0) z.Position = UDim2.new(0, 10,
-                0, 0) z.BackgroundTransparency = 1 z.Text = "" z.PlaceholderText = "Configuration name (e.g.Killer)..." z.PlaceholderColor3 = UI.Muted z.TextColor3 = UI.Text z.Font = Enum.Font.Ubuntu z.TextSize = 12.5 z.TextXAlignment = Enum.TextXAlignment.Left z.ClearTextOnFocus = true z.Parent = x z.Focused:Connect(function ()(TweenService:Create(y,
-                    TweenInfo.new(0.15), {["Color"] = UI.Accent})):Play()
-                end) z.FocusLost:Connect(function ()(TweenService:Create(y, TweenInfo.new(0.15), {["Color"] = UI.Stroke})):Play()
-                end)
-                local A = Instance.new("TextButton") A.Size = UDim2.new(1, - 24, 0, 26) A.Position = UDim2.new(0,
-                12, 0, 48) A.BackgroundColor3 = UI.Elevated A.Text = "SAVE CURRENT SETTINGS" A.TextColor3 = UI.Text A.Font = Enum.Font.Ubuntu A.TextSize = 11.5 A.AutoButtonColor = false A.Parent = t;
-                (Instance.new("UICorner", A)).CornerRadius = UDim.new(0, 5)
-                local B = Instance.new("UIStroke", A) B.Color = UI.Stroke B.Thickness = 0.5 A.MouseEnter:Connect(function ()(TweenService:Create(A,
-                    TweenInfo.new(0.15), {["BackgroundColor3"] = Color3.fromRGB(35, 38, 50)})):Play()
-                end) A.MouseLeave:Connect(function ()(TweenService:Create(A, TweenInfo.new(0.15), {["BackgroundColor3"] = UI.Elevated})):Play()
-                end)
-                local E = Instance.new("Frame") E.Size = UDim2.new(1, 0, 0, 0) E.BackgroundTransparency = 1 E.AutomaticSize = Enum.AutomaticSize.Y E.BorderSizePixel = 0 E.Parent = tabConfig
-                local F = Instance.new("UIListLayout") F.Padding = UDim.new(0, 6) F.SortOrder = Enum.SortOrder.LayoutOrder F.Parent = E
-                local function G()
-                    for c, d in ipairs(E:GetChildren()) do
-                        if d:IsA("Frame") then
-                            d:Destroy()
-                        end
-                    end
-                    local c = {}
-                    for d, f in pairs(vb.profiles) do
-                        table.insert(c, d)
-                    end
-                    table.sort(c, function (c, d)
-                        if c == "Default" then
-                            return true
-                        end
-                        if d == "Default" then
-                            return false
-                        end
-                        return c:lower() < d:lower()
-                    end)
-                    for c, d in ipairs(c) do
-                        local f = (vb.activeProfile == d)
-                        local g = Instance.new("Frame") g.Size = UDim2.new(1, 0, 0, 42) g.BackgroundColor3 = UI.Card g.BackgroundTransparency = f and 0.3 or 0.6 g.Parent = E;
-                        (Instance.new("UICorner", g)).CornerRadius = UDim.new(0, UI.CardRadius)
-                        local h = Instance.new("UIStroke", g) h.Color = f and Color3.fromRGB(240, 242, 250) or UI.Stroke h.Thickness = f and 1 or 0.8
-                        local i = Instance.new("TextLabel") i.Size = UDim2.new(1, f and - 150 or - 80, 1, 0) i.Position = UDim2.new(0,
-                        12, 0, 0) i.BackgroundTransparency = 1 i.Text = d ..((f and "  [ACTIVE]" or "")) i.TextColor3 = UI.Text i.Font = f and Enum.Font.Ubuntu or Enum.Font.Ubuntu i.TextSize = 13 i.TextXAlignment = Enum.TextXAlignment.Left i.Parent = g
-                        local j = Instance.new("Frame") j.Size = UDim2.new(0, f and 60 or 126, 1, 0) j.Position = UDim2.new(1,
-                        f and - 70 or - 136, 0, 0) j.BackgroundTransparency = 1 j.Parent = g
-                        local k = Instance.new("UIListLayout") k.FillDirection = Enum.FillDirection.Horizontal k.HorizontalAlignment = Enum.HorizontalAlignment.Right k.VerticalAlignment = Enum.VerticalAlignment.Center k.Padding = UDim.new(0,
-                        6) k.Parent = j
-                        if not f then
-                            local c = Instance.new("TextButton") c.Size = UDim2.new(0, 60, 0, 22) c.BackgroundColor3 = UI.Elevated c.Text = "LOAD" c.TextColor3 = UI.Text c.Font = Enum.Font.Ubuntu c.TextSize = 10 c.AutoButtonColor = false c.Parent = j;
-                            (Instance.new("UICorner", c)).CornerRadius = UDim.new(0, 5)
-                            local f = Instance.new("UIStroke", c) f.Color = UI.Stroke f.Thickness = 0.8 c.MouseEnter:Connect(function ()(TweenService:Create(c,
-                                TweenInfo.new(0.15), {["BackgroundColor3"] = Color3.fromRGB(35, 38, 50)})):Play()
-                            end) c.MouseLeave:Connect(function ()(TweenService:Create(c, TweenInfo.new(0.15),
-                                {["BackgroundColor3"] = UI.Elevated})):Play()
-                            end) c.MouseButton1Click:Connect(function () loadProfile(d) G() showNotification("Profile Loaded",
-                                "Configuration '" ..(d .."' successfully loaded!"), "success")
-                            end)
-                        end
-                        if d ~= "Default" then
-                            local c = Instance.new("TextButton") c.Size = UDim2.new(0, 60, 0, 22) c.BackgroundColor3 = UI.Elevated c.Text = "DELETE" c.TextColor3 = UI.Text c.Font = Enum.Font.Ubuntu c.TextSize = 10 c.AutoButtonColor = false c.Parent = j;
-                            (Instance.new("UICorner", c)).CornerRadius = UDim.new(0, 5)
-                            local f = Instance.new("UIStroke", c) f.Color = Color3.fromRGB(90, 40, 50) f.Thickness = 0.8 c.MouseEnter:Connect(function ()(TweenService:Create(c,
-                                TweenInfo.new(0.15), {["BackgroundColor3"] = Color3.fromRGB(50, 25, 32)})):Play()
-                            end) c.MouseLeave:Connect(function ()(TweenService:Create(c, TweenInfo.new(0.15),
-                                {["BackgroundColor3"] = UI.Elevated})):Play()
-                            end) c.MouseButton1Click:Connect(function () vb.profiles[d] = nil
-                                if vb.activeProfile == d then
-                                    loadProfile("Default")
-                                else
-                                    saveConfigs()
-                                end
-                                G() showNotification("Profile Deleted", "Configuration '" ..(d .."' has been removed."),
-                                "info")
-                            end)
-                        end
-                    end
-                    pcall(d)
-                end
-                A.MouseButton1Click:Connect(function ()
-                    local c = z.Text:gsub("^%s*(.-)%s*$", "%1")
-                    local d = c
-                    if d == "" then
-                        d = vb.activeProfile or "Default"
-                    end
-                    if d:len() > 20 then
-                        showNotification("Error", "Configuration name is too long (max 20 chars)", "error")
-                        return
-                    end
-                    task.spawn(function () vb.profiles[d] = serializeTable(v) vb.activeProfile = d saveConfigs() z.Text = "" pcall(G) showNotification("Profile Saved",
-                        "Configuration '" ..(d .."' successfully saved!"), "success")
-                    end)
-                end) G()
-                local H = createCollapsibleGroup(tabConfig, "Auto-Config Switcher", UI.AccentGreen) controlRegistry.SurvivorConfigProfile = createSelector(H.content,
-                "Survivor Config", { "None"}, { "None"}, v.SurvivorConfigProfile, function (c) v.SurvivorConfigProfile = c pcall(saveSettings)
-                end) controlRegistry.KillerConfigProfile = createSelector(H.content, "Killer Config", { "None"}, { "None"},
-                v.KillerConfigProfile, function (c) v.KillerConfigProfile = c pcall(saveSettings)
                 end) createSection(tabConfig, "Settings & Keybinds", UI.Accent)
                 local function I(c, d, f)
                     local g = Instance.new("Frame") g.Size = UDim2.new(1, 0, 0, 32) g.BackgroundColor3 = UI.Card g.BackgroundTransparency = 0.5 g.BorderSizePixel = 0 g.Parent = c;
@@ -12372,80 +12210,7 @@ return (function (...)
                 end
                 task.defer(function () P(Q)
                 end) controlRegistry.TopBarColor = createSelector(tabConfig, "Top Bar Color", M, N, Q, function (c) P(c)
-                end, UI.Accent) createSection(tabConfig, "Import / Export Configs", UI.AccentCyan)
-                local R = Instance.new("Frame") R.Size = UDim2.new(1, 0, 0, 80) R.BackgroundColor3 = UI.Card R.BackgroundTransparency = 0.7 R.BorderSizePixel = 0 R.Parent = tabConfig;
-                (Instance.new("UICorner", R)).CornerRadius = UDim.new(0, UI.CardRadius);
-                (Instance.new("UIStroke", R)).Color = UI.StrokeDim
-                local S = Instance.new("TextLabel") S.Size = UDim2.new(1, - 20, 0, 18) S.Position = UDim2.new(0,
-                10, 0, 6) S.BackgroundTransparency = 1 S.Text = "Import Config (paste JSON below)" S.TextColor3 = UI.Text S.Font = Enum.Font.Ubuntu S.TextSize = 12 S.TextXAlignment = Enum.TextXAlignment.Left S.Parent = R
-                local T = Instance.new("TextBox") T.Size = UDim2.new(0.72, - 10, 0, 26) T.Position = UDim2.new(0,
-                10, 0, 28) T.BackgroundColor3 = UI.Elevated T.BorderSizePixel = 0 T.Text = "" T.PlaceholderText = "{\"SkillCheckMode\":\"Perfect\",...}" T.TextColor3 = UI.Text T.PlaceholderColor3 = UI.Muted T.Font = Enum.Font.Ubuntu T.TextSize = 11 T.ClearTextOnFocus = false T.TextXAlignment = Enum.TextXAlignment.Left;
-                (Instance.new("UICorner", T)).CornerRadius = UDim.new(0, 6)
-                local U = Instance.new("UIPadding", T) U.PaddingLeft = UDim.new(0, 6) T.Parent = R
-                local V = Instance.new("TextButton") V.Size = UDim2.new(0.28, - 10, 0, 26) V.Position = UDim2.new(0.72,
-                5, 0, 28) V.BackgroundColor3 = UI.Elevated V.Text = "IMPORT" V.TextColor3 = UI.Text V.Font = Enum.Font.Ubuntu V.TextSize = 11 V.AutoButtonColor = false;
-                (Instance.new("UICorner", V)).CornerRadius = UDim.new(0, 5)
-                local W = Instance.new("UIStroke", V) W.Color = UI.Stroke W.Thickness = 0.8 V.Parent = R V.MouseEnter:Connect(function ()(TweenService:Create(V,
-                    TweenInfo.new(0.15), {["BackgroundColor3"] = Color3.fromRGB(35, 38, 50)})):Play();
-                    (TweenService:Create(W, TweenInfo.new(0.15), {["Color"] = UI.Accent})):Play()
-                end) V.MouseLeave:Connect(function ()(TweenService:Create(V, TweenInfo.new(0.15), {["BackgroundColor3"] = UI.Elevated})):Play();
-                    (TweenService:Create(W, TweenInfo.new(0.15), {["Color"] = UI.Stroke})):Play()
-                end) V.MouseButton1Click:Connect(function ()
-                    local c = T.Text
-                    if c == "" then
-                        showNotification("Import Config", "Paste a JSON config string first!", "warning")
-                        return
-                    end
-                    local d, f = pcall(function ()
-                        return (game:GetService("HttpService")):JSONDecode(c)
-                    end)
-                    if not d or type(f) ~= "table" then
-                        showNotification("Import Config", "Invalid JSON! Check the format.", "error")
-                        return
-                    end
-                    local g = 0
-                    local h = pcall(function () deserializeTable(v, ub) deserializeTable(v, f)
-                        if not q() then
-                            D()
-                        end
-                    end)
-                    if h then
-                        for a, b in pairs(f) do
-                            g = g + 1
-                        end
-                    end
-                    pcall(saveSettings)
-                    if w then
-                        pcall(w)
-                    end
-                    showNotification("Import Config", "Imported " ..(g .." settings successfully!"), "success") T.Text = ""
-                end) createButton(tabConfig, "Get Config JSON (copies to clipboard)", "Copy", function () task.spawn(function ()
-                        local c, d = pcall(function ()
-                            local c = serializeTable(v)
-                            return (game:GetService("HttpService")):JSONEncode(c)
-                        end)
-                        if c and (d and # d > 0) then
-                            local c = false pcall(function ()
-                                if setclipboard then
-                                    setclipboard(d) c = true
-                                elseif Clipboard and Clipboard.set then
-                                    Clipboard.set(d) c = true
-                                end
-                            end)
-                            if T then
-                                T.Text = d
-                            end
-                            if c then
-                                showNotification("Get Config JSON", "Config JSON copied to clipboard!", "success")
-                            else
-                                showNotification("Get Config JSON", "Config JSON generated! (Copied to text box above)",
-                                "success")
-                            end
-                        else
-                            showNotification("Get Config JSON", "Failed to encode settings!", "error")
-                        end
-                    end)
-                end, UI.Accent, "GetConfigJson") createSection(tabConfig, "Active Hotkeys", UI.AccentGreen)
+                end, UI.Accent) createSection(tabConfig, "Active Hotkeys", UI.AccentGreen)
                 local X = Instance.new("Frame") X.Size = UDim2.new(1, 0, 0, 180) X.BackgroundColor3 = UI.Card X.BackgroundTransparency = 0.7 X.BorderSizePixel = 0 X.ClipsDescendants = true X.Parent = tabConfig;
                 (Instance.new("UICorner", X)).CornerRadius = UDim.new(0, UI.CardRadius);
                 (Instance.new("UIStroke", X)).Color = UI.StrokeDim
@@ -12838,527 +12603,11 @@ return (function (...)
                 end
                 gb.MouseButton1Click:Connect(jb) pcall(function () gb.TouchTap:Connect(jb)
                 end) pcall(function () gb.Activated:Connect(jb)
-                end) _G.VD_RefreshProfileList = G
+                end)
             end
         end
         Lc()
-        local function Mc() tabCommunity = createTab("Community", "rbxassetid://7733746980", "Config Hub") do
-                local c = {}
-                local d = c
-                local f = {}
-                local g = {["likes"] = {};
-                ["loads"] = {}}
-                local function h(c, d, f)
-                    local g = getRequestFunction()
-                    if not g then
-                        return nil
-                    end
-                    local h = {["Content-Type"] = "application/json";
-                    ["x-vd-build"] = o}
-                    if d == "POST" then
-                        h.Prefer = "return=minimal"
-                    end
-                    local i = ((F or _G.VD_SERVER_URL or "http://78.154.103.2:9156")) ..("/api/configs" ..((c or "")))
-                    local j, k = pcall(g, {["Url"] = i;
-                    ["Method"] = d, ["Headers"] = h, ["Body"] = f})
-                    if not j then
-                    else
-                    end
-                    return j and k or nil
-                end
-                local function i()
-                    local c = h("/rest/v1/config_interactions?username=eq." ..httpService:UrlEncode(localPlayer.Name),
-                    "GET")
-                    if c and ((c.StatusCode == 200 or c.status == 200)) then
-                        local d, f = pcall(function ()
-                            return httpService:JSONDecode(c.Body)
-                        end)
-                        if d and type(f) == "table" then
-                            g.likes = {} g.loads = {}
-                            for c, d in ipairs(f) do
-                                if d.interaction_type == "like" then
-                                    g.likes[d.config_name] = true
-                                elseif d.interaction_type == "load" then
-                                    g.loads[d.config_name] = true
-                                end
-                            end
-                        end
-                    end
-                    local d = h("/rest/v1/rpc/get_config_stats", "POST", "{}")
-                    if d and ((d.StatusCode == 200 or d.status == 200)) then
-                        local c, g = pcall(function ()
-                            return httpService:JSONDecode(d.Body)
-                        end)
-                        if c and type(g) == "table" then
-                            f = {}
-                            for c, d in ipairs(g) do
-                                f[d.config_name] = {["likes"] = tonumber(d.likes_count) or 0, ["loads"] = tonumber(d.loads_count) or 0}
-                            end
-                        end
-                    end
-                end
-                local function j(c)
-                    local d = g.likes[c]
-                    if d then
-                        local d = string.format("/rest/v1/config_interactions?username=eq.%s&config_name=eq.%s&interaction_type=eq.like",
-                        httpService:UrlEncode(localPlayer.Name), httpService:UrlEncode(c)) task.spawn(function () h(d,
-                            "DELETE")
-                        end) g.likes[c] = nil
-                        if f[c] then
-                            f[c].likes = math.max(0, f[c].likes - 1)
-                        end
-                    else
-                        local d = httpService:JSONEncode({["username"] = localPlayer.Name, ["config_name"] = c;
-                        ["interaction_type"] = "like"}) task.spawn(function () h("/rest/v1/config_interactions",
-                            "POST", d)
-                        end) g.likes[c] = true
-                        if not f[c] then
-                            f[c] = {["likes"] = 0;
-                            ["loads"] = 0}
-                        end
-                        f[c].likes = f[c].likes + 1
-                    end
-                end
-                local function k(c)
-                    local d = g.loads[c]
-                    if not d then
-                        local d = httpService:JSONEncode({["username"] = localPlayer.Name;
-                        ["config_name"] = c;
-                        ["interaction_type"] = "load"}) task.spawn(function () h("/rest/v1/config_interactions",
-                            "POST", d)
-                        end) g.loads[c] = true
-                        if not f[c] then
-                            f[c] = {["likes"] = 0, ["loads"] = 0}
-                        end
-                        f[c].loads = f[c].loads + 1
-                    end
-                end
-                createSection(tabCommunity, "Config Hub", UI.Accent)
-                local l = Instance.new("Frame") l.Size = UDim2.new(1, 0, 0, 60) l.BackgroundColor3 = UI.Card l.BackgroundTransparency = 0.5 l.Parent = tabCommunity;
-                (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, UI.CardRadius);
-                (Instance.new("UIStroke", l)).Color = UI.Stroke
-                local m = Instance.new("TextLabel") m.Size = UDim2.new(1, - 20, 1, 0) m.Position = UDim2.new(0, 10,
-                0, 0) m.BackgroundTransparency = 1 m.Text = "Browse & share configurations with the community.Submit your own or load one from the feed below." m.TextColor3 = UI.Text m.Font = Enum.Font.Ubuntu m.TextSize = 12 m.TextWrapped = true m.TextXAlignment = Enum.TextXAlignment.Left m.Parent = l createSection(tabCommunity,
-                "Share Your Config", UI.AccentGreen)
-                local n = "VD_ShareCooldown_v2.json"
-                local p = 0 pcall(function ()
-                    if delfile and (isfile and isfile("VD_ShareCooldown_v1.json")) then
-                        delfile("VD_ShareCooldown_v1.json")
-                    end
-                    if isfile and isfile(n) then
-                        local c = readfile(n)
-                        local d = httpService:JSONDecode(c)
-                        if d and d.t then
-                            p = d.t
-                        end
-                    end
-                end)
-                local r = Instance.new("Frame") r.Size = UDim2.new(1, 0, 0, 195) r.BackgroundColor3 = UI.Card r.BackgroundTransparency = 0.9 r.Parent = tabCommunity;
-                (Instance.new("UICorner", r)).CornerRadius = UDim.new(0, UI.CardRadius)
-                local s = Instance.new("UIStroke", r) s.Color = UI.StrokeDim s.Thickness = 0.8
-                local t = Instance.new("TextBox") t.Size = UDim2.new(0.5, - 16, 0, 30) t.Position = UDim2.new(0,
-                12, 0, 12) t.BackgroundColor3 = UI.Card t.BackgroundTransparency = 0.6 t.BorderSizePixel = 0 t.Text = "" t.PlaceholderText = "Config Title..." t.PlaceholderColor3 = UI.Muted t.TextColor3 = UI.Text t.Font = Enum.Font.Ubuntu t.TextSize = 11.5 t.Parent = r;
-                (Instance.new("UICorner", t)).CornerRadius = UDim.new(0, 6)
-                local u = Instance.new("UIStroke", t) u.Color = UI.StrokeDim u.Thickness = 0.8
-                local x = Instance.new("TextBox") x.Size = UDim2.new(0.5, - 16, 0, 30) x.Position = UDim2.new(0.5,
-                4, 0, 12) x.BackgroundColor3 = UI.Card x.BackgroundTransparency = 0.6 x.BorderSizePixel = 0 x.Text = "" x.PlaceholderText = "Author Name..." x.PlaceholderColor3 = UI.Muted x.TextColor3 = UI.Text x.Font = Enum.Font.Ubuntu x.TextSize = 11.5 x.Parent = r;
-                (Instance.new("UICorner", x)).CornerRadius = UDim.new(0, 6)
-                local y = Instance.new("UIStroke", x) y.Color = UI.StrokeDim y.Thickness = 0.8
-                local z = Instance.new("TextBox") z.Size = UDim2.new(1, - 24, 0, 44) z.Position = UDim2.new(0, 12,
-                0, 48) z.BackgroundColor3 = UI.Card z.BackgroundTransparency = 0.6 z.BorderSizePixel = 0 z.Text = "" z.PlaceholderText = "Describe your config (playstyle, keybinds, tips)..." z.PlaceholderColor3 = UI.Muted z.TextColor3 = UI.Text z.Font = Enum.Font.Ubuntu z.TextSize = 11 z.TextWrapped = true z.TextXAlignment = Enum.TextXAlignment.Left z.TextYAlignment = Enum.TextYAlignment.Top z.Parent = r;
-                (Instance.new("UICorner", z)).CornerRadius = UDim.new(0, 6)
-                local A = Instance.new("UIStroke", z) A.Color = UI.StrokeDim A.Thickness = 0.8
-                local B = Instance.new("TextLabel") B.Size = UDim2.new(0.25, 0, 0, 24) B.Position = UDim2.new(0,
-                12, 0, 98) B.BackgroundTransparency = 1 B.Text = "Category:" B.TextColor3 = UI.TextSub B.Font = Enum.Font.Ubuntu B.TextSize = 11 B.TextXAlignment = Enum.TextXAlignment.Left B.Parent = r
-                local C = "LEGIT"
-                local E = { "LEGIT", "RAGE";
-                "FARM", "SURVIVOR", "KILLER"}
-                local function G(c, d)
-                    local f = Instance.new("TextButton") f.Size = UDim2.new(0.13, 0, 0, 20) f.Position = UDim2.new(0.26 + d * 0.14,
-                    0, 0, 100) f.BackgroundColor3 = UI.Card f.BackgroundTransparency = 0.6 f.Text = c f.TextColor3 = UI.TextSub f.Font = Enum.Font.Ubuntu f.TextSize = 9 f.Parent = r;
-                    (Instance.new("UICorner", f)).CornerRadius = UDim.new(0, 4)
-                    local g = Instance.new("UIStroke", f) g.Color = UI.StrokeDim
-                    local function h()
-                        if C == c then
-                            f.BackgroundColor3 = Color3.fromRGB(240, 242, 250) f.BackgroundTransparency = 0 f.TextColor3 = Color3.fromRGB(15,
-                            16, 22) g.Color = Color3.fromRGB(255, 255, 255) g.Thickness = 1
-                        else
-                            f.BackgroundColor3 = UI.Elevated f.BackgroundTransparency = 0.4 f.TextColor3 = UI.TextSub g.Color = UI.StrokeDim g.Thickness = 0.8
-                        end
-                    end
-                    f.MouseButton1Click:Connect(function () C = c pcall(function () _G.VD_UpdateCatButtons()
-                        end)
-                    end) f.Name = "Cat_" ..c
-                    return h
-                end
-                local H = {}
-                for c, d in ipairs(E) do
-                    table.insert(H, G(d, c - 1))
-                end
-                _G.VD_UpdateCatButtons = function ()
-                    for a, b in ipairs(H) do
-                        pcall(b)
-                    end
-                end
-                _G.VD_UpdateCatButtons()
-                local I = Instance.new("TextLabel") I.Size = UDim2.new(1, - 24, 0, 14) I.Position = UDim2.new(0,
-                12, 0, 128) I.BackgroundTransparency = 1 I.Text = "" I.TextColor3 = Color3.fromRGB(220, 150, 80) I.Font = Enum.Font.Ubuntu I.TextSize = 10 I.TextXAlignment = Enum.TextXAlignment.Center I.Parent = r
-                local J = Instance.new("TextButton") J.Size = UDim2.new(1, - 24, 0, 28) J.Position = UDim2.new(0,
-                12, 0, 144) J.BackgroundColor3 = UI.Elevated J.Text = "PUBLISH CONFIG" J.TextColor3 = UI.Text J.Font = Enum.Font.Ubuntu J.TextSize = 11 J.Parent = r;
-                (Instance.new("UICorner", J)).CornerRadius = UDim.new(0, 5)
-                local K = Instance.new("UIStroke", J) K.Color = UI.Stroke K.Thickness = 0.8
-                local function L()
-                    local c = tick()
-                    local d = c - p
-                    local f = 86400
-                    if d < f then
-                        local c = f - d
-                        local g = math.floor(c / 3600)
-                        local h = math.floor(((c % 3600)) / 60) I.Text = string.format("Cooldown:%dh %02dm remaining",
-                        g, h) J.BackgroundColor3 = UI.Elevated J.TextColor3 = UI.Muted K.Color = UI.StrokeDim
-                    else
-                        I.Text = "Ready to publish" J.BackgroundColor3 = UI.Elevated J.TextColor3 = UI.Text K.Color = UI.Stroke
-                    end
-                end
-                L() J.MouseButton1Click:Connect(function ()
-                    local c = tick()
-                    local d = 86400
-                    if c - p < d then
-                        local f = d - ((c - p))
-                        local g = math.floor(f / 3600)
-                        local h = math.floor(((f % 3600)) / 60) showNotification("Config Hub", string.format("Cooldown active! %dh %02dm left.",
-                        g, h), "warning")
-                        return
-                    end
-                    local f = t.Text:gsub("^%s*(.-)%s*$", "%1")
-                    local g = x.Text:gsub("^%s*(.-)%s*$", "%1")
-                    local h = z.Text:gsub("^%s*(.-)%s*$", "%1")
-                    if f == "" or g == "" then
-                        showNotification("Config Hub", "Please fill in Config Title and Author Name!", "warning")
-                        return
-                    end
-                    if h == "" then
-                        h = "No description provided."
-                    end
-                    local i = serializeTable(v)
-                    local j = "cfg_" ..tostring(math.random(1000, 9999))
-                    local k = {["id"] = j, ["Name"] = f;
-                    ["Author"] = g;
-                    ["Description"] = h, ["Category"] = C;
-                    ["Config"] = i}
-                    local l = httpService:JSONEncode(k)
-                    local m = pcall(function ()
-                        if setclipboard then
-                            setclipboard(l)
-                        elseif Clipboard and Clipboard.set then
-                            Clipboard.set(l)
-                        end
-                    end)
-                    local o = false
-                    if v.AntiWiggle == true or v.FakeLag == true or v.Desync == true or v.RevolverAutofarm == true or v.AutoFleeKiller == true or v.SpearTrajectory == true or v.SpearTrajectoryNoclip == true or
-                    v.BlockVaultPalletInteraction == true or v.NoclipVaultsPallets == true or v.FrenzyParry == true or v.IgnoreAbysswalkerLunge == true or (v.SpearAimbot and v.SpearAimbot.Enabled == true) or
-                    (v.Stalker and ((v.Stalker.AutoDodge == true or v.Stalker.NoCooldown == true or v.Stalker.KillGrab == true))) or (v.Theme ~= nil and (v.Theme ~= "Default" and
-                    v.Theme ~= "Old")) then
-                        o = true
-                    end
-                    local q = o and " Premium Features Detected!" or " Completely Free Config!"
-                    local r = { {["name"] = "Config ID";
-                    ["value"] = "`" ..(j .."`");
-                    ["inline"] = true};
-                    {["name"] = "Title";
-                    ["value"] = f, ["inline"] = true}, {["name"] = "Author";
-                    ["value"] = g;
-                    ["inline"] = true};
-                    {["name"] = "Category";
-                    ["value"] = C;
-                    ["inline"] = true};
-                    {["name"] = "Description", ["value"] = h;
-                    ["inline"] = false}, {["name"] = "Premium Status";
-                    ["value"] = q, ["inline"] = false}}
-                    local s = 950
-                    if # l <= s then
-                        table.insert(r, {["name"] = "Config Data", ["value"] = "```json\n" ..(l .."\n```"), ["inline"] = false})
-                    else
-                        local c = 1
-                        for d = 1, # l, s do
-                            local f = l:sub(d, (d + s) - 1) table.insert(r, {["name"] = "Config Data (Part " ..(c ..")"),
-                            ["value"] = "```json\n" ..(f .."\n```");
-                            ["inline"] = false}) c = c + 1
-                        end
-                    end
-                    local u = ((((# f + # g) + # C) + # h) + # l) + 300 task.spawn(function ()
-                        local c, d
-                        if u <= 5800 then
-                            c, d = pcall(function ()
-                                return makeRequest("/api/log", "POST", httpService:JSONEncode({["embeds"] = { {["title"] = "New Config Submission!";
-                                ["color"] = 5814783, ["fields"] = r}}}))
-                            end)
-                        else
-                            c, d = pcall(function ()
-                                return makeRequest("/api/log", "POST", httpService:JSONEncode({["embeds"] = { {["title"] = "New Config Submission! (Split)",
-                                ["color"] = 5814783, ["fields"] = { {["name"] = "Config ID";
-                                ["value"] = "`" ..(j .."`"), ["inline"] = true};
-                                {["name"] = "Title", ["value"] = f;
-                                ["inline"] = true}, {["name"] = "Author";
-                                ["value"] = g;
-                                ["inline"] = true}, {["name"] = "Category";
-                                ["value"] = C, ["inline"] = true};
-                                {["name"] = "Description";
-                                ["value"] = h;
-                                ["inline"] = false};
-                                {["name"] = "Premium Status";
-                                ["value"] = q;
-                                ["inline"] = false}}}}}))
-                            end)
-                            if c and d then
-                                local c = d.StatusCode or d.status
-                                if tostring(c) == "204" or tostring(c) == "200" or tostring(c) == "201" then
-                                    task.spawn(function ()
-                                        local c = 1900
-                                        local d = 1
-                                        for g = 1, # l, c do
-                                            local h = l:sub(g, (g + c) - 1)
-                                            local i = {["content"] = string.format("Config Data for **%s** (`%s`) Part %d:\n```json\n%s\n```",
-                                            f, j, d, h)} makeRequest("/api/log", "POST", httpService:JSONEncode(i)) d = d + 1 task.wait(0.5)
-                                        end
-                                    end)
-                                end
-                            end
-                        end
-                        if c and d then
-                            local c = d.StatusCode or d.status
-                            if tostring(c) == "204" or tostring(c) == "200" or tostring(c) == "201" then
-                                p = tick() pcall(function ()
-                                    if writefile then
-                                        writefile(n, httpService:JSONEncode({["t"] = p}))
-                                    end
-                                end) L() showNotification("Config Shared", "Submitted successfully! Copied to clipboard.",
-                                "success")
-                            else
-                                showNotification("Webhook Error", "Server returned status:" ..tostring(c), "error")
-                            end
-                        else
-                            local f = not c and tostring(d) or "No response from request function" showNotification("Webhook Error",
-                            "Failed:" ..f:sub(1, 40), "error")
-                        end
-                    end) t.Text = "" z.Text = ""
-                end) createSection(tabCommunity, "Community Configurations", UI.AccentCyan)
-                local M = "Most Liked"
-                local N = Instance.new("Frame") N.Size = UDim2.new(1, 0, 0, 24) N.BackgroundTransparency = 1 N.Parent = tabCommunity
-                local O = Instance.new("UIListLayout") O.FillDirection = Enum.FillDirection.Horizontal O.Padding = UDim.new(0,
-                6) O.SortOrder = Enum.SortOrder.LayoutOrder O.Parent = N
-                local P = Instance.new("Frame") P.Size = UDim2.new(1, 0, 0, 0) P.BackgroundTransparency = 1 P.AutomaticSize = Enum.AutomaticSize.Y P.Parent = tabCommunity
-                local Q = Instance.new("UIListLayout") Q.Padding = UDim.new(0, 6) Q.SortOrder = Enum.SortOrder.LayoutOrder Q.Parent = P
-                local function R()
-                    local c = {}
-                    for d, f in ipairs(d) do
-                        table.insert(c, f)
-                    end
-                    if M == "Newest First" then
-                        local d = {}
-                        for f = # c, 1, - 1 do
-                            table.insert(d, c[f])
-                        end
-                        return d
-                    elseif M == "Oldest First" then
-                        return c
-                    elseif M == "Most Liked" then
-                        table.sort(c, function (c, d)
-                            local g = f[c.Name]
-                            local h = f[d.Name]
-                            local i = ((c.Likes or 0)) + ((g and g.likes or 0))
-                            local j = ((d.Likes or 0)) + ((h and h.likes or 0))
-                            return i > j
-                        end)
-                        return c
-                    elseif M == "Most Loaded" then
-                        table.sort(c, function (c, d)
-                            local g = f[c.Name]
-                            local h = f[d.Name]
-                            local i = ((c.Loads or 0)) + ((g and g.loads or 0))
-                            local j = ((d.Loads or 0)) + ((h and h.loads or 0))
-                            return i > j
-                        end)
-                        return c
-                    end
-                    return c
-                end
-                local function S()
-                    for c, d in ipairs(P:GetChildren()) do
-                        if d:IsA("Frame") or d:IsA("TextLabel") then
-                            d:Destroy()
-                        end
-                    end
-                    local c = R()
-                    if # c == 0 then
-                        local c = Instance.new("TextLabel") c.Size = UDim2.new(1, 0, 0, 40) c.BackgroundTransparency = 1 c.Text = "No community configurations available.Be the first to share one!" c.TextColor3 = UI.Muted c.Font = Enum.Font.Ubuntu c.TextSize = 11.5 c.Parent = P
-                        return
-                    end
-                    for c, d in ipairs(c) do
-                        local h = Instance.new("Frame") h.Size = UDim2.new(1, 0, 0, 95) h.BackgroundColor3 = UI.Card h.BackgroundTransparency = 0.5 h.Parent = P;
-                        (Instance.new("UICorner", h)).CornerRadius = UDim.new(0, UI.CardRadius)
-                        local i = Instance.new("UIStroke", h) i.Color = UI.Stroke
-                        local l = Instance.new("TextLabel") l.Size = UDim2.new(1, - 220, 0, 20) l.Position = UDim2.new(0,
-                        10, 0, 10) l.BackgroundTransparency = 1 l.Text = d.Name l.TextColor3 = UI.Text l.Font = Enum.Font.Ubuntu l.TextSize = 13 l.TextXAlignment = Enum.TextXAlignment.Left l.Parent = h
-                        local m = false
-                        local n = d.Config
-                        if n then
-                            if n.AntiWiggle == true or n.FakeLag == true or n.Desync == true or n.RevolverAutofarm == true or n.AutoFleeKiller == true or n.SpearTrajectory == true or
-                            n.SpearTrajectoryNoclip == true or n.BlockVaultPalletInteraction == true or n.NoclipVaultsPallets == true or n.FrenzyParry == true or n.IgnoreAbysswalkerLunge == true or
-                            (n.SpearAimbot and n.SpearAimbot.Enabled == true) or (n.Stalker and ((n.Stalker.AutoDodge == true or n.Stalker.NoCooldown == true or n.Stalker.KillGrab == true))) or
-                            (n.Theme ~= nil and (n.Theme ~= "Default" and n.Theme ~= "Old")) then
-                                m = true
-                            end
-                        end
-                        local o = Instance.new("TextLabel") o.Size = UDim2.new(0, 90, 0, 18) o.Position = UDim2.new(1,
-                        - 180, 0, 11) o.BackgroundColor3 = m and Color3.fromRGB(234, 179, 8) or UI.AccentGreen o.Text = m and "PREMIUM" or "FREE" o.TextColor3 = m and Color3.fromRGB(30,
-                        20, 0) or Color3.fromRGB(10, 30, 10) o.Font = Enum.Font.Ubuntu o.TextSize = 9 o.Parent = h;
-                        (Instance.new("UICorner", o)).CornerRadius = UDim.new(0, 4)
-                        local p = Instance.new("TextLabel") p.Size = UDim2.new(0, 70, 0, 18) p.Position = UDim2.new(1,
-                        - 80, 0, 11)
-                        local r = UI.Accent
-                        if d.Category == "LEGIT" then
-                            r = UI.AccentGreen
-                        elseif d.Category == "RAGE" then
-                            r = UI.Danger
-                        elseif d.Category == "FARM" then
-                            r = UI.AccentCyan
-                        elseif d.Category == "SURVIVOR" then
-                            r = Color3.fromRGB(180, 100, 255)
-                        elseif d.Category == "KILLER" then
-                            r = Color3.fromRGB(255, 120, 0)
-                        end
-                        p.BackgroundColor3 = r p.Text = d.Category p.TextColor3 = ((d.Category == "LEGIT" or d.Category == "FARM")) and Color3.fromRGB(10,
-                        20, 10) or Color3.fromRGB(255, 255, 255) p.Font = Enum.Font.Ubuntu p.TextSize = 9 p.Parent = h;
-                        (Instance.new("UICorner", p)).CornerRadius = UDim.new(0, 4)
-                        local s = Instance.new("TextLabel") s.Size = UDim2.new(1, - 20, 0, 32) s.Position = UDim2.new(0,
-                        10, 0, 32) s.BackgroundTransparency = 1 s.Text = d.Description s.TextColor3 = UI.TextSub s.Font = Enum.Font.Ubuntu s.TextSize = 11 s.TextWrapped = true s.TextXAlignment = Enum.TextXAlignment.Left s.TextYAlignment = Enum.TextYAlignment.Top s.Parent = h
-                        local t = Instance.new("TextLabel") t.Size = UDim2.new(0.4, 0, 0, 18) t.Position = UDim2.new(0,
-                        10, 0, 68) t.BackgroundTransparency = 1 t.Text = "shared by " ..d.Author t.TextColor3 = UI.TextSub t.Font = Enum.Font.Ubuntu t.TextSize = 10.5 t.TextXAlignment = Enum.TextXAlignment.Left t.Parent = h
-                        local u = Instance.new("TextButton") u.Size = UDim2.new(0, 65, 0, 20) u.Position = UDim2.new(1,
-                        - 75, 0, 67) u.BackgroundColor3 = UI.Elevated u.Text = "LOAD" u.TextColor3 = UI.Text
-                        local x = Instance.new("UIStroke", u) x.Color = UI.Stroke x.Thickness = 0.8 u.Font = Enum.Font.Ubuntu u.TextSize = 10.5 u.Parent = h;
-                        (Instance.new("UICorner", u)).CornerRadius = UDim.new(0, 4) u.MouseButton1Click:Connect(function () pcall(function () deserializeTable(v,
-                                ub) deserializeTable(v, d.Config)
-                                if not q() then
-                                    D()
-                                end
-                                pcall(saveSettings)
-                                if w then
-                                    pcall(w)
-                                end
-                                if qb then
-                                    pcall(qb)
-                                end
-                                showNotification("Config Hub", "Loaded '" ..(d.Name .."' successfully!"), "success") pcall(k,
-                                d.Name) pcall(S)
-                            end)
-                        end)
-                        local y = Instance.new("TextButton") y.Size = UDim2.new(0, 65, 0, 20) y.Position = UDim2.new(1,
-                        - 145, 0, 67) y.BackgroundColor3 = UI.Elevated y.Text = "COPY" y.TextColor3 = UI.TextSub y.Font = Enum.Font.Ubuntu y.TextSize = 10.5 y.Parent = h;
-                        (Instance.new("UICorner", y)).CornerRadius = UDim.new(0, 4)
-                        local z = Instance.new("UIStroke", y) z.Color = UI.Stroke y.MouseButton1Click:Connect(function ()
-                            local c = httpService:JSONEncode(d.Config)
-                            local f = pcall(function ()
-                                if setclipboard then
-                                    setclipboard(c)
-                                elseif Clipboard and Clipboard.set then
-                                    Clipboard.set(c)
-                                end
-                            end)
-                            if f then
-                                showNotification("Config Hub", "Config JSON copied to clipboard!", "success")
-                            else
-                                showNotification("Config Hub", "Could not write to clipboard.", "warning")
-                            end
-                        end)
-                        local A = f[d.Name]
-                        local B = ((d.Likes or 0)) + ((A and A.likes or 0))
-                        local C = ((d.Loads or 0)) + ((A and A.loads or 0))
-                        local E = g.likes[d.Name] == true
-                        local F = Instance.new("TextButton") F.Size = UDim2.new(0, 65, 0, 20) F.Position = UDim2.new(1,
-                        - 220, 0, 67) F.BackgroundColor3 = E and Color3.fromRGB(45, 20, 25) or UI.Elevated F.Text = ((E and "Liked " or "Like ")) ..B F.TextColor3 = E and Color3.fromRGB(255,
-                        120, 130) or UI.TextSub F.Font = Enum.Font.Ubuntu F.TextSize = 10.5 F.Parent = h;
-                        (Instance.new("UICorner", F)).CornerRadius = UDim.new(0, 4)
-                        local G = Instance.new("UIStroke", F) G.Color = E and UI.Danger or UI.Stroke F.MouseButton1Click:Connect(function () pcall(function () j(d.Name) pcall(S)
-                            end)
-                        end)
-                        local H = Instance.new("TextLabel") H.Size = UDim2.new(0, 65, 0, 20) H.Position = UDim2.new(1,
-                        - 290, 0, 67) H.BackgroundTransparency = 1 H.Text = "Loads:" ..C H.TextColor3 = UI.TextSub H.Font = Enum.Font.Ubuntu H.TextSize = 10.5 H.TextXAlignment = Enum.TextXAlignment.Center H.Parent = h
-                    end
-                end
-                local T = { "Newest First", "Oldest First", "Most Liked", "Most Loaded"}
-                local U = {}
-                local function V(c)
-                    local d = Instance.new("TextButton") d.Size = UDim2.new(0.235, - 4, 1, 0) d.BackgroundColor3 = UI.Elevated d.Text = c d.TextColor3 = UI.TextSub d.Font = Enum.Font.Ubuntu d.TextSize = 8.5 d.Parent = N;
-                    (Instance.new("UICorner", d)).CornerRadius = UDim.new(0, 4)
-                    local f = Instance.new("UIStroke", d) f.Color = UI.Stroke f.Thickness = 0.8
-                    local function g()
-                        if M == c then
-                            d.BackgroundColor3 = Color3.fromRGB(240, 242, 250) d.TextColor3 = Color3.fromRGB(15, 16,
-                            22) f.Color = Color3.fromRGB(255, 255, 255) f.Thickness = 1
-                        else
-                            d.BackgroundColor3 = UI.Elevated d.TextColor3 = UI.TextSub f.Color = UI.StrokeDim f.Thickness = 0.8
-                        end
-                    end
-                    d.MouseButton1Click:Connect(function () M = c
-                        for a, b in ipairs(U) do
-                            pcall(b)
-                        end
-                        pcall(S)
-                    end) table.insert(U, g)
-                    return d
-                end
-                for a, b in ipairs(T) do
-                    V(b)
-                end
-                local function W()
-                    for a, b in ipairs(U) do
-                        pcall(b)
-                    end
-                end
-                W()
-                local function X() task.spawn(function () pcall(i)
-                        local c = nil
-                        local f = _G.VD_SERVER_URL or "http://78.154.103.2:9156"
-                        local g = getRequestFunction()
-                        if g then
-                            local d, h = pcall(g, {["Url"] = f .."/api/community_configs";
-                            ["Method"] = "GET";
-                            ["Headers"] = {["Content-Type"] = "application/json", ["x-vd-build"] = o;
-                            ["Cache-Control"] = "no-cache, no-store, must-revalidate"}})
-                            if d and (h and (((h.StatusCode == 200 or h.status == 200)) and (h.Body and # h.Body > 2))) then
-                                c = h.Body
-                            end
-                        end
-                        if not c or # c <= 2 then
-                            local d = "https://raw.githubusercontent.com/lixxWW/ViolenceDistrict/main/community_configs.json?t=" ..tostring(math.floor(tick()))
-                            local f, h = pcall(function ()
-                                return game:HttpGet(d)
-                            end)
-                            if f and (h and # h > 2) then
-                                c = h
-                            elseif g then
-                                local f, h = pcall(g, {["Url"] = d, ["Method"] = "GET", ["Headers"] = {["Cache-Control"] = "no-cache, no-store, must-revalidate"}})
-                                if f and (h and (((h.StatusCode == 200 or h.status == 200)) and (h.Body and # h.Body > 2))) then
-                                    c = h.Body
-                                end
-                            end
-                        end
-                        if c then
-                            local f, g = pcall(function ()
-                                return httpService:JSONDecode(c)
-                            end)
-                            if f and type(g) == "table" then
-                                d = g pcall(S)
-                            end
-                        end
-                    end)
-                end
-                _G.VD_RefreshCommunityConfigs = X X()
-            end
-        end
-        Mc() w = function ()
+        w = function ()
             if not q() then
                 pcall(D)
             end
@@ -20298,7 +19547,7 @@ return (function (...)
                 ["inline"] = true}, {["name"] = "Executor", ["value"] = l();
                 ["inline"] = true}, {["name"] = "Execution Time";
                 ["value"] = os.date("%Y-%m-%d %H:%M:%S");
-                ["inline"] = false}}, ["footer"] = {["text"] = "6locc Scripts \226\128\162 Violence District v1.6.5"};
+                ["inline"] = false}}, ["footer"] = {["text"] = "6locc Scripts \226\128\162 Violence District 1.0"};
                 ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%SZ")}
                 local f = httpService:JSONEncode({["embeds"] = { c}}) makeRequest(d, "POST", f)
             end
@@ -20318,7 +19567,7 @@ return (function (...)
                 {["name"] = "Playtime";
                 ["value"] = d;
                 ["inline"] = false}};
-                ["footer"] = {["text"] = "6locc Scripts \226\128\162 Violence District v1.6.5"}, ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%SZ")}
+                ["footer"] = {["text"] = "6locc Scripts \226\128\162 Violence District 1.0"}, ["timestamp"] = os.date("!%Y-%m-%dT%H:%M:%SZ")}
                 local h = httpService:JSONEncode({["embeds"] = { f}}) makeRequest(g, "POST", h)
             end
             task.spawn(function () f() h(0)
@@ -20565,7 +19814,7 @@ return (function (...)
                         return c
                     end
                 end
-                local g = { {["version"] = "v1.6.5";
+                local g = { {["version"] = "1.0"; ["date"] = "2026-12-12"; ["changes"] = { "[-] Removed Config system (profiles, save/load, import/export)", "[-] Removed Config Hub tab (online config sharing)", "[-] Removed team-based config auto-switcher", "[*] Config tab renamed to Settings (theme, keybinds, overlays kept)", "[*] Script now always starts with default settings", "[*] Version 1.0"}}; {["version"] = "v1.6.5";
                 ["date"] = "2026-09-06";
                 ["changes"] = { "[+] Added Custom Speed Keybinds", "[/] Quick Map Teleports doesnt say anymre ' No map objects scanned yet.'",
                 "[/] Fixed Themes changing custom background color", "[/] Speed Boost is now (0.01) sensitive, and can be set manually"}};
@@ -21033,7 +20282,7 @@ return (function (...)
             local function h() g()
                 local function c()
                     local c = not m and not f.HideChangelog
-                    local d = not m and not f.HideConfigsInfo
+                    local d = false
                     local g = not m and not f.HideSuggestion
                     local h = localPlayer and (localPlayer.Name:lower() == "doshujf_666")
                     local i = h and not f.HideChaosLordNotice
@@ -21049,7 +20298,7 @@ return (function (...)
                         (Instance.new("UICorner", c)).CornerRadius = UDim.new(0, 12)
                         local d = Instance.new("UIStroke", c) d.Color = UI.Stroke d.Thickness = 1 d.Transparency = 1
                         local f = Instance.new("TextLabel", c) f.Size = UDim2.new(1, - 40, 0, 24) f.Position = UDim2.new(0,
-                        20, 0, 22) f.BackgroundTransparency = 1 f.RichText = true f.Text = "<b>HYPNOSIS</b>  <font color='#7b7e8c'><font size='11'>v1.6.5</font></font>" f.TextColor3 = Color3.fromRGB(255,
+                        20, 0, 22) f.BackgroundTransparency = 1 f.RichText = true f.Text = "<b>HYPNOSIS</b>  <font color='#7b7e8c'><font size='11'>1.0</font></font>" f.TextColor3 = Color3.fromRGB(255,
                         255, 255) f.Font = Enum.Font.Ubuntu f.TextSize = 16 f.TextXAlignment = Enum.TextXAlignment.Left f.TextTransparency = 1 f.ZIndex = 202
                         local g = Instance.new("TextLabel", c) g.Size = UDim2.new(1, - 100, 0, 18) g.Position = UDim2.new(0,
                         20, 0, 68) g.BackgroundTransparency = 1 g.Text = "Initializing core systems..." g.TextColor3 = UI.TextSub g.Font = Enum.Font.Ubuntu g.TextSize = 11.5 g.TextXAlignment = Enum.TextXAlignment.Left g.TextTransparency = 1 g.ZIndex = 202
@@ -21083,7 +20332,7 @@ return (function (...)
                         ["text"] = "Authenticating license credentials..."};
                         {["pct"] = 55, ["text"] = "Mapping game memory offsets..."};
                         {["pct"] = 75, ["text"] = "Injecting renderer & ESP hooks..."}, {["pct"] = 90;
-                        ["text"] = "Synchronizing configuration profiles..."};
+                        ["text"] = "Applying default settings..."};
                         {["pct"] = 100;
                         ["text"] = "Ready!"}} task.spawn(function () task.spawn(function ()
                                 local c = { {["url"] = "https://files.catbox.moe/0p256n.mp3";
@@ -22279,55 +21528,6 @@ return (function (...)
                 end))
             end)
         end))();
-        ((function ()
-            local c = nil
-            local d = false
-            local function f()
-                if d then
-                    return
-                end
-                if not localPlayer then
-                    return
-                end
-                local f = localPlayer.Team
-                local g = f and f.Name or ""
-                if g == c then
-                    return
-                end
-                c = g
-                if g == "Survivors" then
-                    local c = v.SurvivorConfigProfile
-                    if c and (c ~= "None" and vb.profiles[c]) then
-                        d = true task.spawn(function () showNotification("Team Switcher", "Survivor detected, loading Config:" ..c,
-                            "success") loadProfile(c)
-                            if _G.VD_RefreshProfileList then
-                                pcall(_G.VD_RefreshProfileList)
-                            end
-                            d = false
-                        end)
-                    end
-                elseif g == "Killer" then
-                    local c = v.KillerConfigProfile
-                    if c and (c ~= "None" and vb.profiles[c]) then
-                        d = true task.spawn(function () showNotification("Team Switcher", "Killer detected, loading Config:" ..c,
-                            "success") loadProfile(c)
-                            if _G.VD_RefreshProfileList then
-                                pcall(_G.VD_RefreshProfileList)
-                            end
-                            d = false
-                        end)
-                    end
-                end
-            end
-            function connectTeamSwitcher()
-                if not localPlayer then
-                    return
-                end
-                registerConnection((localPlayer:GetPropertyChangedSignal("Team")):Connect(function () f()
-                end)) f()
-            end
-            task.spawn(connectTeamSwitcher)
-        end))()
         if m and rb then
             task.spawn(function () pcall(rb)
             end)
