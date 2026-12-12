@@ -4334,8 +4334,8 @@ return (function (...)
         end
         qb = function ()
             local c = 3.5 + ((v.ESPPositionY or 0))
-            local d = Enum.Font[v.ESPFont] or UI.Font
-            local f = (v.ESPFont == "GothamBold" and UI.Font) or d
+            local d = Enum.Font[v.ESPFont] or Enum.Font.GothamMedium
+            local f = (v.ESPFont == "GothamBold" and Enum.Font.GothamMedium) or d
             local g = v.ESPTextOutlineColor or Color3.fromRGB(0, 0, 0)
             local h = (v.ESPTextColorMode == "Custom" and v.ESPTextColor) or nil
             for i, j in pairs(ActiveESP.Players) do
@@ -4390,8 +4390,8 @@ return (function (...)
             local g = Instance.new("Frame") g.Name = "Container" g.BackgroundTransparency = 1 g.BorderSizePixel = 0 g.Parent = f
             local h = Instance.new("UICorner") h.CornerRadius = UDim.new(0, 8) h.Parent = g
             local i = Instance.new("UIStroke") i.Thickness = 1 i.Transparency = 1 i.Parent = g
-            local j = Enum.Font[v.ESPFont] or UI.Font
-            local k = (v.ESPFont == "GothamBold" and UI.Font) or j
+            local j = Enum.Font[v.ESPFont] or Enum.Font.GothamMedium
+            local k = (v.ESPFont == "GothamBold" and Enum.Font.GothamMedium) or j
             local l = Instance.new("TextLabel") l.BackgroundTransparency = 1 l.TextColor3 = (v.ESPTextColorMode == "Custom" and v.ESPTextColor) or Color3.fromRGB(255,
             255, 255) l.Font = j l.TextStrokeColor3 = v.ESPTextOutlineColor or Color3.fromRGB(0, 0, 0) l.TextStrokeTransparency = 0.4 l.Parent = g
             local m = Instance.new("TextLabel") m.BackgroundTransparency = 1 m.TextColor3 = (v.ESPTextColorMode == "Custom" and v.ESPTextColor) or Color3.fromRGB(220,
@@ -4663,11 +4663,11 @@ return (function (...)
                         if h.InfoLabel and h.InfoLabel.TextStrokeColor3 ~= y then
                             h.InfoLabel.TextStrokeColor3 = y
                         end
-                        local z = Enum.Font[v.ESPFont] or UI.Font
+                        local z = Enum.Font[v.ESPFont] or Enum.Font.GothamMedium
                         if h.NameLabel.Font ~= z then
                             h.NameLabel.Font = z
                         end
-                        local A = (v.ESPFont == "GothamBold" and UI.Font) or z
+                        local A = (v.ESPFont == "GothamBold" and Enum.Font.GothamMedium) or z
                         if h.InfoLabel and h.InfoLabel.Font ~= A then
                             h.InfoLabel.Font = A
                         end
@@ -5256,7 +5256,7 @@ return (function (...)
             local k = Instance.new("Frame") k.Name = "Container" k.BackgroundTransparency = 1 k.BorderSizePixel = 0 k.Parent = j
             local l = Instance.new("UICorner") l.CornerRadius = UDim.new(0, 8) l.Parent = k
             local m = Instance.new("UIStroke") m.Thickness = 1 m.Transparency = 1 m.Parent = k
-            local n = Enum.Font[v.ESPFont] or UI.Font
+            local n = Enum.Font[v.ESPFont] or Enum.Font.GothamMedium
             local o = Instance.new("TextLabel") o.BackgroundTransparency = 1 o.TextColor3 = (v.ESPTextColorMode == "Custom" and v.ESPTextColor) or h o.Font = n o.TextStrokeColor3 = v.ESPTextOutlineColor or
             Color3.fromRGB(0, 0, 0) o.TextStrokeTransparency = 0.4 o.Parent = k
             local p = getModelTargetPart(c)
@@ -5492,7 +5492,7 @@ return (function (...)
                         if l.NameLabel.TextStrokeColor3 ~= s then
                             l.NameLabel.TextStrokeColor3 = s
                         end
-                        local t = Enum.Font[v.ESPFont] or UI.Font
+                        local t = Enum.Font[v.ESPFont] or Enum.Font.GothamMedium
                         if l.NameLabel.Font ~= t then
                             l.NameLabel.Font = t
                         end
@@ -5893,115 +5893,117 @@ return (function (...)
                 end)
             end)
         end
-        UI = {["Bg"] = Color3.fromRGB(12, 13, 16);
-        ["Sidebar"] = Color3.fromRGB(15, 16, 20), ["Card"] = Color3.fromRGB(20, 22, 27), ["CardHover"] = Color3.fromRGB(34,
-        37, 45);
-        ["Elevated"] = Color3.fromRGB(27, 30, 37), ["HoverCard"] = Color3.fromRGB(34, 37, 45);
-        ["Accent"] = Color3.fromRGB(139, 108, 255);
-        ["AccentCyan"] = Color3.fromRGB(127, 224, 255), ["AccentGreen"] = Color3.fromRGB(61, 220, 151), ["AccentRed"] = Color3.fromRGB(240,
-        80, 110);
-        ["Stroke"] = Color3.fromRGB(31, 34, 41);
-        ["StrokeDim"] = Color3.fromRGB(26, 28, 34), ["StrokeActive"] = Color3.fromRGB(65, 70, 86);
-        ["Text"] = Color3.fromRGB(236, 238, 243);
-        ["TextSub"] = Color3.fromRGB(138, 143, 158), ["Muted"] = Color3.fromRGB(87, 92, 105);
-        ["Danger"] = Color3.fromRGB(240, 80, 110), ["Success"] = Color3.fromRGB(61, 220, 151);
-        ["Warning"] = Color3.fromRGB(245, 185, 74);
+        UI = {["Bg"] = Color3.fromRGB(10, 11, 15);
+        ["Sidebar"] = Color3.fromRGB(7, 8, 11), ["Card"] = Color3.fromRGB(16, 18, 25), ["CardHover"] = Color3.fromRGB(24,
+        26, 36);
+        ["Elevated"] = Color3.fromRGB(21, 23, 31), ["HoverCard"] = Color3.fromRGB(28, 30, 42);
+        ["Accent"] = Color3.fromRGB(124, 108, 255);
+        ["AccentCyan"] = Color3.fromRGB(167, 173, 255), ["AccentGreen"] = Color3.fromRGB(34, 197, 94), ["AccentRed"] = Color3.fromRGB(239,
+        68, 68);
+        ["Stroke"] = Color3.fromRGB(36, 39, 52);
+        ["StrokeDim"] = Color3.fromRGB(26, 28, 38), ["StrokeActive"] = Color3.fromRGB(52, 56, 76);
+        ["Text"] = Color3.fromRGB(255, 255, 255);
+        ["TextSub"] = Color3.fromRGB(123, 126, 140), ["Muted"] = Color3.fromRGB(75, 78, 90);
+        ["Danger"] = Color3.fromRGB(239, 68, 68), ["Success"] = Color3.fromRGB(34, 197, 94);
+        ["Warning"] = Color3.fromRGB(245, 158, 11);
         ["Font"] = Enum.Font.GothamMedium;
         ["FontBold"] = Enum.Font.GothamBold, ["FontMedium"] = Enum.Font.GothamMedium;
-        ["Radius"] = 14;
+        ["Radius"] = 16;
         ["CardRadius"] = 10;
-        ["MainW"] = m and 520 or 840;
-        ["MainH"] = m and 330 or 560;
+        ["MainW"] = m and 520 or 720;
+        ["MainH"] = m and 330 or 470;
         ["TitleH"] = 38} controlRegistry = {} registeredPremiumLabels = registeredPremiumLabels or {} H = H or {} I = I or {} screenGui = nil mainFrame = nil sidebarScroll = nil contentFolder = nil currentEmoteTrack = nil currentEmoteSound = nil tabHome,
         tabESP, tabFarm, tabSelf, tabCombat, tabTP, tabVisuals, tabConfig, updateVisuals = nil, nil, nil, nil, nil, nil,
         nil, nil, nil tpScroll, tpEmptyLabel, activeTPFilter, refreshTPMenu = nil, nil, "All", nil searchableFeatures = {} tabScrollByName = {} tabByScroll = {} groupInfoByContent = {} currentBuildingTabName = "Home" currentBuildingSectionName = "General" searchContainer = nil searchBarContainer = nil searchStroke = nil searchIconLbl = nil searchBox = nil clearSearchBtn = nil searchSubLbl = nil renderedResultCards = {} jumpToFeature = nil updateSearchResults = nil
-        do local okfm, builderfm = pcall(function () return Enum.Font.BuilderSansMedium end) if okfm and builderfm then UI.Font = builderfm UI.FontMedium = builderfm end local okfb, builderfb = pcall(function () return Enum.Font.BuilderSansBold end) if okfb and builderfb then UI.FontBold = builderfb end end
         local Ub = nil
         local Vb = nil
-        local Wb = nil themes = {["Default"] = {["Bg"] = Color3.fromRGB(12, 13, 16);
-        ["Sidebar"] = Color3.fromRGB(15, 16, 20);
-        ["Card"] = Color3.fromRGB(20, 22, 27);
-        ["Elevated"] = Color3.fromRGB(27, 30, 37), ["Stroke"] = Color3.fromRGB(31, 34, 41), ["StrokeDim"] = Color3.fromRGB(26,
-        28, 34), ["Accent"] = Color3.fromRGB(139, 108, 255);
-        ["AccentCyan"] = Color3.fromRGB(127, 224, 255);
-        ["AccentGreen"] = Color3.fromRGB(61, 220, 151), ["AccentRed"] = Color3.fromRGB(240, 80, 110);
+        local Wb = nil themes = {["Default"] = {["Bg"] = Color3.fromRGB(10, 11, 15);
+        ["Sidebar"] = Color3.fromRGB(7, 8, 11);
+        ["Card"] = Color3.fromRGB(16, 18, 25);
+        ["Elevated"] = Color3.fromRGB(21, 23, 31), ["Stroke"] = Color3.fromRGB(36, 39, 52), ["StrokeDim"] = Color3.fromRGB(26,
+        28, 38), ["Accent"] = Color3.fromRGB(124, 108, 255);
+        ["AccentCyan"] = Color3.fromRGB(167, 173, 255);
+        ["AccentGreen"] = Color3.fromRGB(34, 197, 94), ["AccentRed"] = Color3.fromRGB(239, 68, 68);
         ["BgTrans"] = 0;
-        ["CardTrans"] = 0, ["CardHoverTrans"] = 0, ["BorderGradEnabled"] = false}, ["Old"] = {["Bg"] = Color3.fromRGB(17,
-        18, 20);
-        ["Sidebar"] = Color3.fromRGB(20, 21, 23);
-        ["Card"] = Color3.fromRGB(26, 27, 30);
-        ["Elevated"] = Color3.fromRGB(35, 37, 41), ["Stroke"] = Color3.fromRGB(42, 44, 48), ["StrokeDim"] = Color3.fromRGB(33,
-        35, 39);
-        ["Accent"] = Color3.fromRGB(158, 163, 178), ["AccentCyan"] = Color3.fromRGB(190, 195, 208);
-        ["AccentGreen"] = Color3.fromRGB(158, 163, 178);
-        ["AccentRed"] = Color3.fromRGB(240, 80, 110);
+        ["CardTrans"] = 0, ["CardHoverTrans"] = 0, ["BorderGradEnabled"] = false}, ["Old"] = {["Bg"] = Color3.fromRGB(15,
+        15, 15);
+        ["Sidebar"] = Color3.fromRGB(22, 22, 22);
+        ["Card"] = Color3.fromRGB(28, 28, 28);
+        ["Elevated"] = Color3.fromRGB(35, 35, 35), ["Stroke"] = Color3.fromRGB(50, 50, 50), ["StrokeDim"] = Color3.fromRGB(40,
+        40, 40);
+        ["Accent"] = Color3.fromRGB(100, 100, 100), ["AccentCyan"] = Color3.fromRGB(120, 120, 120);
+        ["AccentGreen"] = Color3.fromRGB(140, 140, 140);
+        ["AccentRed"] = Color3.fromRGB(160, 160, 160);
         ["BgTrans"] = 0, ["CardTrans"] = 0;
-        ["CardHoverTrans"] = 0, ["BorderGradEnabled"] = false}, ["Neverlose"] = {["Bg"] = Color3.fromRGB(9, 13, 19);
-        ["Sidebar"] = Color3.fromRGB(11, 17, 25);
-        ["Card"] = Color3.fromRGB(16, 24, 35);
-        ["Elevated"] = Color3.fromRGB(29, 43, 62), ["Stroke"] = Color3.fromRGB(26, 36, 51), ["StrokeDim"] = Color3.fromRGB(21,
-        30, 43);
-        ["Accent"] = Color3.fromRGB(61, 155, 255), ["AccentCyan"] = Color3.fromRGB(127, 224, 255);
-        ["AccentGreen"] = Color3.fromRGB(61, 220, 151);
-        ["AccentRed"] = Color3.fromRGB(240, 80, 110);
-        ["BgTrans"] = 0;
-        ["CardTrans"] = 0, ["CardHoverTrans"] = 0;
-        ["BorderGradEnabled"] = false}, ["Cyberpunk"] = {["Bg"] = Color3.fromRGB(14, 11, 18);
-        ["Sidebar"] = Color3.fromRGB(17, 13, 22), ["Card"] = Color3.fromRGB(23, 18, 29), ["Elevated"] = Color3.fromRGB(31,
-        24, 41), ["Stroke"] = Color3.fromRGB(34, 27, 43), ["StrokeDim"] = Color3.fromRGB(28, 22, 36), ["Accent"] = Color3.fromRGB(139,
-        108, 255), ["AccentCyan"] = Color3.fromRGB(127, 224, 255);
-        ["AccentGreen"] = Color3.fromRGB(61, 220, 151), ["AccentRed"] = Color3.fromRGB(240, 80, 110);
-        ["BgTrans"] = 0, ["CardTrans"] = 0;
-        ["CardHoverTrans"] = 0;
-        ["BorderGradEnabled"] = false}, ["Vampire"] = {["Bg"] = Color3.fromRGB(13, 11, 12), ["Sidebar"] = Color3.fromRGB(16,
-        13, 15);
-        ["Card"] = Color3.fromRGB(22, 18, 20);
-        ["Elevated"] = Color3.fromRGB(31, 25, 28);
-        ["Stroke"] = Color3.fromRGB(34, 27, 31);
-        ["StrokeDim"] = Color3.fromRGB(28, 22, 25), ["Accent"] = Color3.fromRGB(240, 68, 88), ["AccentCyan"] = Color3.fromRGB(255,
-        95, 162);
-        ["AccentGreen"] = Color3.fromRGB(61, 220, 151), ["AccentRed"] = Color3.fromRGB(240, 68, 88);
-        ["BgTrans"] = 0, ["CardTrans"] = 0, ["CardHoverTrans"] = 0;
-        ["BorderGradEnabled"] = false}, ["Sakura"] = {["Bg"] = Color3.fromRGB(14, 11, 13);
-        ["Sidebar"] = Color3.fromRGB(17, 13, 16), ["Card"] = Color3.fromRGB(23, 18, 21), ["Elevated"] = Color3.fromRGB(31,
-        24, 28), ["Stroke"] = Color3.fromRGB(34, 27, 32);
-        ["StrokeDim"] = Color3.fromRGB(28, 22, 26);
-        ["Accent"] = Color3.fromRGB(255, 95, 162), ["AccentCyan"] = Color3.fromRGB(255, 140, 190), ["AccentGreen"] = Color3.fromRGB(61,
-        220, 151);
-        ["AccentRed"] = Color3.fromRGB(240, 80, 110), ["BgTrans"] = 0;
+        ["CardHoverTrans"] = 0, ["BorderGradEnabled"] = false}, ["Neverlose"] = {["Bg"] = Color3.fromRGB(10, 12, 18),
+        ["Sidebar"] = Color3.fromRGB(8, 10, 15);
+        ["Card"] = Color3.fromRGB(14, 18, 26);
+        ["Elevated"] = Color3.fromRGB(18, 24, 36);
+        ["Stroke"] = Color3.fromRGB(28, 38, 56);
+        ["StrokeDim"] = Color3.fromRGB(20, 28, 42), ["Accent"] = Color3.fromRGB(0, 162, 255), ["AccentCyan"] = Color3.fromRGB(0,
+        220, 255);
+        ["AccentGreen"] = Color3.fromRGB(34, 197, 94), ["AccentRed"] = Color3.fromRGB(239, 68, 68), ["BgTrans"] = 0,
         ["CardTrans"] = 0;
         ["CardHoverTrans"] = 0;
-        ["BorderGradEnabled"] = false}, ["Emerald"] = {["Bg"] = Color3.fromRGB(11, 15, 13);
-        ["Sidebar"] = Color3.fromRGB(13, 18, 16), ["Card"] = Color3.fromRGB(18, 24, 21);
-        ["Elevated"] = Color3.fromRGB(25, 34, 29);
-        ["Stroke"] = Color3.fromRGB(28, 36, 31);
-        ["StrokeDim"] = Color3.fromRGB(24, 31, 27);
-        ["Accent"] = Color3.fromRGB(61, 220, 151), ["AccentCyan"] = Color3.fromRGB(127, 224, 255), ["AccentGreen"] = Color3.fromRGB(61,
-        220, 151), ["AccentRed"] = Color3.fromRGB(240, 80, 110), ["BgTrans"] = 0, ["CardTrans"] = 0;
-        ["CardHoverTrans"] = 0, ["BorderGradEnabled"] = false}, ["Aquamarine"] = {["Bg"] = Color3.fromRGB(9, 13, 15);
-        ["Sidebar"] = Color3.fromRGB(11, 16, 18), ["Card"] = Color3.fromRGB(16, 22, 26), ["Elevated"] = Color3.fromRGB(23,
-        32, 38), ["Stroke"] = Color3.fromRGB(26, 35, 41);
-        ["StrokeDim"] = Color3.fromRGB(22, 30, 35), ["Accent"] = Color3.fromRGB(127, 224, 255);
-        ["AccentCyan"] = Color3.fromRGB(127, 224, 255);
-        ["AccentGreen"] = Color3.fromRGB(61, 220, 151);
-        ["AccentRed"] = Color3.fromRGB(240, 80, 110), ["BgTrans"] = 0, ["CardTrans"] = 0;
-        ["CardHoverTrans"] = 0;
-        ["BorderGradEnabled"] = false}, ["Primordial"] = {["Bg"] = Color3.fromRGB(12, 13, 16);
-        ["Sidebar"] = Color3.fromRGB(15, 16, 20), ["Card"] = Color3.fromRGB(20, 22, 27), ["Elevated"] = Color3.fromRGB(27,
-        30, 37);
-        ["Stroke"] = Color3.fromRGB(38, 52, 58), ["StrokeDim"] = Color3.fromRGB(30, 42, 47);
-        ["Accent"] = Color3.fromRGB(61, 155, 255), ["AccentCyan"] = Color3.fromRGB(96, 220, 200), ["AccentGreen"] = Color3.fromRGB(61,
-        220, 151), ["AccentRed"] = Color3.fromRGB(240, 80, 110);
+        ["BorderGradEnabled"] = true};
+        ["Cyberpunk"] = {["Bg"] = Color3.fromRGB(14, 11, 19);
+        ["Sidebar"] = Color3.fromRGB(11, 8, 15), ["Card"] = Color3.fromRGB(20, 16, 28), ["Elevated"] = Color3.fromRGB(27,
+        21, 38), ["Stroke"] = Color3.fromRGB(48, 36, 68), ["StrokeDim"] = Color3.fromRGB(32, 24, 46), ["Accent"] = Color3.fromRGB(168,
+        85, 247), ["AccentCyan"] = Color3.fromRGB(192, 132, 252);
+        ["AccentGreen"] = Color3.fromRGB(34, 197, 94), ["AccentRed"] = Color3.fromRGB(239, 68, 68);
         ["BgTrans"] = 0, ["CardTrans"] = 0;
         ["CardHoverTrans"] = 0;
-        ["BorderGradEnabled"] = false}, ["Skeet"] = {["Bg"] = Color3.fromRGB(11, 12, 16);
-        ["Sidebar"] = Color3.fromRGB(14, 15, 19);
-        ["Card"] = Color3.fromRGB(20, 22, 27);
-        ["Elevated"] = Color3.fromRGB(27, 30, 37);
-        ["Stroke"] = Color3.fromRGB(31, 34, 41);
-        ["StrokeDim"] = Color3.fromRGB(26, 28, 34), ["Accent"] = Color3.fromRGB(158, 201, 80), ["AccentCyan"] = Color3.fromRGB(180,
+        ["BorderGradEnabled"] = true};
+        ["Vampire"] = {["Bg"] = Color3.fromRGB(16, 10, 12), ["Sidebar"] = Color3.fromRGB(12, 7, 9);
+        ["Card"] = Color3.fromRGB(24, 14, 17);
+        ["Elevated"] = Color3.fromRGB(34, 18, 22);
+        ["Stroke"] = Color3.fromRGB(56, 28, 34);
+        ["StrokeDim"] = Color3.fromRGB(38, 18, 22), ["Accent"] = Color3.fromRGB(255, 42, 66), ["AccentCyan"] = Color3.fromRGB(255,
+        75, 95);
+        ["AccentGreen"] = Color3.fromRGB(34, 197, 94), ["AccentRed"] = Color3.fromRGB(255, 42, 66);
+        ["BgTrans"] = 0, ["CardTrans"] = 0, ["CardHoverTrans"] = 0;
+        ["BorderGradEnabled"] = true};
+        ["Sakura"] = {["Bg"] = Color3.fromRGB(18, 14, 18);
+        ["Sidebar"] = Color3.fromRGB(26, 20, 26), ["Card"] = Color3.fromRGB(36, 28, 36), ["Elevated"] = Color3.fromRGB(50,
+        38, 50), ["Stroke"] = Color3.fromRGB(255, 180, 200);
+        ["StrokeDim"] = Color3.fromRGB(120, 80, 95);
+        ["Accent"] = Color3.fromRGB(255, 180, 200), ["AccentCyan"] = Color3.fromRGB(255, 210, 225), ["AccentGreen"] = Color3.fromRGB(50,
+        255, 100);
+        ["AccentRed"] = Color3.fromRGB(255, 50, 50), ["BgTrans"] = 0;
+        ["CardTrans"] = 0;
+        ["CardHoverTrans"] = 0;
+        ["BorderGradEnabled"] = true};
+        ["Emerald"] = {["Bg"] = Color3.fromRGB(10, 15, 12);
+        ["Sidebar"] = Color3.fromRGB(8, 12, 10), ["Card"] = Color3.fromRGB(14, 23, 17);
+        ["Elevated"] = Color3.fromRGB(19, 32, 24);
+        ["Stroke"] = Color3.fromRGB(28, 52, 38);
+        ["StrokeDim"] = Color3.fromRGB(20, 36, 26);
+        ["Accent"] = Color3.fromRGB(34, 197, 94), ["AccentCyan"] = Color3.fromRGB(74, 222, 128), ["AccentGreen"] = Color3.fromRGB(34,
+        197, 94), ["AccentRed"] = Color3.fromRGB(239, 68, 68), ["BgTrans"] = 0, ["CardTrans"] = 0;
+        ["CardHoverTrans"] = 0, ["BorderGradEnabled"] = true}, ["Aquamarine"] = {["Bg"] = Color3.fromRGB(10, 15, 17);
+        ["Sidebar"] = Color3.fromRGB(8, 12, 14), ["Card"] = Color3.fromRGB(14, 22, 26), ["Elevated"] = Color3.fromRGB(19,
+        30, 36), ["Stroke"] = Color3.fromRGB(28, 48, 56);
+        ["StrokeDim"] = Color3.fromRGB(20, 32, 38), ["Accent"] = Color3.fromRGB(6, 182, 212);
+        ["AccentCyan"] = Color3.fromRGB(34, 211, 238);
+        ["AccentGreen"] = Color3.fromRGB(34, 197, 94);
+        ["AccentRed"] = Color3.fromRGB(239, 68, 68), ["BgTrans"] = 0, ["CardTrans"] = 0;
+        ["CardHoverTrans"] = 0;
+        ["BorderGradEnabled"] = true}, ["Primordial"] = {["Bg"] = Color3.fromRGB(8, 9, 12);
+        ["Sidebar"] = Color3.fromRGB(15, 16, 20), ["Card"] = Color3.fromRGB(20, 22, 27), ["Elevated"] = Color3.fromRGB(28,
+        30, 38);
+        ["Stroke"] = Color3.fromRGB(115, 195, 185), ["StrokeDim"] = Color3.fromRGB(50, 90, 85);
+        ["Accent"] = Color3.fromRGB(115, 195, 185), ["AccentCyan"] = Color3.fromRGB(0, 220, 255), ["AccentGreen"] = Color3.fromRGB(50,
+        255, 100), ["AccentRed"] = Color3.fromRGB(255, 50, 50);
+        ["BgTrans"] = 0, ["CardTrans"] = 0;
+        ["CardHoverTrans"] = 0;
+        ["BorderGradEnabled"] = true}, ["Skeet"] = {["Bg"] = Color3.fromRGB(11, 12, 16);
+        ["Sidebar"] = Color3.fromRGB(8, 9, 12);
+        ["Card"] = Color3.fromRGB(17, 19, 26);
+        ["Elevated"] = Color3.fromRGB(22, 24, 32);
+        ["Stroke"] = Color3.fromRGB(36, 39, 52);
+        ["StrokeDim"] = Color3.fromRGB(26, 28, 38), ["Accent"] = Color3.fromRGB(158, 201, 80), ["AccentCyan"] = Color3.fromRGB(180,
         220, 100);
-        ["AccentGreen"] = Color3.fromRGB(158, 201, 80), ["AccentRed"] = Color3.fromRGB(240, 80, 110);
+        ["AccentGreen"] = Color3.fromRGB(158, 201, 80), ["AccentRed"] = Color3.fromRGB(239, 68, 68);
         ["BgTrans"] = 0, ["CardTrans"] = 0, ["CardHoverTrans"] = 0;
         ["BorderGradEnabled"] = false}} currentThemeName = "Default" mobileFloatingButtons = {} function applyTheme(d) currentThemeName = d or "Default"
             local f = themes[currentThemeName] or themes.Default
@@ -6349,18 +6351,18 @@ return (function (...)
             0) g.AnchorPoint = Vector2.new(0.5, 0.5) g.BackgroundColor3 = UI.Card g.BorderSizePixel = 0 g.Parent = f;
             (Instance.new("UICorner", g)).CornerRadius = UDim.new(0, UI.CardRadius)
             local h = Instance.new("UIStroke", g) h.Color = UI.Accent h.Thickness = 1
-            local i = Instance.new("TextLabel") i.Size = UDim2.new(1, 0, 0, 26) i.Position = UDim2.new(0, 0, 0, 10) i.BackgroundTransparency = 1 i.Text = "Mobile HUD Setup" i.TextColor3 = UI.Accent i.Font = UI.Font i.TextSize = 13 i.Parent = g
+            local i = Instance.new("TextLabel") i.Size = UDim2.new(1, 0, 0, 26) i.Position = UDim2.new(0, 0, 0, 10) i.BackgroundTransparency = 1 i.Text = "Mobile HUD Setup" i.TextColor3 = UI.Accent i.Font = Enum.Font.GothamMedium i.TextSize = 13 i.Parent = g
             local j = Instance.new("TextLabel") j.Size = UDim2.new(1, - 24, 0, 32) j.Position = UDim2.new(0, 12,
-            0, 32) j.BackgroundTransparency = 1 j.Text = "Enter a name (1-6 letters) to create a floating button for this feature, or leave blank to delete it." j.TextColor3 = UI.TextSub j.Font = UI.Font j.TextSize = 10.5 j.TextWrapped = true j.TextXAlignment = Enum.TextXAlignment.Center j.Parent = g
+            0, 32) j.BackgroundTransparency = 1 j.Text = "Enter a name (1-6 letters) to create a floating button for this feature, or leave blank to delete it." j.TextColor3 = UI.TextSub j.Font = Enum.Font.GothamMedium j.TextSize = 10.5 j.TextWrapped = true j.TextXAlignment = Enum.TextXAlignment.Center j.Parent = g
             local k = Instance.new("TextBox") k.Size = UDim2.new(1, - 40, 0, 24) k.Position = UDim2.new(0, 20, 0,
-            72) k.BackgroundColor3 = UI.Elevated k.Text = v.MobileButtons and v.MobileButtons[c] or "" k.PlaceholderText = "Button name (e.g.MW)" k.TextColor3 = UI.Text k.Font = UI.Font k.TextSize = 11 k.Parent = g;
+            72) k.BackgroundColor3 = UI.Elevated k.Text = v.MobileButtons and v.MobileButtons[c] or "" k.PlaceholderText = "Button name (e.g.MW)" k.TextColor3 = UI.Text k.Font = Enum.Font.GothamMedium k.TextSize = 11 k.Parent = g;
             (Instance.new("UICorner", k)).CornerRadius = UDim.new(0, 8)
             local l = Instance.new("UIStroke", k) l.Color = UI.Stroke l.Thickness = 0.8
             local m = Instance.new("TextButton") m.Size = UDim2.new(0, 90, 0, 24) m.Position = UDim2.new(0.5, - 95,
-            1, - 34) m.BackgroundColor3 = UI.Accent m.Text = "Save" m.TextColor3 = Color3.fromRGB(255, 255, 255) m.Font = UI.Font m.TextSize = 11 m.AutoButtonColor = false m.Parent = g;
+            1, - 34) m.BackgroundColor3 = UI.Accent m.Text = "Save" m.TextColor3 = Color3.fromRGB(255, 255, 255) m.Font = Enum.Font.GothamMedium m.TextSize = 11 m.AutoButtonColor = false m.Parent = g;
             (Instance.new("UICorner", m)).CornerRadius = UDim.new(0, 8)
             local n = Instance.new("TextButton") n.Size = UDim2.new(0, 90, 0, 24) n.Position = UDim2.new(0.5, 5,
-            1, - 34) n.BackgroundColor3 = UI.Elevated n.Text = "Cancel" n.TextColor3 = UI.TextSub n.Font = UI.Font n.TextSize = 11 n.AutoButtonColor = false n.Parent = g;
+            1, - 34) n.BackgroundColor3 = UI.Elevated n.Text = "Cancel" n.TextColor3 = UI.TextSub n.Font = Enum.Font.GothamMedium n.TextSize = 11 n.AutoButtonColor = false n.Parent = g;
             (Instance.new("UICorner", n)).CornerRadius = UDim.new(0, 8)
             local o = Instance.new("UIStroke", n) o.Color = UI.Stroke o.Thickness = 0.8 m.MouseButton1Click:Connect(function () pcall(d,
                 k.Text) pcall(function () f:Destroy()
@@ -6493,9 +6495,9 @@ return (function (...)
                 local D = Instance.new("ImageLabel") D.Size = UDim2.new(0, 14, 0, 14) D.Position = UDim2.new(0, 10,
                 0, 7) D.BackgroundTransparency = 1 D.Image = C[p] or "rbxassetid://7733964719" D.ImageColor3 = r D.ScaleType = Enum.ScaleType.Fit D.ZIndex = 5001 D.Parent = A
                 local E = Instance.new("TextLabel") E.Size = UDim2.new(1, - 34, 0, 16) E.Position = UDim2.new(0,
-                28, 0, 6) E.BackgroundTransparency = 1 E.Text = v E.TextColor3 = UI.Text E.Font = UI.Font E.TextSize = 11.5 E.TextXAlignment = Enum.TextXAlignment.Left E.ZIndex = 5001 E.Parent = A
+                28, 0, 6) E.BackgroundTransparency = 1 E.Text = v E.TextColor3 = UI.Text E.Font = Enum.Font.GothamMedium E.TextSize = 11.5 E.TextXAlignment = Enum.TextXAlignment.Left E.ZIndex = 5001 E.Parent = A
                 local F = Instance.new("TextLabel") F.RichText = true F.Size = UDim2.new(1, - 20, 0, z - 24) F.Position = UDim2.new(0,
-                10, 0, 22) F.BackgroundTransparency = 1 F.Text = x F.TextColor3 = UI.TextSub F.Font = UI.Font F.TextSize = 11 F.TextXAlignment = Enum.TextXAlignment.Left F.TextWrapped = true F.ZIndex = 5001 F.Parent = A
+                10, 0, 22) F.BackgroundTransparency = 1 F.Text = x F.TextColor3 = UI.TextSub F.Font = Enum.Font.GothamMedium F.TextSize = 11 F.TextXAlignment = Enum.TextXAlignment.Left F.TextWrapped = true F.ZIndex = 5001 F.Parent = A
                 local G = {["frame"] = A;
                 ["height"] = z;
                 ["targetY"] = y} table.insert(d, G);
@@ -6564,7 +6566,7 @@ return (function (...)
         0, 0.5, 0) ac.AnchorPoint = Vector2.new(0.5, 0.5) ac.BackgroundColor3 = UI.AccentCyan ac.BorderSizePixel = 0 ac.ZIndex = 10 ac.Parent = hb;
         (Instance.new("UICorner", ac)).CornerRadius = UDim.new(1, 0)
         local bc = Instance.new("TextLabel") bc.Name = "RadarLabel" bc.Size = UDim2.new(1, 0, 0, 14) bc.Position = UDim2.new(0,
-        0, 1, - 16) bc.BackgroundTransparency = 1 bc.Text = "RADAR" bc.TextColor3 = UI.TextSub bc.Font = UI.Font bc.TextSize = 8 bc.ZIndex = 11 bc.Parent = hb
+        0, 1, - 16) bc.BackgroundTransparency = 1 bc.Text = "RADAR" bc.TextColor3 = UI.TextSub bc.Font = Enum.Font.GothamMedium bc.TextSize = 8 bc.ZIndex = 11 bc.Parent = hb
         local cc = false
         local dc = nil
         local ec = nil
@@ -6688,7 +6690,7 @@ return (function (...)
             (Instance.new("UICorner", l)).CornerRadius = UDim.new(1, 0)
             local n = Instance.new("UIStroke", l) n.Color = UI.Stroke n.Thickness = 1
             local o = Instance.new("TextButton") o.Size = UDim2.new(1, 0, 0, 24) o.Position = UDim2.new(0, 0, 0,
-            m and 11 or 15) o.BackgroundTransparency = 1 o.Text = "STOP" o.TextColor3 = UI.Danger o.Font = UI.Font o.TextSize = m and 11 or 12 o.ZIndex = 6011 o.Parent = l o.MouseButton1Click:Connect(function ()
+            m and 11 or 15) o.BackgroundTransparency = 1 o.Text = "STOP" o.TextColor3 = UI.Danger o.Font = Enum.Font.GothamMedium o.TextSize = m and 11 or 12 o.ZIndex = 6011 o.Parent = l o.MouseButton1Click:Connect(function ()
                 if stopCustomEmote then
                     stopCustomEmote()
                 end
@@ -6705,13 +6707,13 @@ return (function (...)
             end)
             local p = Instance.new("Frame") p.Size = UDim2.new(1, - 12, 0, 20) p.Position = UDim2.new(0, 6, 1, m and - 26 or - 29) p.BackgroundTransparency = 1 p.ZIndex = 6011 p.Parent = l
             local q = Instance.new("TextButton") q.Size = UDim2.new(0, 18, 0, 18) q.Position = UDim2.new(0, 0, 0.5,
-            - 9) q.BackgroundColor3 = Color3.fromRGB(22, 24, 32) q.Text = "\226\151\128" q.TextColor3 = UI.TextSub q.Font = UI.Font q.TextSize = 9 q.AutoButtonColor = true q.ZIndex = 6015 q.Parent = p;
+            - 9) q.BackgroundColor3 = Color3.fromRGB(22, 24, 32) q.Text = "\226\151\128" q.TextColor3 = UI.TextSub q.Font = Enum.Font.GothamMedium q.TextSize = 9 q.AutoButtonColor = true q.ZIndex = 6015 q.Parent = p;
             (Instance.new("UICorner", q)).CornerRadius = UDim.new(1, 0)
             local r = Instance.new("UIStroke", q) r.Color = UI.StrokeDim r.Thickness = 0.8
             local s = Instance.new("TextLabel") s.Size = UDim2.new(1, - 40, 1, 0) s.Position = UDim2.new(0, 20, 0,
-            0) s.BackgroundTransparency = 1 s.Text = "Page 1/4" s.TextColor3 = UI.TextSub s.Font = UI.Font s.TextSize = m and 8 or 9 s.TextTruncate = Enum.TextTruncate.AtEnd s.ZIndex = 6012 s.Parent = p
+            0) s.BackgroundTransparency = 1 s.Text = "Page 1/4" s.TextColor3 = UI.TextSub s.Font = Enum.Font.GothamMedium s.TextSize = m and 8 or 9 s.TextTruncate = Enum.TextTruncate.AtEnd s.ZIndex = 6012 s.Parent = p
             local t = Instance.new("TextButton") t.Size = UDim2.new(0, 18, 0, 18) t.Position = UDim2.new(1, - 18,
-            0.5, - 9) t.BackgroundColor3 = Color3.fromRGB(22, 24, 32) t.Text = "\226\150\182" t.TextColor3 = UI.TextSub t.Font = UI.Font t.TextSize = 9 t.AutoButtonColor = true t.ZIndex = 6015 t.Parent = p;
+            0.5, - 9) t.BackgroundColor3 = Color3.fromRGB(22, 24, 32) t.Text = "\226\150\182" t.TextColor3 = UI.TextSub t.Font = Enum.Font.GothamMedium t.TextSize = 9 t.AutoButtonColor = true t.ZIndex = 6015 t.Parent = p;
             (Instance.new("UICorner", t)).CornerRadius = UDim.new(1, 0)
             local u = Instance.new("UIStroke", t) u.Color = UI.StrokeDim u.Thickness = 0.8 q.MouseButton1Click:Connect(function () c = c - 1
                 if c < 1 then
@@ -6743,10 +6745,10 @@ return (function (...)
                 (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, 8)
                 local m = Instance.new("UIStroke", l) m.Color = UI.Stroke m.Thickness = 0.9
                 local n = Instance.new("TextLabel") n.Size = UDim2.new(0, 16, 0, 16) n.Position = UDim2.new(0, 6,
-                0.5, - 8) n.BackgroundColor3 = Color3.fromRGB(30, 32, 44) n.Text = tostring(c) n.TextColor3 = UI.TextSub n.Font = UI.Font n.TextSize = 9 n.ZIndex = 6006 n.Parent = l;
+                0.5, - 8) n.BackgroundColor3 = Color3.fromRGB(30, 32, 44) n.Text = tostring(c) n.TextColor3 = UI.TextSub n.Font = Enum.Font.GothamMedium n.TextSize = 9 n.ZIndex = 6006 n.Parent = l;
                 (Instance.new("UICorner", n)).CornerRadius = UDim.new(1, 0)
                 local o = Instance.new("TextLabel") o.Size = UDim2.new(1, - 28, 1, 0) o.Position = UDim2.new(0, 24,
-                0, 0) o.BackgroundTransparency = 1 o.Text = "Empty" o.TextColor3 = UI.Text o.Font = UI.Font o.TextSize = 10.5 o.TextTruncate = Enum.TextTruncate.AtEnd o.TextXAlignment = Enum.TextXAlignment.Left o.ZIndex = 6006 o.Parent = l l.MouseEnter:Connect(function () d = c;
+                0, 0) o.BackgroundTransparency = 1 o.Text = "Empty" o.TextColor3 = UI.Text o.Font = Enum.Font.GothamMedium o.TextSize = 10.5 o.TextTruncate = Enum.TextTruncate.AtEnd o.TextXAlignment = Enum.TextXAlignment.Left o.ZIndex = 6006 o.Parent = l l.MouseEnter:Connect(function () d = c;
                     (TweenService:Create(l, TweenInfo.new(0.12), {["BackgroundColor3"] = Color3.fromRGB(36, 38, 52);
                     ["BackgroundTransparency"] = 0})):Play();
                     (TweenService:Create(m, TweenInfo.new(0.12), {["Color"] = UI.Accent})):Play()
@@ -6869,22 +6871,7 @@ return (function (...)
         end) mainFrame = Instance.new("Frame") mainFrame.Size = UDim2.new(0, UI.MainW, 0, UI.MainH) mainFrame.Position = UDim2.new(0.5,
         - UI.MainW / 2, 0.5, - UI.MainH / 2) mainFrame.BackgroundColor3 = UI.Bg mainFrame.BackgroundTransparency = 0.02 mainFrame.BorderSizePixel = 0 mainFrame.ClipsDescendants = true mainFrame.Active = true mainFrame.Visible = false mainFrame.Parent = screenGui
         local mc = Instance.new("UICorner", mainFrame) mc.CornerRadius = UDim.new(0, UI.Radius)
-        do
-            local bkd = Instance.new("Frame") bkd.Name = "AuroraBackdrop" bkd.Size = UDim2.new(1, 0, 1, 0) bkd.BackgroundTransparency = 1 bkd.BorderSizePixel = 0 bkd.ZIndex = 0 bkd.ClipsDescendants = true bkd.Parent = mainFrame
-            local function glowBlob(name, pos, size, color, alpha)
-                local holder = Instance.new("Frame") holder.Name = name holder.AnchorPoint = Vector2.new(0.5, 0.5) holder.Position = pos holder.Size = size holder.BackgroundTransparency = 1 holder.BorderSizePixel = 0 holder.ZIndex = 0 holder.Parent = bkd
-                local discs = {{0.42, alpha}, {0.68, alpha + (1 - alpha) * 0.45}, {1.0, alpha + (1 - alpha) * 0.72}}
-                for index, spec in ipairs(discs) do
-                    local disc = Instance.new("Frame") disc.Size = UDim2.new(spec[1], 0, spec[1], 0) disc.AnchorPoint = Vector2.new(0.5, 0.5) disc.Position = UDim2.new(0.5, 0, 0.5, 0) disc.BackgroundColor3 = color disc.BackgroundTransparency = spec[2] disc.BorderSizePixel = 0 disc.ZIndex = 0 disc.Parent = holder;
-                    (Instance.new("UICorner", disc)).CornerRadius = UDim.new(1, 0)
-                end
-                return holder
-            end
-            glowBlob("AuroraA", UDim2.new(0.24, 0, 0.14, 0), UDim2.new(1.1, 0, 1.1, 0), UI.Accent, 0.86)
-            glowBlob("AuroraB", UDim2.new(0.82, 0, 0.94, 0), UDim2.new(1.25, 0, 1.0, 0), Color3.fromRGB(64, 96, 255), 0.9)
-            glowBlob("AuroraC", UDim2.new(0.5, 0, 0.5, 0), UDim2.new(0.9, 0, 0.7, 0), UI.AccentCyan, 0.94)
-        end
-        local nc = Instance.new("UIStroke", mainFrame) nc.Thickness = 1 nc.Color = UI.Stroke nc.Transparency = 0.35 Ub = Instance.new("ImageLabel") Ub.Name = "VD_CustomBg" Ub.Size = UDim2.new(1,
+        local nc = Instance.new("UIStroke", mainFrame) nc.Thickness = 1 nc.Color = UI.Stroke Ub = Instance.new("ImageLabel") Ub.Name = "VD_CustomBg" Ub.Size = UDim2.new(1,
         0, 1, 0) Ub.BackgroundTransparency = 1 Ub.ImageColor3 = Color3.fromRGB(255, 255, 255) Ub.ScaleType = Enum.ScaleType.Crop Ub.ZIndex = 1 Ub.Visible = false Ub.Parent = mainFrame Vb = Instance.new("Frame") Vb.Name = "VD_BgOverlay" Vb.Size = UDim2.new(1,
         0, 1, 0) Vb.BackgroundColor3 = Color3.fromRGB(0, 0, 0) Vb.BackgroundTransparency = 1 Vb.BorderSizePixel = 0 Vb.ZIndex = 2 Vb.Visible = false Vb.Parent = mainFrame Wb = function ()
             local d = mainFrame:FindFirstChild("Sidebar")
@@ -7018,9 +7005,17 @@ return (function (...)
                     end
                 end
             end)
-        end)) titleBar = Instance.new("Frame") titleBar.Size = UDim2.new(1, 0, 0, UI.TitleH) titleBar.BackgroundColor3 = UI.Sidebar titleBar.BackgroundTransparency = 1 titleBar.BorderSizePixel = 0 titleBar.Parent = mainFrame
-        minBtn = Instance.new("TextButton") minBtn.Size = UDim2.new(0,
-        24, 0, 24) minBtn.Position = UDim2.new(1, - 54, 0.5, - 12) minBtn.BackgroundTransparency = 1 minBtn.Text = "\226\128\148" minBtn.TextColor3 = UI.TextSub minBtn.Font = UI.Font minBtn.TextSize = 14 minBtn.AutoButtonColor = false minBtn.Parent = titleBar minBtn.MouseEnter:Connect(function ()(TweenService:Create(minBtn,
+        end)) titleBar = Instance.new("Frame") titleBar.Size = UDim2.new(1, 0, 0, UI.TitleH) titleBar.BackgroundColor3 = UI.Sidebar titleBar.BackgroundTransparency = 0.05 titleBar.BorderSizePixel = 0 titleBar.Parent = mainFrame
+        local pc = Instance.new("Frame") pc.Size = UDim2.new(1, 0, 0, 1) pc.Position = UDim2.new(0, 0, 1, - 1) pc.BackgroundColor3 = Color3.fromRGB(255, 255, 255) pc.BorderSizePixel = 0 pc.Parent = titleBar;
+        (Instance.new("UIGradient", pc)).Color = ColorSequence.new(Color3.fromRGB(124, 108, 255), Color3.fromRGB(56, 220, 255))
+        local axc = Instance.new("Frame") axc.Name = "BrandChip" axc.Size = UDim2.new(0, 22, 0, 22) axc.Position = UDim2.new(0,
+        14, 0.5, - 11) axc.BackgroundColor3 = UI.Accent axc.BorderSizePixel = 0 axc.Parent = titleBar;
+        (Instance.new("UICorner", axc)).CornerRadius = UDim.new(0, 7)
+        local axg = Instance.new("UIGradient", axc) axg.Rotation = 45 axg.Color = ColorSequence.new(Color3.fromRGB(124, 108, 255), Color3.fromRGB(56, 220, 255))
+        local axt = Instance.new("TextLabel") axt.Size = UDim2.new(1, 0, 1, 0) axt.BackgroundTransparency = 1 axt.Text = "A" axt.TextColor3 = Color3.fromRGB(255, 255, 255) axt.Font = Enum.Font.GothamBold axt.TextSize = 13 axt.Parent = axc
+        local qc = Instance.new("TextLabel") qc.Name = "TitleLogo" qc.Size = UDim2.new(0, 150, 1, 0) qc.Position = UDim2.new(0,
+        44, 0, 0) qc.BackgroundTransparency = 1 qc.RichText = true qc.Text = "<b>AURORA X</b>  <font color='#7b7e8c'><font size='10'>1.0</font></font>" qc.TextColor3 = UI.Text qc.Font = Enum.Font.GothamMedium qc.TextSize = 13.5 qc.TextXAlignment = Enum.TextXAlignment.Left qc.Parent = titleBar minBtn = Instance.new("TextButton") minBtn.Size = UDim2.new(0,
+        24, 0, 24) minBtn.Position = UDim2.new(1, - 54, 0.5, - 12) minBtn.BackgroundTransparency = 1 minBtn.Text = "\226\128\148" minBtn.TextColor3 = UI.TextSub minBtn.Font = Enum.Font.GothamMedium minBtn.TextSize = 14 minBtn.AutoButtonColor = false minBtn.Parent = titleBar minBtn.MouseEnter:Connect(function ()(TweenService:Create(minBtn,
             TweenInfo.new(0.15), {["TextColor3"] = Color3.fromRGB(255, 255, 255)})):Play()
         end) minBtn.MouseLeave:Connect(function ()(TweenService:Create(minBtn, TweenInfo.new(0.15), {["TextColor3"] = UI.TextSub})):Play()
         end) closeBtn = Instance.new("ImageButton") closeBtn.Size = UDim2.new(0, 20, 0, 20) closeBtn.Position = UDim2.new(1,
@@ -7029,13 +7024,13 @@ return (function (...)
         end) closeBtn.MouseLeave:Connect(function ()(TweenService:Create(closeBtn, TweenInfo.new(0.15), {["ImageColor3"] = UI.TextSub})):Play()
         end) searchBarContainer = Instance.new("Frame") searchBarContainer.Name = "TitleSearchBar" searchBarContainer.Size = UDim2.new(0,
         m and 160 or 210, 0, 24) searchBarContainer.Position = UDim2.new(1, - 66, 0.5, 0) searchBarContainer.AnchorPoint = Vector2.new(1,
-        0.5) searchBarContainer.BackgroundColor3 = UI.Elevated searchBarContainer.BackgroundTransparency = 0.3 searchBarContainer.BorderSizePixel = 0 searchBarContainer.Active = true searchBarContainer.Parent = titleBar;
-        (Instance.new("UICorner", searchBarContainer)).CornerRadius = UDim.new(0, 9) searchStroke = Instance.new("UIStroke",
-        searchBarContainer) searchStroke.Color = UI.Stroke searchStroke.Thickness = 1 searchStroke.Transparency = 0.35 searchStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border searchIconLbl = Instance.new("ImageLabel") searchIconLbl.Name = "SearchIcon" searchIconLbl.Size = UDim2.new(0,
-        13, 0, 13) searchIconLbl.Position = UDim2.new(0, 7, 0.5, - 6.5) searchIconLbl.BackgroundTransparency = 1 searchIconLbl.Image = "rbxassetid://7733954760" searchIconLbl.ImageColor3 = UI.TextSub searchIconLbl.ImageTransparency = 0.15 searchIconLbl.ScaleType = Enum.ScaleType.Fit searchIconLbl.Parent = searchBarContainer searchBox = Instance.new("TextBox") searchBox.Name = "SearchBox" searchBox.Size = UDim2.new(1,
+        0.5) searchBarContainer.BackgroundColor3 = UI.Card searchBarContainer.BackgroundTransparency = 0.45 searchBarContainer.BorderSizePixel = 0 searchBarContainer.Active = true searchBarContainer.Parent = titleBar;
+        (Instance.new("UICorner", searchBarContainer)).CornerRadius = UDim.new(0, 8) searchStroke = Instance.new("UIStroke",
+        searchBarContainer) searchStroke.Color = UI.StrokeDim searchStroke.Thickness = 0.85 searchStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border searchIconLbl = Instance.new("ImageLabel") searchIconLbl.Name = "SearchIcon" searchIconLbl.Size = UDim2.new(0,
+        13, 0, 13) searchIconLbl.Position = UDim2.new(0, 7, 0.5, - 6.5) searchIconLbl.BackgroundTransparency = 1 searchIconLbl.Image = "rbxassetid://7733954760" searchIconLbl.ImageColor3 = UI.TextSub searchIconLbl.ImageTransparency = 0.3 searchIconLbl.ScaleType = Enum.ScaleType.Fit searchIconLbl.Parent = searchBarContainer searchBox = Instance.new("TextBox") searchBox.Name = "SearchBox" searchBox.Size = UDim2.new(1,
         - 44, 1, 0) searchBox.Position = UDim2.new(0, 24, 0, 0) searchBox.BackgroundTransparency = 1 searchBox.Text = "" searchBox.PlaceholderText = m and "Search..." or "Search...(Ctrl+F)" searchBox.PlaceholderColor3 = UI.Muted searchBox.TextColor3 = UI.Text searchBox.Font = UI.Font or
-        UI.Font searchBox.TextSize = 11 searchBox.TextXAlignment = Enum.TextXAlignment.Left searchBox.ClearTextOnFocus = false searchBox.Active = true searchBox.Parent = searchBarContainer clearSearchBtn = Instance.new("TextButton") clearSearchBtn.Name = "ClearSearchBtn" clearSearchBtn.Size = UDim2.new(0,
-        16, 0, 16) clearSearchBtn.Position = UDim2.new(1, - 19, 0.5, - 8) clearSearchBtn.BackgroundTransparency = 1 clearSearchBtn.Text = "\195\151" clearSearchBtn.TextColor3 = UI.TextSub clearSearchBtn.Font = UI.Font clearSearchBtn.TextSize = 14 clearSearchBtn.AutoButtonColor = false clearSearchBtn.Visible = false clearSearchBtn.Active = true clearSearchBtn.Parent = searchBarContainer clearSearchBtn.MouseEnter:Connect(function ()(TweenService:Create(clearSearchBtn,
+        Enum.Font.GothamMedium searchBox.TextSize = 11 searchBox.TextXAlignment = Enum.TextXAlignment.Left searchBox.ClearTextOnFocus = false searchBox.Active = true searchBox.Parent = searchBarContainer clearSearchBtn = Instance.new("TextButton") clearSearchBtn.Name = "ClearSearchBtn" clearSearchBtn.Size = UDim2.new(0,
+        16, 0, 16) clearSearchBtn.Position = UDim2.new(1, - 19, 0.5, - 8) clearSearchBtn.BackgroundTransparency = 1 clearSearchBtn.Text = "\195\151" clearSearchBtn.TextColor3 = UI.TextSub clearSearchBtn.Font = Enum.Font.GothamMedium clearSearchBtn.TextSize = 14 clearSearchBtn.AutoButtonColor = false clearSearchBtn.Visible = false clearSearchBtn.Active = true clearSearchBtn.Parent = searchBarContainer clearSearchBtn.MouseEnter:Connect(function ()(TweenService:Create(clearSearchBtn,
             TweenInfo.new(0.15), {["TextColor3"] = UI.Danger or Color3.fromRGB(239, 68, 68)})):Play()
         end) clearSearchBtn.MouseLeave:Connect(function ()(TweenService:Create(clearSearchBtn, TweenInfo.new(0.15),
             {["TextColor3"] = UI.TextSub})):Play()
@@ -7118,47 +7113,15 @@ return (function (...)
                 end
             end
         end))
-        local rc = m and 56 or 208
+        local rc = 56
         local sc = Instance.new("Frame") sc.Name = "Sidebar" sc.Size = UDim2.new(0, rc, 1, - UI.TitleH) sc.Position = UDim2.new(0,
-        0, 0, UI.TitleH) sc.BackgroundColor3 = UI.Sidebar sc.BackgroundTransparency = 0 sc.BorderSizePixel = 0 sc.ClipsDescendants = true sc.Parent = mainFrame
-        local tc = Instance.new("Frame") tc.Size = UDim2.new(0, 1, 1, 0) tc.Position = UDim2.new(1, - 1, 0, 0) tc.BackgroundColor3 = UI.Stroke tc.BackgroundTransparency = 0.7 tc.BorderSizePixel = 0 tc.Parent = sc sidebarScroll = Instance.new("ScrollingFrame") sidebarScroll.Name = "SidebarContainer" sidebarScroll.Size = UDim2.new(1,
-        0, 1, -(m and 52 or 74)) sidebarScroll.Position = UDim2.new(0, 0, 0, m and 4 or 64) sidebarScroll.BackgroundTransparency = 1 sidebarScroll.BorderSizePixel = 0 sidebarScroll.ScrollBarThickness = m and
+        0, 0, UI.TitleH) sc.BackgroundColor3 = UI.Sidebar sc.BackgroundTransparency = 0.05 sc.BorderSizePixel = 0 sc.ClipsDescendants = true sc.Parent = mainFrame
+        local tc = Instance.new("Frame") tc.Size = UDim2.new(0, 1, 1, 0) tc.Position = UDim2.new(1, - 1, 0, 0) tc.BackgroundColor3 = UI.StrokeDim tc.BorderSizePixel = 0 tc.Parent = sc sidebarScroll = Instance.new("ScrollingFrame") sidebarScroll.Name = "SidebarContainer" sidebarScroll.Size = UDim2.new(1,
+        0, 1, - 8) sidebarScroll.Position = UDim2.new(0, 0, 0, 4) sidebarScroll.BackgroundTransparency = 1 sidebarScroll.BorderSizePixel = 0 sidebarScroll.ScrollBarThickness = m and
         2 or 0 sidebarScroll.ScrollBarImageColor3 = UI.Accent sidebarScroll.ScrollBarImageTransparency = 0.4 sidebarScroll.ScrollingDirection = Enum.ScrollingDirection.Y sidebarScroll.ElasticBehavior = Enum.ElasticBehavior.Always sidebarScroll.CanvasSize = UDim2.new(0,
         0, 0, 0) sidebarScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y sidebarScroll.Parent = sc
-
-        do
-            local brandF = Instance.new("Frame") brandF.Name = "BrandBlock" brandF.Size = UDim2.new(1, 0, 0, 60) brandF.BackgroundTransparency = 1 brandF.BorderSizePixel = 0 brandF.Parent = sc
-            local logoT = Instance.new("Frame") logoT.Name = "BrandLogo" logoT.Size = UDim2.new(0, 34, 0, 34) logoT.Position = UDim2.new(0, 16, 0, 13) logoT.BackgroundColor3 = UI.Accent logoT.BorderSizePixel = 0 logoT.Parent = brandF;
-            (Instance.new("UICorner", logoT)).CornerRadius = UDim.new(0, 10)
-            local logoG = Instance.new("UIGradient", logoT) logoG.Rotation = 45 logoG.Color = ColorSequence.new(UI.Accent, UI.AccentCyan)
-            local logoL = Instance.new("TextLabel") logoL.Size = UDim2.new(1, 0, 1, 0) logoL.BackgroundTransparency = 1 logoL.Text = "A" logoL.TextColor3 = Color3.fromRGB(255, 255, 255) logoL.Font = UI.FontBold logoL.TextSize = 16 logoL.Parent = logoT
-            local brandT = Instance.new("TextLabel") brandT.Name = "BrandTitle" brandT.Size = UDim2.new(1, -60, 0, 18) brandT.Position = UDim2.new(0, 60, 0, 13) brandT.BackgroundTransparency = 1 brandT.Text = "AURORA X" brandT.TextColor3 = UI.Text brandT.Font = UI.FontBold brandT.TextSize = 14.5 brandT.TextXAlignment = Enum.TextXAlignment.Left brandT.Visible = not m brandT.Parent = brandF
-            local brandS = Instance.new("TextLabel") brandS.Name = "BrandSub" brandS.Size = UDim2.new(1, -60, 0, 14) brandS.Position = UDim2.new(0, 60, 0, 33) brandS.BackgroundTransparency = 1 brandS.Text = "Violence District" brandS.TextColor3 = UI.TextSub brandS.Font = UI.Font brandS.TextSize = 10.5 brandS.TextXAlignment = Enum.TextXAlignment.Left brandS.Visible = not m brandS.Parent = brandF
-        end
-        local uc = Instance.new("UIPadding") uc.PaddingTop = UDim.new(0, 2) uc.PaddingBottom = UDim.new(0, 14) uc.PaddingLeft = UDim.new(0, 6) uc.PaddingRight = UDim.new(0, 6) uc.Parent = sidebarScroll
-
-        do
-            local footF = Instance.new("Frame") footF.Name = "SidebarFooter" footF.AnchorPoint = Vector2.new(0, 1) footF.Position = UDim2.new(0, 0, 1, 0) footF.Size = UDim2.new(1, 0, 0, 42) footF.BackgroundTransparency = 1 footF.BorderSizePixel = 0 footF.Parent = sc
-            local footLine = Instance.new("Frame") footLine.Size = UDim2.new(1, -28, 0, 1) footLine.Position = UDim2.new(0, 14, 0, 0) footLine.BackgroundColor3 = UI.Stroke footLine.BackgroundTransparency = 0.75 footLine.BorderSizePixel = 0 footLine.Parent = footF
-            local footG = Instance.new("UIGradient", footLine) footG.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.2, 0), NumberSequenceKeypoint.new(0.8, 0), NumberSequenceKeypoint.new(1, 1)})
-            local footT = Instance.new("TextLabel") footT.Name = "FooterVersion" footT.Size = UDim2.new(1, -80, 0, 22) footT.Position = UDim2.new(0, 16, 0, 8) footT.BackgroundTransparency = 1 footT.Text = "v1.0 \226\128\162 Delta X" footT.TextColor3 = UI.Muted footT.Font = UI.Font footT.TextSize = 10 footT.TextXAlignment = Enum.TextXAlignment.Left footT.Visible = not m footT.Parent = footF
-            local keyChip = Instance.new("TextButton") keyChip.Name = "MenuKeyChip" keyChip.Size = UDim2.new(0, 34, 0, 22) keyChip.AnchorPoint = Vector2.new(1, 0.5) keyChip.Position = UDim2.new(1, -14, 0, 19) keyChip.BackgroundColor3 = UI.Elevated keyChip.BackgroundTransparency = 0.35 keyChip.Text = "" keyChip.AutoButtonColor = false keyChip.Parent = footF;
-            (Instance.new("UICorner", keyChip)).CornerRadius = UDim.new(0, 7)
-            local keyStroke = Instance.new("UIStroke", keyChip) keyStroke.Color = UI.Stroke keyStroke.Thickness = 0.9 keyStroke.Transparency = 0.6
-            local keyLbl = Instance.new("TextLabel") keyLbl.Size = UDim2.new(1, 0, 1, 0) keyLbl.BackgroundTransparency = 1 keyLbl.Text = "K" keyLbl.TextColor3 = UI.TextSub keyLbl.Font = UI.FontBold keyLbl.TextSize = 10.5 keyLbl.Parent = keyChip
-            keyChip.MouseEnter:Connect(function ()
-                (TweenService:Create(keyChip, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.12})):Play();
-                (TweenService:Create(keyLbl, TweenInfo.new(0.15), {["TextColor3"] = UI.Text})):Play()
-            end) keyChip.MouseLeave:Connect(function ()
-                (TweenService:Create(keyChip, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.35})):Play();
-                (TweenService:Create(keyLbl, TweenInfo.new(0.15), {["TextColor3"] = UI.TextSub})):Play()
-            end)
-            keyChip.MouseButton1Click:Connect(function ()
-                pcall(function () toggleUI()
-                end)
-            end)
-        end
-        local vc = Instance.new("UIListLayout") vc.Padding = UDim.new(0, 6) vc.HorizontalAlignment = Enum.HorizontalAlignment.Left vc.SortOrder = Enum.SortOrder.LayoutOrder vc.Parent = sidebarScroll;
+        local uc = Instance.new("UIPadding") uc.PaddingTop = UDim.new(0, 4) uc.PaddingBottom = UDim.new(0, 14) uc.Parent = sidebarScroll
+        local vc = Instance.new("UIListLayout") vc.Padding = UDim.new(0, 4) vc.HorizontalAlignment = Enum.HorizontalAlignment.Center vc.SortOrder = Enum.SortOrder.LayoutOrder vc.Parent = sidebarScroll;
         (vc:GetPropertyChangedSignal("AbsoluteContentSize")):Connect(function () sidebarScroll.CanvasSize = UDim2.new(0,
             0, 0, vc.AbsoluteContentSize.Y + 20)
         end)
@@ -7180,9 +7143,9 @@ return (function (...)
             local j = Instance.new("ImageLabel") j.Size = UDim2.new(0, 16, 0, 16) j.Position = UDim2.new(0.5, - 8,
             0.5, - 8) j.BackgroundTransparency = 1 j.Image = "rbxassetid://7733954760" j.ImageColor3 = UI.Accent j.ScaleType = Enum.ScaleType.Fit j.Parent = h
             local k = Instance.new("TextLabel") k.Size = UDim2.new(1, - 44, 0, 18) k.Position = UDim2.new(0, 42,
-            0, 3) k.BackgroundTransparency = 1 k.Text = "Feature Search" k.TextColor3 = UI.Text k.Font = UI.Font or UI.Font k.TextSize = 14 k.TextXAlignment = Enum.TextXAlignment.Left k.Parent = g searchSubLbl = Instance.new("TextLabel") searchSubLbl.Size = UDim2.new(1,
+            0, 3) k.BackgroundTransparency = 1 k.Text = "Feature Search" k.TextColor3 = UI.Text k.Font = UI.Font or Enum.Font.GothamMedium k.TextSize = 14 k.TextXAlignment = Enum.TextXAlignment.Left k.Parent = g searchSubLbl = Instance.new("TextLabel") searchSubLbl.Size = UDim2.new(1,
             - 44, 0, 16) searchSubLbl.Position = UDim2.new(0, 42, 0, 21) searchSubLbl.BackgroundTransparency = 1 searchSubLbl.Text = "Type in the search bar above to filter features across all tabs." searchSubLbl.TextColor3 = UI.TextSub searchSubLbl.Font = UI.Font or
-            UI.Font searchSubLbl.TextSize = 11 searchSubLbl.TextXAlignment = Enum.TextXAlignment.Left searchSubLbl.Parent = g
+            Enum.Font.GothamMedium searchSubLbl.TextSize = 11 searchSubLbl.TextXAlignment = Enum.TextXAlignment.Left searchSubLbl.Parent = g
             local l = Instance.new("Frame") l.Size = UDim2.new(1, 0, 0, 1) l.Position = UDim2.new(0, 0, 1, - 1) l.BackgroundColor3 = UI.StrokeDim l.BorderSizePixel = 0 l.Parent = g resultsFrame = Instance.new("Frame") resultsFrame.Name = "ResultsFrame" resultsFrame.Size = UDim2.new(1,
             0, 0, 0) resultsFrame.BackgroundTransparency = 1 resultsFrame.AutomaticSize = Enum.AutomaticSize.Y resultsFrame.LayoutOrder = 1 resultsFrame.Parent = c
             local m = Instance.new("UIListLayout") m.Padding = UDim.new(0, 6) m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = resultsFrame
@@ -7209,14 +7172,10 @@ return (function (...)
                 local i = f:FindFirstChildOfClass("UIStroke")
                 local i2 = f:FindFirstChild("TabLabel")
                 if d == c then
-                    (TweenService:Create(f, TweenInfo.new(0.18), {["BackgroundColor3"] = UI.Elevated;
-                    ["BackgroundTransparency"] = 0.3})):Play()
-                    local i3 = f:FindFirstChild("Tile")
-                    if i3 then
-                        (TweenService:Create(i3, TweenInfo.new(0.18), {["BackgroundColor3"] = UI.Accent, ["BackgroundTransparency"] = 0})):Play()
-                    end
+                    (TweenService:Create(f, TweenInfo.new(0.18), {["BackgroundColor3"] = Color3.fromRGB(26, 24, 44);
+                    ["BackgroundTransparency"] = 0.05})):Play()
                     if i then
-                        (TweenService:Create(i, TweenInfo.new(0.18), {["Transparency"] = 0.72, ["Color"] = UI.Accent})):Play()
+                        (TweenService:Create(i, TweenInfo.new(0.18), {["Transparency"] = 0.45, ["Color"] = UI.Accent})):Play()
                     end
                     if g then
                         (TweenService:Create(g, TweenInfo.new(0.18), {["ImageColor3"] = Color3.fromRGB(255, 255,
@@ -7231,24 +7190,21 @@ return (function (...)
                         (TweenService:Create(i2, TweenInfo.new(0.18), {["TextColor3"] = UI.Text})):Play()
                     end
                 else
-                    (TweenService:Create(f, TweenInfo.new(0.18), {["BackgroundColor3"] = UI.Elevated,
+                    (TweenService:Create(f, TweenInfo.new(0.18), {["BackgroundColor3"] = Color3.fromRGB(14, 15, 20),
                     ["BackgroundTransparency"] = 1})):Play()
-                    local i3 = f:FindFirstChild("Tile")
-                    if i3 then
-                        (TweenService:Create(i3, TweenInfo.new(0.18), {["BackgroundColor3"] = UI.Elevated, ["BackgroundTransparency"] = 0.35})):Play()
-                    end
                     if i then
                         (TweenService:Create(i, TweenInfo.new(0.18), {["Transparency"] = 1})):Play()
                     end
                     if g then
-                        (TweenService:Create(g, TweenInfo.new(0.18), {["ImageColor3"] = UI.TextSub, ["ImageTransparency"] = 0.1})):Play()
+                        (TweenService:Create(g, TweenInfo.new(0.18), {["ImageColor3"] = Color3.fromRGB(255, 255,
+                        255), ["ImageTransparency"] = 0.35})):Play()
                     end
                     if h then
                         (TweenService:Create(h, TweenInfo.new(0.18), {["BackgroundTransparency"] = 1, ["Size"] = UDim2.new(0,
                         0, 0.55, 0)})):Play()
                     end
                     if i2 then
-                        (TweenService:Create(i2, TweenInfo.new(0.18), {["TextColor3"] = UI.TextSub})):Play()
+                        (TweenService:Create(i2, TweenInfo.new(0.18), {["TextColor3"] = UI.Muted})):Play()
                     end
                 end
             end
@@ -7482,10 +7438,10 @@ return (function (...)
                 (Instance.new("UICorner", c)).CornerRadius = UDim.new(0, UI.CardRadius)
                 local d = Instance.new("UIStroke", c) d.Color = UI.StrokeDim d.Thickness = 0.85
                 local f = Instance.new("TextLabel") f.Size = UDim2.new(1, 0, 0, 20) f.Position = UDim2.new(0, 0,
-                0, 14) f.BackgroundTransparency = 1 f.Text = "No features found" f.TextColor3 = UI.Text f.Font = UI.Font or UI.Font f.TextSize = 13.5 f.Parent = c
+                0, 14) f.BackgroundTransparency = 1 f.Text = "No features found" f.TextColor3 = UI.Text f.Font = UI.Font or Enum.Font.GothamMedium f.TextSize = 13.5 f.Parent = c
                 local g = Instance.new("TextLabel") g.Size = UDim2.new(1, 0, 0, 16) g.Position = UDim2.new(0, 0,
                 0, 36) g.BackgroundTransparency = 1 g.Text = "Try searching for:ESP, Farm, Speed, Noclip, Aimbot, Visuals..." g.TextColor3 = UI.Muted g.Font = UI.Font or
-                UI.Font g.TextSize = 11 g.Parent = c table.insert(renderedResultCards, c)
+                Enum.Font.GothamMedium g.TextSize = 11 g.Parent = c table.insert(renderedResultCards, c)
                 return
             end
             for c, d in ipairs(d) do
@@ -7502,21 +7458,21 @@ return (function (...)
                 end)
                 local j = Instance.new("TextLabel") j.Size = UDim2.new(1, - 165, 0, 13) j.Position = UDim2.new(0,
                 12, 0, 5) j.BackgroundTransparency = 1 j.Text = string.format("%s  \226\128\186  %s", f.tabName:upper(),
-                (f.sectionName or "General")) j.TextColor3 = UI.AccentCyan or UI.Accent j.Font = UI.Font or UI.Font j.TextSize = 9.5 j.TextXAlignment = Enum.TextXAlignment.Left j.Parent = h
+                (f.sectionName or "General")) j.TextColor3 = UI.AccentCyan or UI.Accent j.Font = UI.Font or Enum.Font.GothamMedium j.TextSize = 9.5 j.TextXAlignment = Enum.TextXAlignment.Left j.Parent = h
                 local k = Instance.new("TextLabel") k.RichText = true k.Size = UDim2.new(1, - 165, 0, 18) k.Position = UDim2.new(0,
                 12, 0, 18) k.BackgroundTransparency = 1
                 local l = f.name
                 if g and not q() then
                     l = l .." <font color=\"#FF2A6D\">[\240\159\145\145]</font>"
                 end
-                k.Text = l k.TextColor3 = UI.Text k.Font = UI.Font or UI.Font k.TextSize = 12.5 k.TextXAlignment = Enum.TextXAlignment.Left k.Parent = h
+                k.Text = l k.TextColor3 = UI.Text k.Font = UI.Font or Enum.Font.GothamMedium k.TextSize = 12.5 k.TextXAlignment = Enum.TextXAlignment.Left k.Parent = h
                 local m = Instance.new("Frame") m.Size = UDim2.new(0, 52, 0, 18) m.Position = UDim2.new(1, - 145,
                 0.5, - 9) m.BackgroundColor3 = UI.Elevated m.BorderSizePixel = 0 m.Parent = h;
                 (Instance.new("UICorner", m)).CornerRadius = UDim.new(0, 8)
                 local n = Instance.new("TextLabel") n.Size = UDim2.new(1, 0, 1, 0) n.BackgroundTransparency = 1 n.Text = ((f.controlType or "Feature")):upper() n.TextColor3 = UI.TextSub n.Font = UI.Font or
-                UI.Font n.TextSize = 8.5 n.Parent = m
+                Enum.Font.GothamMedium n.TextSize = 8.5 n.Parent = m
                 local o = Instance.new("TextButton") o.Size = UDim2.new(0, 74, 0, 22) o.Position = UDim2.new(1, - 84,
-                0.5, - 11) o.BackgroundColor3 = UI.Elevated o.BackgroundTransparency = 0.2 o.Text = "GO TO  \226\158\148" o.TextColor3 = UI.Text o.Font = UI.Font or UI.Font o.TextSize = 9.5 o.AutoButtonColor = false o.Parent = h;
+                0.5, - 11) o.BackgroundColor3 = UI.Elevated o.BackgroundTransparency = 0.2 o.Text = "GO TO  \226\158\148" o.TextColor3 = UI.Text o.Font = UI.Font or Enum.Font.GothamMedium o.TextSize = 9.5 o.AutoButtonColor = false o.Parent = h;
                 (Instance.new("UICorner", o)).CornerRadius = UDim.new(0, 8)
                 local p = Instance.new("UIStroke", o) p.Color = UI.Stroke p.Thickness = 0.8 o.MouseEnter:Connect(function ()(TweenService:Create(o,
                     TweenInfo.new(0.15), {["BackgroundColor3"] = UI.Accent, ["BackgroundTransparency"] = 0})):Play();
@@ -7564,16 +7520,19 @@ return (function (...)
             return d
         end
         function createTab(c, d, f, g) currentBuildingTabName = c currentBuildingSectionName = "General"
-            local isMobile = m
+            local h = nil
             local i = nil
-            local j = Instance.new("TextButton") j.Name = c .."TabBtn" j.Size = UDim2.new(1, -12, 0, 36) j.BackgroundColor3 = UI.Elevated j.BackgroundTransparency = 1 j.BorderSizePixel = 0 j.Text = "" j.AutoButtonColor = false j.Parent = sidebarScroll;
+            local j = Instance.new("TextButton") j.Name = c .."TabBtn" j.Size = UDim2.new(0, 36, 0, 40) j.BackgroundColor3 = Color3.fromRGB(20,
+            22, 30) j.BackgroundTransparency = 1 j.Text = "" j.AutoButtonColor = false j.Parent = sidebarScroll;
             (Instance.new("UICorner", j)).CornerRadius = UDim.new(0, 10)
-            local k = Instance.new("UIStroke", j) k.Color = UI.Accent k.Thickness = 1 k.Transparency = 1
-            local l = Instance.new("Frame") l.Name = "Tile" l.Size = UDim2.new(0, 24, 0, 24) l.Position = isMobile and UDim2.new(0.5, -12, 0.5, -12) or UDim2.new(0, 6, 0.5, -12) l.BackgroundColor3 = UI.Elevated l.BackgroundTransparency = 0.35 l.BorderSizePixel = 0 l.Parent = j;
-            (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, 7)
-            local lg = Instance.new("UIGradient", l) lg.Rotation = 90 lg.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(196, 199, 208))
-            local m = Instance.new("ImageLabel") m.Name = "Icon" m.Size = UDim2.new(0, 15, 0, 15) m.Position = UDim2.new(0.5, -7.5, 0.5, -7.5) m.BackgroundTransparency = 1 m.Image = d m.ImageColor3 = UI.TextSub m.ImageTransparency = 0.1 m.ScaleType = Enum.ScaleType.Fit m.Parent = j
-            local tl = Instance.new("TextLabel") tl.Name = "TabLabel" tl.Size = UDim2.new(1, -46, 1, 0) tl.Position = UDim2.new(0, 38, 0, 0) tl.BackgroundTransparency = 1 tl.Text = c tl.TextColor3 = UI.TextSub tl.TextSize = 12.5 tl.Font = UI.Font tl.TextXAlignment = Enum.TextXAlignment.Left tl.TextTruncate = Enum.TextTruncate.AtEnd tl.Visible = not isMobile tl.Parent = j task.spawn(function ()
+            local k = Instance.new("UIStroke", j) k.Color = Color3.fromRGB(255, 255, 255) k.Thickness = 1.2 k.Transparency = 1
+            local l = Instance.new("Frame") l.Name = "ActiveIndicator" l.Size = UDim2.new(0, 0, 0.55, 0) l.Position = UDim2.new(0,
+            - 6, 0.225, 0) l.BackgroundColor3 = UI.Accent l.BorderSizePixel = 0 l.BackgroundTransparency = 1 l.Parent = j;
+            (Instance.new("UICorner", l)).CornerRadius = UDim.new(1, 0)
+            local m = Instance.new("ImageLabel") m.Name = "Icon" m.Size = UDim2.new(0, 19, 0, 19) m.Position = UDim2.new(0.5,
+            - 9.5, 0.5, - 12) m.BackgroundTransparency = 1 m.Image = d m.ImageColor3 = Color3.fromRGB(255, 255, 255) m.ImageTransparency = 0.35 m.ScaleType = Enum.ScaleType.Fit m.Parent = j
+            local tl = Instance.new("TextLabel") tl.Name = "TabLabel" tl.Size = UDim2.new(1, - 4, 0, 9) tl.Position = UDim2.new(0,
+            2, 1, - 11) tl.BackgroundTransparency = 1 tl.Text = c:upper() tl.TextColor3 = UI.Muted tl.TextScaled = true tl.Font = Enum.Font.GothamMedium tl.TextXAlignment = Enum.TextXAlignment.Center tl.Parent = j task.spawn(function ()
                 local d = {["Combat"] = "swords";
                 ["Home"] = "home", ["Self"] = "activity", ["ESP"] = "eye", ["Farm"] = "zap";
                 ["Teleport"] = "map-pin", ["Visuals"] = "layers";
@@ -7611,33 +7570,32 @@ return (function (...)
                 end
             end) j.MouseEnter:Connect(function ()
                 if activeTab ~= c then
-                    (TweenService:Create(j, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.55})):Play();
-                    (TweenService:Create(l, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.12})):Play();
-                    (TweenService:Create(m, TweenInfo.new(0.15), {["ImageColor3"] = UI.Text})):Play();
-                    (TweenService:Create(tl, TweenInfo.new(0.15), {["TextColor3"] = UI.Text})):Play()
+                    (TweenService:Create(j, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.5;
+                    ["BackgroundColor3"] = Color3.fromRGB(26, 24, 44)})):Play();
+                    (TweenService:Create(m, TweenInfo.new(0.15), {["ImageTransparency"] = 0})):Play();
+                    (TweenService:Create(tl, TweenInfo.new(0.15), {["TextColor3"] = UI.TextSub})):Play()
                 end
             end) j.MouseLeave:Connect(function ()
                 if activeTab ~= c then
-                    (TweenService:Create(j, TweenInfo.new(0.15), {["BackgroundTransparency"] = 1})):Play();
-                    (TweenService:Create(l, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.35})):Play();
-                    (TweenService:Create(m, TweenInfo.new(0.15), {["ImageColor3"] = UI.TextSub})):Play();
-                    (TweenService:Create(tl, TweenInfo.new(0.15), {["TextColor3"] = UI.TextSub})):Play()
+                    (TweenService:Create(j, TweenInfo.new(0.15), {["BackgroundTransparency"] = 1;
+                    ["BackgroundColor3"] = Color3.fromRGB(14, 15, 20)})):Play();
+                    (TweenService:Create(m, TweenInfo.new(0.15), {["ImageTransparency"] = 0.35})):Play();
+                    (TweenService:Create(tl, TweenInfo.new(0.15), {["TextColor3"] = UI.Muted})):Play()
                 end
             end) j.MouseButton1Click:Connect(function () switchTab(c)
             end) tabButtons[c] = j
             local n = Instance.new("CanvasGroup") n.Name = c .."TabContainer" n.Size = UDim2.new(1, 0, 1, 0) n.BackgroundTransparency = 1 n.BorderSizePixel = 0 n.Visible = false n.Parent = contentFolder
             local o = Instance.new("ScrollingFrame") o.Size = UDim2.new(1, 0, 1, 0) o.BackgroundTransparency = 1 o.BorderSizePixel = 0 o.ScrollBarThickness = 2 o.ScrollBarImageColor3 = UI.Accent o.ScrollBarImageTransparency = 0.5 o.Parent = n
-            local p = Instance.new("UIPadding") p.PaddingTop = UDim.new(0, 6) p.PaddingBottom = UDim.new(0, 30) p.PaddingRight = UDim.new(0,
-            6) p.PaddingLeft = UDim.new(0, 6) p.Parent = o
-            local q = Instance.new("UIListLayout") q.Padding = UDim.new(0, 7) q.SortOrder = Enum.SortOrder.LayoutOrder q.Parent = o;
+            local p = Instance.new("UIPadding") p.PaddingTop = UDim.new(0, 4) p.PaddingBottom = UDim.new(0, 30) p.PaddingRight = UDim.new(0,
+            6) p.Parent = o
+            local q = Instance.new("UIListLayout") q.Padding = UDim.new(0, 8) q.SortOrder = Enum.SortOrder.LayoutOrder q.Parent = o;
             (q:GetPropertyChangedSignal("AbsoluteContentSize")):Connect(function () o.CanvasSize = UDim2.new(0,
                 0, 0, q.AbsoluteContentSize.Y + 36)
             end)
-            local r = Instance.new("Frame") r.Name = "HeaderBanner" r.Size = UDim2.new(1, 0, 0, 40) r.BackgroundTransparency = 1 r.LayoutOrder = - 100 r.Parent = o i = Instance.new("ImageLabel") i.Size = UDim2.new(0, 20, 0, 20) i.Position = UDim2.new(0, 4, 0, 4) i.BackgroundTransparency = 1 i.Image = d i.ImageColor3 = UI.Accent i.ScaleType = Enum.ScaleType.Fit i.Parent = r
-            local s = Instance.new("TextLabel") s.Size = UDim2.new(1, -34, 0, 20) s.Position = UDim2.new(0, 32, 0, 4) s.BackgroundTransparency = 1 s.Text = f s.TextColor3 = UI.Text s.Font = UI.FontBold s.TextSize = 16 s.TextXAlignment = Enum.TextXAlignment.Left s.Parent = r
-            local s2 = Instance.new("Frame") s2.Name = "HeaderLine" s2.Size = UDim2.new(1, 0, 0, 1) s2.Position = UDim2.new(0, 0, 1, -1) s2.BackgroundColor3 = UI.Stroke s2.BackgroundTransparency = 0.75 s2.BorderSizePixel = 0 s2.Parent = r
-            local s2g = Instance.new("UIGradient", s2) s2g.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.12, 0), NumberSequenceKeypoint.new(0.88, 0), NumberSequenceKeypoint.new(1, 1)})
-            tabContainers[c] = n tabScrollByName[c] = o tabByScroll[o] = c
+            local r = Instance.new("Frame") r.Name = "HeaderBanner" r.Size = UDim2.new(1, 0, 0, 32) r.BackgroundTransparency = 1 r.LayoutOrder = - 100 r.Parent = o i = Instance.new("ImageLabel") i.Size = UDim2.new(0,
+            18, 0, 18) i.Position = UDim2.new(0, 4, 0.5, - 9) i.BackgroundTransparency = 1 i.Image = d i.ImageColor3 = UI.Text i.ScaleType = Enum.ScaleType.Fit i.Parent = r
+            local s = Instance.new("TextLabel") s.Size = UDim2.new(1, - 30, 1, 0) s.Position = UDim2.new(0, 28, 0,
+            0) s.BackgroundTransparency = 1 s.Text = f s.TextColor3 = UI.Text s.Font = Enum.Font.GothamMedium s.TextSize = 14 s.TextXAlignment = Enum.TextXAlignment.Left s.Parent = r tabContainers[c] = n tabScrollByName[c] = o tabByScroll[o] = c
             return o
         end
         function createSection(c, d, f) currentBuildingSectionName = d
@@ -7645,15 +7603,15 @@ return (function (...)
             if g then
                 currentBuildingTabName = g
             end
-            local h = UI.Accent
+            local h = UI.TextSub
             if f == UI.Danger or (d:find("MAINTENANCE") or d:find("EXIT")) then
                 h = UI.Danger
             end
-            local i = Instance.new("Frame") i.Size = UDim2.new(1, 0, 0, 24) i.BackgroundTransparency = 1 i.BorderSizePixel = 0 i.Parent = c
-            local dash = Instance.new("Frame") dash.Size = UDim2.new(0, 4, 0, 4) dash.Position = UDim2.new(0, 6, 0.5, -2) dash.BackgroundColor3 = h dash.BorderSizePixel = 0 dash.Parent = i;
+            local i = Instance.new("Frame") i.Size = UDim2.new(1, 0, 0, 22) i.BackgroundTransparency = 1 i.BorderSizePixel = 0 i.Parent = c
+            local dash = Instance.new("Frame") dash.Size = UDim2.new(0, 3, 0, 10) dash.Position = UDim2.new(0, 2, 0.5, - 5) dash.BackgroundColor3 = h dash.BorderSizePixel = 0 dash.Parent = i;
             (Instance.new("UICorner", dash)).CornerRadius = UDim.new(1, 0)
-            local j = Instance.new("TextLabel") j.Size = UDim2.new(1, -18, 1, 0) j.Position = UDim2.new(0, 16, 0,
-            0) j.BackgroundTransparency = 1 j.Text = d:upper() j.TextColor3 = UI.TextSub j.Font = UI.FontBold j.TextSize = 10 j.TextXAlignment = Enum.TextXAlignment.Left j.Parent = i
+            local j = Instance.new("TextLabel") j.Size = UDim2.new(1, - 14, 1, 0) j.Position = UDim2.new(0, 12, 0,
+            0) j.BackgroundTransparency = 1 j.Text = d:upper() j.TextColor3 = h j.Font = Enum.Font.GothamBold j.TextSize = 10 j.TextXAlignment = Enum.TextXAlignment.Left j.Parent = i
         end
         H.ToggleUI = function () pcall(toggleUI)
         end
@@ -7717,25 +7675,29 @@ return (function (...)
             if f then
                 H[d] = f
             end
-            local g = Instance.new("TextButton") g.Size = UDim2.new(0, 0, 0, 22) g.AutomaticSize = Enum.AutomaticSize.X g.AnchorPoint = Vector2.new(1,
-            0.5) g.BackgroundColor3 = UI.Elevated g.BackgroundTransparency = 0.45 g.Text = "" g.TextColor3 = UI.Text g.Font = UI.Font g.TextSize = 10.5 g.AutoButtonColor = false g.Parent = c;
-            (Instance.new("UICorner", g)).CornerRadius = UDim.new(0, 7)
-            local h = Instance.new("UIStroke", g) h.Color = UI.Stroke h.Thickness = 0.9 h.Transparency = 0.65
-            local i = Instance.new("UIPadding", g) i.PaddingLeft = UDim.new(0, 7) i.PaddingRight = UDim.new(0, 7)
+            local g = Instance.new("TextButton") g.Size = UDim2.new(0, 0, 0, 18) g.AutomaticSize = Enum.AutomaticSize.X g.AnchorPoint = Vector2.new(1,
+            0.5) g.BackgroundColor3 = Color3.fromRGB(24, 25, 34) g.BackgroundTransparency = 0.15 g.Text = "" g.TextColor3 = UI.Text g.Font = Enum.Font.GothamMedium g.TextSize = 10 g.AutoButtonColor = false g.Parent = c;
+            (Instance.new("UICorner", g)).CornerRadius = UDim.new(1, 0)
+            local h = Instance.new("UIStroke", g) h.Color = UI.StrokeDim h.Thickness = 0.8
+            local i = Instance.new("UIPadding", g) i.PaddingLeft = UDim.new(0, 6) i.PaddingRight = UDim.new(0, 6)
             local function j()
                 if m then
                     local c = v.MobileButtons and v.MobileButtons[d]
                     if c and (c ~= "" and c ~= "None") then
-                        g.Text = (tostring(c)):upper() g.TextColor3 = UI.Text g.Font = UI.Font g.TextSize = 10.5 g.BackgroundColor3 = UI.Accent g.BackgroundTransparency = 0.82 h.Color = UI.Accent h.Transparency = 0.3
+                        g.Text = (tostring(c)):upper() g.TextColor3 = Color3.fromRGB(167, 173, 255) g.Font = Enum.Font.GothamMedium g.TextSize = 10 g.BackgroundColor3 = Color3.fromRGB(26,
+                        28, 38) h.Color = Color3.fromRGB(60, 65, 80)
                     else
-                        g.Text = "NONE" g.TextColor3 = UI.Muted g.Font = UI.Font g.TextSize = 9.5 g.BackgroundColor3 = UI.Elevated g.BackgroundTransparency = 0.6 h.Color = UI.Stroke h.Transparency = 0.75
+                        g.Text = "NONE" g.TextColor3 = Color3.fromRGB(115, 120, 135) g.Font = Enum.Font.GothamMedium g.TextSize = 9.5 g.BackgroundColor3 = Color3.fromRGB(18,
+                        19, 25) h.Color = UI.StrokeDim
                     end
                 else
                     local c = v.Keybinds and v.Keybinds[d]
                     if c and (c ~= "" and c ~= "None") then
-                        local d = (zc(c)):upper() g.Text = d g.TextColor3 = UI.Text g.Font = UI.Font g.TextSize = 10.5 g.BackgroundColor3 = UI.Accent g.BackgroundTransparency = 0.82 h.Color = UI.Accent h.Transparency = 0.3
+                        local d = (zc(c)):upper() g.Text = d g.TextColor3 = Color3.fromRGB(167, 173, 255) g.Font = Enum.Font.GothamMedium g.TextSize = 10 g.BackgroundColor3 = Color3.fromRGB(26,
+                        28, 38) h.Color = Color3.fromRGB(60, 65, 80)
                     else
-                        g.Text = "NONE" g.TextColor3 = UI.Muted g.Font = UI.Font g.TextSize = 9.5 g.BackgroundColor3 = UI.Elevated g.BackgroundTransparency = 0.6 h.Color = UI.Stroke h.Transparency = 0.75
+                        g.Text = "NONE" g.TextColor3 = Color3.fromRGB(115, 120, 135) g.Font = Enum.Font.GothamMedium g.TextSize = 9.5 g.BackgroundColor3 = Color3.fromRGB(18,
+                        19, 25) h.Color = UI.StrokeDim
                     end
                 end
             end
@@ -7766,7 +7728,8 @@ return (function (...)
                     end)
                     return
                 end
-                g.Text = "..." g.TextColor3 = UI.Text h.Color = UI.Accent h.Transparency = 0.2 g.BackgroundColor3 = UI.Accent g.BackgroundTransparency = 0.85
+                g.Text = "..." g.TextColor3 = Color3.fromRGB(160, 165, 180) h.Color = Color3.fromRGB(160, 165, 180) g.BackgroundColor3 = Color3.fromRGB(30,
+                32, 42)
                 local c c = UserInputService.InputBegan:Connect(function (f)
                     if f.UserInputType == Enum.UserInputType.Keyboard then
                         c:Disconnect()
@@ -7791,17 +7754,18 @@ return (function (...)
             if not q() and j then
                 k = d .." +"
             end
+            local l = Instance.new("Frame") l.Size = UDim2.new(1, 0, 0, 32) l.BackgroundColor3 = UI.Card l.BackgroundTransparency = 0.5 l.BorderSizePixel = 0 l.Parent = c;
+            (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, UI.CardRadius)
+            local m = Instance.new("UIStroke", l) m.Color = UI.StrokeDim m.Thickness = 0.9
             local n = i ~= nil
-            local l = Instance.new("Frame") l.Size = UDim2.new(1, 0, 0, 34) l.BackgroundTransparency = 1 l.BorderSizePixel = 0 l.Parent = c
-            local hv = Instance.new("Frame") hv.Name = "RowHover" hv.Position = UDim2.new(0, 2, 0, 1) hv.Size = UDim2.new(1, -4, 1, -2) hv.BackgroundColor3 = UI.Elevated hv.BackgroundTransparency = 1 hv.BorderSizePixel = 0 hv.Parent = l;
-            (Instance.new("UICorner", hv)).CornerRadius = UDim.new(0, 9)
-            local o = Instance.new("TextButton") o.Name = "Switch" o.Size = UDim2.new(0, 44, 0, 22) o.AnchorPoint = Vector2.new(1, 0.5) o.Position = UDim2.new(1, -12, 0.5, 0) o.BackgroundColor3 = f and UI.Accent or UI.Elevated o.BackgroundTransparency = f and 0 or 0.35 o.Text = "" o.AutoButtonColor = false o.Parent = l;
+            local o = Instance.new("TextButton") o.Name = "Switch" o.Size = UDim2.new(0, 34, 0, 18) o.Position = UDim2.new(0, 10, 0.5,
+            - 9) o.BackgroundColor3 = f and UI.Accent or UI.Elevated o.BackgroundTransparency = f and 0 or 0.35 o.Text = "" o.AutoButtonColor = false o.Parent = l;
             (Instance.new("UICorner", o)).CornerRadius = UDim.new(1, 0)
-            local p = Instance.new("UIStroke", o) p.Color = f and UI.Accent or UI.Stroke p.Thickness = 1 p.Transparency = f and 0.4 or 0.75
-            local r = Instance.new("Frame") r.Name = "Knob" r.AnchorPoint = Vector2.new(0, 0.5) r.Size = UDim2.new(0, 16, 0, 16) r.Position = f and UDim2.new(1, -19, 0.5, 0) or UDim2.new(0, 3, 0.5, 0) r.BackgroundColor3 = f and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(154, 158, 172) r.BorderSizePixel = 0 r.Parent = o;
+            local p = Instance.new("UIStroke", o) p.Color = f and UI.Accent or UI.Stroke p.Thickness = 0.9 p.Transparency = f and 0.25 or 0.45
+            local r = Instance.new("Frame") r.Name = "Knob" r.Size = UDim2.new(0, 14, 0, 14) r.Position = f and UDim2.new(1, - 16, 0.5, - 7) or UDim2.new(0, 2, 0.5, - 7) r.BackgroundColor3 = f and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 154, 168) r.BorderSizePixel = 0 r.Parent = o;
             (Instance.new("UICorner", r)).CornerRadius = UDim.new(1, 0)
-            local rk = Instance.new("UIStroke", r) rk.Color = Color3.fromRGB(0, 0, 0) rk.Thickness = 1 rk.Transparency = 0.85
-            local s = Instance.new("TextLabel") s.RichText = true s.Size = n and UDim2.new(1, -215, 1, 0) or UDim2.new(1, -75, 1, 0) s.Position = UDim2.new(0, 14, 0, 0) s.BackgroundTransparency = 1 s.Text = k s.TextColor3 = UI.Text s.Font = UI.Font s.TextSize = 12.5 s.TextXAlignment = Enum.TextXAlignment.Left s.Parent = l table.insert(registeredPremiumLabels,
+            local s = Instance.new("TextLabel") s.RichText = true s.Size = n and UDim2.new(1, - 138, 1, 0) or UDim2.new(1,
+            - 68, 1, 0) s.Position = UDim2.new(0, 52, 0, 0) s.BackgroundTransparency = 1 s.Text = k s.TextColor3 = UI.Text s.Font = Enum.Font.GothamMedium s.TextSize = 12 s.TextXAlignment = Enum.TextXAlignment.Left s.Parent = l table.insert(registeredPremiumLabels,
             {["labelObj"] = s;
             ["originalText"] = d;
             ["isPrem"] = j})
@@ -7811,12 +7775,12 @@ return (function (...)
                     c = false
                 end
                 t = c;
-                (TweenService:Create(o, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {["BackgroundColor3"] = t and UI.Accent or UI.Elevated;
+                (TweenService:Create(o, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {["BackgroundColor3"] = t and UI.Accent or UI.Elevated;
                 ["BackgroundTransparency"] = t and 0 or 0.35})):Play();
-                (TweenService:Create(r, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {["Position"] = t and UDim2.new(1, -19, 0.5, 0) or UDim2.new(0, 3, 0.5, 0);
-                ["BackgroundColor3"] = t and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(154, 158, 172)})):Play();
-                (TweenService:Create(p, TweenInfo.new(0.18), {["Color"] = t and UI.Accent or UI.Stroke;
-                ["Transparency"] = t and 0.4 or 0.75})):Play()
+                (TweenService:Create(r, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {["Position"] = t and UDim2.new(1, - 16, 0.5, - 7) or UDim2.new(0, 2, 0.5, - 7);
+                ["BackgroundColor3"] = t and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 154, 168)})):Play();
+                (TweenService:Create(p, TweenInfo.new(0.15), {["Color"] = t and UI.Accent or UI.Stroke;
+                ["Transparency"] = t and 0.25 or 0.45})):Play()
                 if d and g then
                     pcall(g, c)
                 end
@@ -7844,12 +7808,16 @@ return (function (...)
                 H[x] = w H[x:gsub("%s+", "")] = w
             end
             o.MouseButton1Click:Connect(w)
-            local y = Instance.new("TextButton") y.Size = UDim2.new(1, n and -180 or -70, 1, 0) y.BackgroundTransparency = 1 y.Text = "" y.Parent = l y.MouseButton1Click:Connect(w)
+            local y = Instance.new("TextButton") y.Size = UDim2.new(1, n and - 70 or 0, 1, 0) y.BackgroundTransparency = 1 y.Text = "" y.Parent = l y.MouseButton1Click:Connect(w)
             if n then
-                local c = createKeybindButton(l, i, w) c.Position = UDim2.new(1, -66, 0.5, 0)
+                local c = createKeybindButton(l, i, w) c.Position = UDim2.new(1, - 10, 0.5, 0)
             end
-            l.MouseEnter:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.6})):Play()
-            end) l.MouseLeave:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 1})):Play()
+            l.MouseEnter:Connect(function ()(TweenService:Create(m, TweenInfo.new(0.15), {["Color"] = UI.Stroke;
+                ["Thickness"] = 1})):Play();
+                (TweenService:Create(l, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.3})):Play()
+            end) l.MouseLeave:Connect(function ()(TweenService:Create(m, TweenInfo.new(0.15), {["Color"] = UI.StrokeDim,
+                ["Thickness"] = 0.9})):Play();
+                (TweenService:Create(l, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.5})):Play()
             end)
             local z = {["setValue"] = u;
             ["container"] = l} registerSearchableFeature({["name"] = d, ["parent"] = c;
@@ -7864,23 +7832,20 @@ return (function (...)
             if not q() and j then
                 k = d .." +"
             end
+            local l = Instance.new("Frame") l.Size = UDim2.new(1, 0, 0, 32) l.BackgroundColor3 = UI.Card l.BackgroundTransparency = 0.5 l.BorderSizePixel = 0 l.Parent = c;
+            (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, UI.CardRadius)
+            local m = Instance.new("UIStroke", l) m.Color = UI.StrokeDim m.Thickness = 0.9
             local n = i ~= nil
-            local l = Instance.new("Frame") l.Size = UDim2.new(1, 0, 0, 34) l.BackgroundTransparency = 1 l.BorderSizePixel = 0 l.Parent = c
-            local hv = Instance.new("Frame") hv.Name = "RowHover" hv.Position = UDim2.new(0, 2, 0, 1) hv.Size = UDim2.new(1, -4, 1, -2) hv.BackgroundColor3 = UI.Elevated hv.BackgroundTransparency = 1 hv.BorderSizePixel = 0 hv.Parent = l;
-            (Instance.new("UICorner", hv)).CornerRadius = UDim.new(0, 9)
-            local o = Instance.new("TextLabel") o.RichText = true o.Size = n and UDim2.new(1, -220, 1, 0) or UDim2.new(1, -132, 1, 0) o.Position = UDim2.new(0, 14, 0, 0) o.BackgroundTransparency = 1 o.Text = k o.TextColor3 = UI.Text o.Font = UI.Font o.TextSize = 12.5 o.TextXAlignment = Enum.TextXAlignment.Left o.Parent = l table.insert(registeredPremiumLabels,
+            local o = Instance.new("TextLabel") o.RichText = true o.Size = n and UDim2.new(1, - 185, 1, 0) or UDim2.new(1,
+            - 110, 1, 0) o.Position = UDim2.new(0, 10, 0, 0) o.BackgroundTransparency = 1 o.Text = k o.TextColor3 = UI.Text o.Font = Enum.Font.GothamMedium o.TextSize = 12 o.TextXAlignment = Enum.TextXAlignment.Left o.Parent = l table.insert(registeredPremiumLabels,
             {["labelObj"] = o, ["originalText"] = d, ["isPrem"] = j})
-            local p = Instance.new("TextButton") p.Name = "TriggerBtn" p.Size = UDim2.new(0, 96, 0, 26) p.AnchorPoint = Vector2.new(1, 0.5) p.Position = UDim2.new(1, -12, 0.5, 0) p.BackgroundColor3 = UI.Elevated p.BackgroundTransparency = 0.3 p.BorderSizePixel = 0 p.Text = "" p.AutoButtonColor = false p.Parent = l;
+            local p = Instance.new("Frame") p.Size = UDim2.new(0, 90, 0, 20) p.Position = UDim2.new(1, - 98, 0.5,
+            - 10) p.BackgroundColor3 = UI.Elevated p.BorderSizePixel = 0 p.Parent = l;
             (Instance.new("UICorner", p)).CornerRadius = UDim.new(0, 8)
-            local pg = Instance.new("UIGradient", p) pg.Rotation = 90 pg.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(196, 199, 208))
-            local r = Instance.new("UIStroke", p) r.Color = UI.Stroke r.Thickness = 0.9 r.Transparency = 0.7
-            local s = Instance.new("TextLabel") s.Size = UDim2.new(1, 0, 1, 0) s.BackgroundTransparency = 1 s.Text = ((f or "TRIGGER")):upper() s.TextColor3 = UI.Text s.Font = UI.Font s.TextSize = 11 s.TextXAlignment = Enum.TextXAlignment.Center s.Parent = p
-            p.MouseEnter:Connect(function ()
-                (TweenService:Create(p, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.08})):Play();
-                (TweenService:Create(r, TweenInfo.new(0.15), {["Color"] = UI.Accent, ["Transparency"] = 0.3})):Play()
-            end) p.MouseLeave:Connect(function ()
-                (TweenService:Create(p, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.3})):Play();
-                (TweenService:Create(r, TweenInfo.new(0.15), {["Color"] = UI.Stroke, ["Transparency"] = 0.7})):Play()
+            local r = Instance.new("UIStroke", p) r.Color = UI.Stroke r.Thickness = 0.8
+            local s = Instance.new("TextButton") s.Size = UDim2.new(1, 0, 1, 0) s.BackgroundTransparency = 1 s.Text = ((f or "TRIGGER")):upper() s.TextColor3 = UI.Text s.Font = Enum.Font.GothamMedium s.TextSize = 10.5 s.AutoButtonColor = false s.Parent = p s.MouseEnter:Connect(function ()(TweenService:Create(p,
+                TweenInfo.new(0.15), {["BackgroundColor3"] = UI.Accent, ["BackgroundTransparency"] = 0.82})):Play()
+            end) s.MouseLeave:Connect(function ()(TweenService:Create(p, TweenInfo.new(0.15), {["BackgroundColor3"] = UI.Elevated, ["BackgroundTransparency"] = 0})):Play()
             end)
             local t = function ()
                 if not q() and j then
@@ -7896,13 +7861,10 @@ return (function (...)
             if u ~= "" then
                 H[u] = t H[u:gsub("%s+", "")] = t
             end
-            p.MouseButton1Click:Connect(t)
+            s.MouseButton1Click:Connect(t)
             if n then
-                local c = createKeybindButton(l, i, t) c.Position = UDim2.new(1, -118, 0.5, 0)
+                local c = createKeybindButton(l, i, t) c.Position = UDim2.new(1, - 105, 0.5, 0)
             end
-            l.MouseEnter:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.6})):Play()
-            end) l.MouseLeave:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 1})):Play()
-            end)
             registerSearchableFeature({["name"] = d, ["parent"] = c;
             ["controlType"] = "Button", ["container"] = l;
             ["keybindName"] = i;
@@ -7913,25 +7875,21 @@ return (function (...)
         function createSubToggle(c, d, f, g)
             local h = B(d)
             local i = d
-            local j = Instance.new("Frame") j.Size = UDim2.new(1, 0, 0, 28) j.BackgroundTransparency = 1 j.BorderSizePixel = 0 j.Parent = c
-            local hv = Instance.new("Frame") hv.Name = "RowHover" hv.Position = UDim2.new(0, 14, 0, 1) hv.Size = UDim2.new(1, -16, 1, -2) hv.BackgroundColor3 = UI.Elevated hv.BackgroundTransparency = 1 hv.BorderSizePixel = 0 hv.Parent = j;
-            (Instance.new("UICorner", hv)).CornerRadius = UDim.new(0, 8)
-            local gd = Instance.new("Frame") gd.Name = "Guide" gd.Position = UDim2.new(0, 18, 0, 6) gd.Size = UDim2.new(0, 2, 1, -12) gd.BackgroundColor3 = UI.Accent gd.BackgroundTransparency = 0.62 gd.BorderSizePixel = 0 gd.Parent = j;
-            (Instance.new("UICorner", gd)).CornerRadius = UDim.new(1, 0)
-            local k = Instance.new("TextLabel") k.RichText = true k.Size = UDim2.new(1, -95, 1, 0) k.Position = UDim2.new(0,
-            30, 0, 0) k.BackgroundTransparency = 1 k.Text = i k.TextColor3 = UI.TextSub k.Font = UI.Font k.TextSize = 12 k.TextXAlignment = Enum.TextXAlignment.Left k.Parent = j
-            local l = Instance.new("TextButton") l.Name = "Switch" l.Size = UDim2.new(0, 38, 0, 20) l.AnchorPoint = Vector2.new(1, 0.5) l.Position = UDim2.new(1, -12, 0.5, 0) l.BackgroundColor3 = f and UI.Accent or UI.Elevated l.BackgroundTransparency = f and 0 or 0.35 l.Text = "" l.AutoButtonColor = false l.Parent = j;
+            local j = Instance.new("Frame") j.Size = UDim2.new(1, 0, 0, 24) j.BackgroundTransparency = 1 j.BorderSizePixel = 0 j.Parent = c
+            local k = Instance.new("TextLabel") k.RichText = true k.Size = UDim2.new(1, - 60, 1, 0) k.Position = UDim2.new(0,
+            14, 0, 0) k.BackgroundTransparency = 1 k.Text = i k.TextColor3 = UI.TextSub k.Font = Enum.Font.GothamMedium k.TextSize = 11.5 k.TextXAlignment = Enum.TextXAlignment.Left k.Parent = j
+            local l = Instance.new("TextButton") l.Size = UDim2.new(0, 32, 0, 16) l.Position = UDim2.new(1, - 40,
+            0.5, - 8) l.BackgroundColor3 = f and UI.Accent or UI.Elevated l.Text = "" l.AutoButtonColor = false l.Parent = j;
             (Instance.new("UICorner", l)).CornerRadius = UDim.new(1, 0)
-            local lp = Instance.new("UIStroke", l) lp.Color = f and UI.Accent or UI.Stroke lp.Thickness = 1 lp.Transparency = f and 0.4 or 0.75
-            local m = Instance.new("Frame") m.Name = "Knob" m.AnchorPoint = Vector2.new(0, 0.5) m.Size = UDim2.new(0, 14, 0, 14) m.Position = f and UDim2.new(1, -17, 0.5, 0) or UDim2.new(0, 3, 0.5, 0) m.BackgroundColor3 = f and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(154, 158, 172) m.BorderSizePixel = 0 m.Parent = l;
+            local m = Instance.new("Frame") m.Size = UDim2.new(0, 12, 0, 12) m.Position = f and UDim2.new(1, - 14,
+            0.5, - 6) or UDim2.new(0, 2, 0.5, - 6) m.BackgroundColor3 = f and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150,
+            154, 168) m.BorderSizePixel = 0 m.Parent = l;
             (Instance.new("UICorner", m)).CornerRadius = UDim.new(1, 0)
             local n = f
             local function o(c) n = c;
-                (TweenService:Create(l, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {["BackgroundColor3"] = n and UI.Accent or UI.Elevated;
-                ["BackgroundTransparency"] = n and 0 or 0.35})):Play();
-                (TweenService:Create(m, TweenInfo.new(0.22, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), {["Position"] = n and UDim2.new(1, -17, 0.5, 0) or UDim2.new(0, 3, 0.5, 0), ["BackgroundColor3"] = n and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(154, 158, 172)})):Play();
-                (TweenService:Create(lp, TweenInfo.new(0.18), {["Color"] = n and UI.Accent or UI.Stroke;
-                ["Transparency"] = n and 0.4 or 0.75})):Play()
+                (TweenService:Create(l, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {["BackgroundColor3"] = n and UI.Accent or UI.Elevated})):Play();
+                (TweenService:Create(m, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {["Position"] = n and UDim2.new(1, - 14, 0.5, - 6) or UDim2.new(0,
+                2, 0.5, - 6), ["BackgroundColor3"] = n and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 154, 168)})):Play()
             end
             l.MouseButton1Click:Connect(function ()
                 if not q() and h then
@@ -7939,9 +7897,6 @@ return (function (...)
                     return
                 end
                 o(not n) g(n)
-            end)
-            j.MouseEnter:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.6})):Play()
-            end) j.MouseLeave:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 1})):Play()
             end)
             local p = {["setValue"] = o;
             ["container"] = j} registerSearchableFeature({["name"] = d;
@@ -7956,21 +7911,21 @@ return (function (...)
             local h = d
             local i = Instance.new("Frame") i.Size = UDim2.new(1, 0, 0, 0) i.BackgroundTransparency = 1 i.AutomaticSize = Enum.AutomaticSize.Y i.BorderSizePixel = 0 i.Parent = c
             local j = Instance.new("UIListLayout") j.SortOrder = Enum.SortOrder.LayoutOrder j.Padding = UDim.new(0,
-            5) j.Parent = i
-            local k = Instance.new("TextButton") k.Size = UDim2.new(1, 0, 0, 34) k.BackgroundTransparency = 1 k.BorderSizePixel = 0 k.Text = "" k.AutoButtonColor = false k.LayoutOrder = 1 k.Parent = i
-            local l = Instance.new("Frame") l.Size = UDim2.new(1, 0, 1, 0) l.BackgroundColor3 = UI.Elevated l.BackgroundTransparency = 0.82 l.BorderSizePixel = 0 l.Parent = k;
-            (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, 9)
-            local m = Instance.new("UIStroke", l) m.Color = UI.Stroke m.Thickness = 0.9 m.Transparency = 0.8
-            local n = Instance.new("ImageLabel") n.Size = UDim2.new(0, 14, 0, 14) n.Position = UDim2.new(0, 12, 0.5,
+            4) j.Parent = i
+            local k = Instance.new("TextButton") k.Size = UDim2.new(1, 0, 0, 32) k.BackgroundTransparency = 1 k.BorderSizePixel = 0 k.Text = "" k.AutoButtonColor = false k.LayoutOrder = 1 k.Parent = i
+            local l = Instance.new("Frame") l.Size = UDim2.new(1, 0, 1, 0) l.BackgroundColor3 = UI.Card l.BackgroundTransparency = 0.5 l.BorderSizePixel = 0 l.Parent = k;
+            (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, UI.CardRadius)
+            local m = Instance.new("UIStroke", l) m.Color = UI.StrokeDim m.Thickness = 0.9
+            local n = Instance.new("ImageLabel") n.Size = UDim2.new(0, 14, 0, 14) n.Position = UDim2.new(0, 10, 0.5,
             - 7) n.BackgroundTransparency = 1 n.Image = "rbxassetid://7733717755" n.ImageColor3 = UI.TextSub n.ScaleType = Enum.ScaleType.Fit n.Parent = l
-            local o = Instance.new("TextLabel") o.RichText = true o.Size = UDim2.new(1, -40, 1, 0) o.Position = UDim2.new(0,
-            32, 0, 0) o.BackgroundTransparency = 1 o.Text = h o.TextColor3 = UI.Text o.Font = UI.Font o.TextSize = 12.5 o.TextXAlignment = Enum.TextXAlignment.Left o.Parent = l table.insert(registeredPremiumLabels,
+            local o = Instance.new("TextLabel") o.RichText = true o.Size = UDim2.new(1, - 36, 1, 0) o.Position = UDim2.new(0,
+            28, 0, 0) o.BackgroundTransparency = 1 o.Text = h o.TextColor3 = UI.Text o.Font = Enum.Font.GothamMedium o.TextSize = 12 o.TextXAlignment = Enum.TextXAlignment.Left o.Parent = l table.insert(registeredPremiumLabels,
             {["labelObj"] = o, ["originalText"] = d;
             ["isPrem"] = g})
             local p = Instance.new("Frame") p.Size = UDim2.new(1, 0, 0, 0) p.BackgroundTransparency = 1 p.BorderSizePixel = 0 p.ClipsDescendants = true p.LayoutOrder = 2 p.Parent = i
             local r = Instance.new("UIListLayout") r.SortOrder = Enum.SortOrder.LayoutOrder r.Padding = UDim.new(0,
-            5) r.Parent = p
-            local s = Instance.new("UIPadding") s.PaddingLeft = UDim.new(0, 14) s.PaddingRight = UDim.new(0, 2) s.Parent = p
+            4) r.Parent = p
+            local s = Instance.new("UIPadding") s.PaddingLeft = UDim.new(0, 12) s.PaddingRight = UDim.new(0, 2) s.Parent = p
             local t = false
             local function u(c)
                 if c == nil then
@@ -7979,8 +7934,7 @@ return (function (...)
                     t = c
                 end;
                 (TweenService:Create(n, TweenInfo.new(0.2), {["Rotation"] = t and 90 or 0, ["ImageColor3"] = t and UI.Text or UI.TextSub})):Play();
-                (TweenService:Create(m, TweenInfo.new(0.2), {["Color"] = t and UI.Accent or UI.Stroke, ["Transparency"] = t and 0.45 or 0.8})):Play();
-                (TweenService:Create(l, TweenInfo.new(0.2), {["BackgroundTransparency"] = t and 0.55 or 0.82})):Play()
+                (TweenService:Create(m, TweenInfo.new(0.2), {["Color"] = t and UI.Stroke or UI.StrokeDim, ["Thickness"] = t and 1.1 or 0.9})):Play()
                 local d = t and r.AbsoluteContentSize.Y or 0;
                 (TweenService:Create(p, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {["Size"] = UDim2.new(1,
                 0, 0, d)})):Play()
@@ -7995,9 +7949,6 @@ return (function (...)
                     return
                 end
                 u()
-            end)
-            k.MouseEnter:Connect(function ()(TweenService:Create(l, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.65})):Play()
-            end) k.MouseLeave:Connect(function ()(TweenService:Create(l, TweenInfo.new(0.15), {["BackgroundTransparency"] = t and 0.55 or 0.82})):Play()
             end)
             local v = {["content"] = p;
             ["toggleExpand"] = u;
@@ -8020,21 +7971,21 @@ return (function (...)
             local m = Instance.new("UIListLayout") m.SortOrder = Enum.SortOrder.LayoutOrder m.Padding = UDim.new(0,
             4) m.Parent = l
             local n = Instance.new("TextButton") n.Size = UDim2.new(1, 0, 0, 32) n.BackgroundTransparency = 1 n.BorderSizePixel = 0 n.Text = "" n.AutoButtonColor = false n.LayoutOrder = 1 n.Parent = l
-            local o = Instance.new("Frame") o.Size = UDim2.new(1, 0, 1, 0) o.BackgroundColor3 = UI.Elevated o.BackgroundTransparency = 0.82 o.BorderSizePixel = 0 o.Parent = n;
+            local o = Instance.new("Frame") o.Size = UDim2.new(1, 0, 1, 0) o.BackgroundColor3 = UI.Card o.BackgroundTransparency = 0.5 o.BorderSizePixel = 0 o.Parent = n;
             (Instance.new("UICorner", o)).CornerRadius = UDim.new(0, UI.CardRadius)
-            local p = Instance.new("UIStroke", o) p.Color = UI.Stroke p.Thickness = 0.9 p.Transparency = 0.8
+            local p = Instance.new("UIStroke", o) p.Color = UI.StrokeDim p.Thickness = f and 1.1 or 0.9
             local r = Instance.new("ImageLabel") r.Size = UDim2.new(0, 14, 0, 14) r.Position = UDim2.new(0, 10, 0.5,
             - 7) r.BackgroundTransparency = 1 r.Image = "rbxassetid://7733717755" r.ImageColor3 = UI.TextSub r.ScaleType = Enum.ScaleType.Fit r.Parent = o
             local s = i ~= nil
             local t = Instance.new("TextLabel") t.RichText = true t.Size = s and UDim2.new(1, - 145, 1, 0) or UDim2.new(1,
-            - 80, 1, 0) t.Position = UDim2.new(0, 28, 0, 0) t.BackgroundTransparency = 1 t.Text = k t.TextColor3 = UI.Text t.Font = UI.Font t.TextSize = 12 t.TextXAlignment = Enum.TextXAlignment.Left t.Parent = o table.insert(registeredPremiumLabels,
+            - 80, 1, 0) t.Position = UDim2.new(0, 28, 0, 0) t.BackgroundTransparency = 1 t.Text = k t.TextColor3 = UI.Text t.Font = Enum.Font.GothamMedium t.TextSize = 12 t.TextXAlignment = Enum.TextXAlignment.Left t.Parent = o table.insert(registeredPremiumLabels,
             {["labelObj"] = t, ["originalText"] = d, ["isPrem"] = j})
-            local u = Instance.new("TextButton") u.Size = UDim2.new(0, 38, 0, 20) u.AnchorPoint = Vector2.new(1, 0.5) u.Position = UDim2.new(1, -12,
-            0.5, 0) u.BackgroundColor3 = f and UI.Accent or UI.Elevated u.Text = "" u.AutoButtonColor = false u.Parent = o;
+            local u = Instance.new("TextButton") u.Size = UDim2.new(0, 34, 0, 18) u.Position = UDim2.new(1, - 44,
+            0.5, - 9) u.BackgroundColor3 = f and UI.Accent or UI.Elevated u.Text = "" u.AutoButtonColor = false u.Parent = o;
             (Instance.new("UICorner", u)).CornerRadius = UDim.new(1, 0)
-            local w = Instance.new("Frame") w.Size = UDim2.new(0, 14, 0, 14) w.Position = f and UDim2.new(1, - 17,
-            0.5, - 7) or UDim2.new(0, 3, 0.5, - 7) w.BackgroundColor3 = f and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(154,
-            158, 172) w.BorderSizePixel = 0 w.Parent = u;
+            local w = Instance.new("Frame") w.Size = UDim2.new(0, 14, 0, 14) w.Position = f and UDim2.new(1, - 16,
+            0.5, - 7) or UDim2.new(0, 2, 0.5, - 7) w.BackgroundColor3 = f and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150,
+            154, 168) w.BorderSizePixel = 0 w.Parent = u;
             (Instance.new("UICorner", w)).CornerRadius = UDim.new(1, 0)
             local x = Instance.new("Frame") x.Size = UDim2.new(1, 0, 0, 0) x.BackgroundTransparency = 1 x.BorderSizePixel = 0 x.ClipsDescendants = true x.LayoutOrder = 2 x.Parent = l
             local y = Instance.new("UIListLayout") y.SortOrder = Enum.SortOrder.LayoutOrder y.Padding = UDim.new(0,
@@ -8059,9 +8010,9 @@ return (function (...)
                 end
                 C = c;
                 (TweenService:Create(u, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {["BackgroundColor3"] = C and UI.Accent or UI.Elevated})):Play();
-                (TweenService:Create(w, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {["Position"] = C and UDim2.new(1, - 17, 0.5, - 7) or UDim2.new(0,
-                3, 0.5, - 7);
-                ["BackgroundColor3"] = C and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(154, 158, 172)})):Play();
+                (TweenService:Create(w, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {["Position"] = C and UDim2.new(1, - 16, 0.5, - 7) or UDim2.new(0,
+                2, 0.5, - 7);
+                ["BackgroundColor3"] = C and Color3.fromRGB(255, 255, 255) or Color3.fromRGB(150, 154, 168)})):Play();
                 (TweenService:Create(p, TweenInfo.new(0.15), {["Color"] = UI.StrokeDim, ["Thickness"] = 0.8})):Play()
                 if d and g then
                     pcall(g, c)
@@ -8126,34 +8077,35 @@ return (function (...)
             local l = Instance.new("Frame") l.Size = UDim2.new(1, 0, 0, 0) l.BackgroundTransparency = 1 l.AutomaticSize = Enum.AutomaticSize.Y l.BorderSizePixel = 0 l.Parent = c
             local m = Instance.new("UIListLayout") m.SortOrder = Enum.SortOrder.LayoutOrder m.Padding = UDim.new(0,
             3) m.Parent = l
-            local n = Instance.new("TextButton") n.Size = UDim2.new(1, 0, 0, 34) n.BackgroundTransparency = 1 n.BorderSizePixel = 0 n.Text = "" n.AutoButtonColor = false n.LayoutOrder = 1 n.Parent = l
-            local hv = Instance.new("Frame") hv.Name = "RowHover" hv.Position = UDim2.new(0, 2, 0, 1) hv.Size = UDim2.new(1, -4, 1, -2) hv.BackgroundColor3 = UI.Elevated hv.BackgroundTransparency = 1 hv.BorderSizePixel = 0 hv.Parent = n;
-            (Instance.new("UICorner", hv)).CornerRadius = UDim.new(0, 9)
-            local p = Instance.new("TextLabel") p.RichText = true p.Size = UDim2.new(1, -175, 1, 0) p.Position = UDim2.new(0,
-            14, 0, 0) p.BackgroundTransparency = 1 p.Text = k p.TextColor3 = UI.Text p.Font = UI.Font p.TextSize = 12.5 p.TextXAlignment = Enum.TextXAlignment.Left p.Parent = n table.insert(registeredPremiumLabels,
+            local n = Instance.new("TextButton") n.Size = UDim2.new(1, 0, 0, 32) n.BackgroundColor3 = UI.Card n.BackgroundTransparency = 0.5 n.BorderSizePixel = 0 n.Text = "" n.AutoButtonColor = false n.LayoutOrder = 1 n.Parent = l;
+            (Instance.new("UICorner", n)).CornerRadius = UDim.new(0, UI.CardRadius)
+            local o = Instance.new("UIStroke", n) o.Color = UI.StrokeDim o.Thickness = 0.9
+            local p = Instance.new("TextLabel") p.RichText = true p.Size = UDim2.new(1, - 155, 1, 0) p.Position = UDim2.new(0,
+            10, 0, 0) p.BackgroundTransparency = 1 p.Text = k p.TextColor3 = UI.Text p.Font = Enum.Font.GothamMedium p.TextSize = 12 p.TextXAlignment = Enum.TextXAlignment.Left p.Parent = n table.insert(registeredPremiumLabels,
             {["labelObj"] = p, ["originalText"] = d;
             ["isPrem"] = j})
-            local r = Instance.new("TextButton") r.Name = "Field" r.Size = UDim2.new(0, 142, 0, 26) r.AnchorPoint = Vector2.new(1, 0.5) r.Position = UDim2.new(1, -12, 0.5, 0) r.BackgroundColor3 = UI.Elevated r.BackgroundTransparency = 0.3 r.BorderSizePixel = 0 r.Text = "" r.AutoButtonColor = false r.Parent = n;
+            local r = Instance.new("Frame") r.Size = UDim2.new(0, 130, 0, 22) r.Position = UDim2.new(1, - 138, 0.5,
+            - 11) r.BackgroundColor3 = UI.Elevated r.BorderSizePixel = 0 r.Parent = n;
             (Instance.new("UICorner", r)).CornerRadius = UDim.new(0, 8)
-            local rg = Instance.new("UIGradient", r) rg.Rotation = 90 rg.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(196, 199, 208))
-            local s = Instance.new("UIStroke", r) s.Color = UI.Stroke s.Thickness = 0.9 s.Transparency = 0.7
-            local t = Instance.new("TextLabel") t.Size = UDim2.new(1, -28, 1, 0) t.Position = UDim2.new(0, 10, 0,
-            0) t.BackgroundTransparency = 1 t.Text = "None" t.TextColor3 = UI.Text t.Font = UI.Font t.TextSize = 11 t.TextXAlignment = Enum.TextXAlignment.Left t.TextTruncate = Enum.TextTruncate.AtEnd t.Parent = r
-            local u = Instance.new("ImageLabel") u.Size = UDim2.new(0, 14, 0, 14) u.Position = UDim2.new(1, -19,
-            0.5, -7) u.BackgroundTransparency = 1 u.Image = "rbxassetid://7733717447" u.ImageColor3 = UI.TextSub u.ScaleType = Enum.ScaleType.Fit u.Parent = r
-            local v = Instance.new("Frame") v.Name = "DropdownMenu" v.Size = UDim2.new(1, 0, 0, 0) v.BackgroundColor3 = UI.Sidebar v.BackgroundTransparency = 0.05 v.BorderSizePixel = 0 v.ClipsDescendants = true v.Visible = false v.AutomaticSize = Enum.AutomaticSize.Y v.LayoutOrder = 2 v.Parent = l;
-            (Instance.new("UICorner", v)).CornerRadius = UDim.new(0, 10)
-            local w = Instance.new("UIStroke", v) w.Color = UI.Stroke w.Thickness = 0.9 w.Transparency = 0.7
+            local s = Instance.new("UIStroke", r) s.Color = UI.Stroke s.Thickness = 0.8
+            local t = Instance.new("TextLabel") t.Size = UDim2.new(1, - 22, 1, 0) t.Position = UDim2.new(0, 8, 0,
+            0) t.BackgroundTransparency = 1 t.Text = "None" t.TextColor3 = Color3.fromRGB(167, 173, 255) t.Font = Enum.Font.GothamMedium t.TextSize = 11 t.TextXAlignment = Enum.TextXAlignment.Left t.TextTruncate = Enum.TextTruncate.AtEnd t.Parent = r
+            local u = Instance.new("ImageLabel") u.Size = UDim2.new(0, 14, 0, 14) u.Position = UDim2.new(1, - 18,
+            0.5, - 7) u.BackgroundTransparency = 1 u.Image = "rbxassetid://7733717447" u.ImageColor3 = UI.TextSub u.ScaleType = Enum.ScaleType.Fit u.Parent = r
+            local v = Instance.new("Frame") v.Name = "DropdownMenu" v.Size = UDim2.new(1, 0, 0, 0) v.BackgroundColor3 = Color3.fromRGB(15,
+            16, 21) v.BackgroundTransparency = 0.15 v.BorderSizePixel = 0 v.ClipsDescendants = true v.Visible = false v.AutomaticSize = Enum.AutomaticSize.Y v.LayoutOrder = 2 v.Parent = l;
+            (Instance.new("UICorner", v)).CornerRadius = UDim.new(0, UI.CardRadius)
+            local w = Instance.new("UIStroke", v) w.Color = UI.Stroke w.Thickness = 0.9
             local x = Instance.new("UIListLayout") x.SortOrder = Enum.SortOrder.LayoutOrder x.Padding = UDim.new(0,
             2) x.Parent = v
-            local y = Instance.new("UIPadding", v) y.PaddingTop = UDim.new(0, 5) y.PaddingBottom = UDim.new(0, 5) y.PaddingLeft = UDim.new(0,
-            5) y.PaddingRight = UDim.new(0, 5)
+            local y = Instance.new("UIPadding", v) y.PaddingTop = UDim.new(0, 4) y.PaddingBottom = UDim.new(0, 4) y.PaddingLeft = UDim.new(0,
+            4) y.PaddingRight = UDim.new(0, 4)
             local z = false
             local A = h
             local function C(c) z = (c ~= nil) and c or (not z) v.Visible = z;
                 (TweenService:Create(u, TweenInfo.new(0.15), {["Rotation"] = z and 180 or 0})):Play();
-                (TweenService:Create(s, TweenInfo.new(0.15), {["Color"] = z and UI.Accent or UI.Stroke;
-                ["Transparency"] = z and 0.3 or 0.7})):Play()
+                (TweenService:Create(s, TweenInfo.new(0.15), {["Color"] = z and UI.Accent or UI.Stroke})):Play();
+                (TweenService:Create(o, TweenInfo.new(0.15), {["Color"] = z and UI.Stroke or UI.StrokeDim})):Play()
             end
             local function D()
                 for c, d in ipairs(v:GetChildren()) do
@@ -8164,20 +8116,26 @@ return (function (...)
                 for c, d in ipairs(f) do
                     local f = g[c]
                     local h = (f == A)
-                    local k = Instance.new("TextButton") k.Size = UDim2.new(1, 0, 0, 28) k.BackgroundColor3 = h and UI.Accent or UI.Elevated k.BackgroundTransparency = h and 0.18 or 1 k.BorderSizePixel = 0 k.Text = "" k.AutoButtonColor = false k.Parent = v;
-                    (Instance.new("UICorner", k)).CornerRadius = UDim.new(0, 7)
-                    local l = Instance.new("TextLabel") l.Size = UDim2.new(1, -28, 1, 0) l.Position = UDim2.new(0,
-                    10, 0, 0) l.BackgroundTransparency = 1 l.Text = tostring(d) l.TextColor3 = h and Color3.fromRGB(255, 255, 255) or UI.TextSub l.Font = UI.Font l.TextSize = 11.5 l.TextXAlignment = Enum.TextXAlignment.Left l.Parent = k
-                    local m2 = Instance.new("ImageLabel") m2.Size = UDim2.new(0, 14, 0, 14) m2.Position = UDim2.new(1,
-                    -22, 0.5, -7) m2.BackgroundTransparency = 1 m2.Image = "rbxassetid://7733715400" m2.ImageColor3 = Color3.fromRGB(255, 255, 255) m2.ScaleType = Enum.ScaleType.Fit m2.Visible = h m2.Parent = k k.MouseEnter:Connect(function ()
+                    local k = Instance.new("TextButton") k.Size = UDim2.new(1, 0, 0, 26) k.BackgroundColor3 = h and Color3.fromRGB(28,
+                    30, 40) or Color3.fromRGB(14, 15, 20) k.BackgroundTransparency = h and 0 or 1 k.BorderSizePixel = 0 k.Text = "" k.AutoButtonColor = false k.Parent = v;
+                    (Instance.new("UICorner", k)).CornerRadius = UDim.new(0, 8)
+                    local l = Instance.new("TextLabel") l.Size = UDim2.new(1, - 26, 1, 0) l.Position = UDim2.new(0,
+                    8, 0, 0) l.BackgroundTransparency = 1 l.Text = tostring(d) l.TextColor3 = h and Color3.fromRGB(255,
+                    255, 255) or Color3.fromRGB(160, 165, 180) l.Font = Enum.Font.GothamMedium l.TextSize = 11.5 l.TextXAlignment = Enum.TextXAlignment.Left l.Parent = k
+                    local m = Instance.new("ImageLabel") m.Size = UDim2.new(0, 14, 0, 14) m.Position = UDim2.new(1,
+                    - 20, 0.5, - 7) m.BackgroundTransparency = 1 m.Image = "rbxassetid://7733715400" m.ImageColor3 = Color3.fromRGB(255,
+                    255, 255) m.ScaleType = Enum.ScaleType.Fit m.Visible = h m.Parent = k k.MouseEnter:Connect(function ()
                         if f ~= A then
-                            (TweenService:Create(k, TweenInfo.new(0.12), {["BackgroundTransparency"] = 0.55, ["BackgroundColor3"] = UI.Elevated})):Play();
-                            (TweenService:Create(l, TweenInfo.new(0.12), {["TextColor3"] = UI.Text})):Play()
+                            (TweenService:Create(k, TweenInfo.new(0.12), {["BackgroundTransparency"] = 0.5, ["BackgroundColor3"] = Color3.fromRGB(24,
+                            25, 34)})):Play();
+                            (TweenService:Create(l, TweenInfo.new(0.12), {["TextColor3"] = Color3.fromRGB(230, 235,
+                            245)})):Play()
                         end
                     end) k.MouseLeave:Connect(function ()
                         if f ~= A then
                             (TweenService:Create(k, TweenInfo.new(0.12), {["BackgroundTransparency"] = 1})):Play();
-                            (TweenService:Create(l, TweenInfo.new(0.12), {["TextColor3"] = UI.TextSub})):Play()
+                            (TweenService:Create(l, TweenInfo.new(0.12), {["TextColor3"] = Color3.fromRGB(160, 165,
+                            180)})):Play()
                         end
                     end) k.MouseButton1Click:Connect(function ()
                         if not q() and j then
@@ -8208,9 +8166,6 @@ return (function (...)
             end
             local function F(c, d, h) f = c or {} g = d or f E(h ~= nil and h or g[1])
             end
-            n.MouseEnter:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.6})):Play()
-            end) n.MouseLeave:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 1})):Play()
-            end)
             n.MouseButton1Click:Connect(function ()
                 if not q() and j then
                     showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
@@ -8239,11 +8194,11 @@ return (function (...)
             end
             local o = B(d)
             local p = d
-            local r = Instance.new("Frame") r.Size = UDim2.new(1, 0, 0, 48) r.BackgroundTransparency = 1 r.BorderSizePixel = 0 r.Parent = c
-            local hv = Instance.new("Frame") hv.Name = "RowHover" hv.Position = UDim2.new(0, 2, 0, 1) hv.Size = UDim2.new(1, -4, 1, -2) hv.BackgroundColor3 = UI.Elevated hv.BackgroundTransparency = 1 hv.BorderSizePixel = 0 hv.Parent = r;
-            (Instance.new("UICorner", hv)).CornerRadius = UDim.new(0, 9)
-            local t = Instance.new("TextLabel") t.RichText = true t.Size = UDim2.new(0.6, 0, 0, 16) t.Position = UDim2.new(0,
-            14, 0, 5) t.BackgroundTransparency = 1 t.Text = p t.TextColor3 = UI.Text t.Font = UI.Font t.TextSize = 12.5 t.TextXAlignment = Enum.TextXAlignment.Left t.Parent = r
+            local r = Instance.new("Frame") r.Size = UDim2.new(1, 0, 0, 38) r.BackgroundColor3 = UI.Card r.BackgroundTransparency = 0.5 r.BorderSizePixel = 0 r.Parent = c;
+            (Instance.new("UICorner", r)).CornerRadius = UDim.new(0, UI.CardRadius)
+            local s = Instance.new("UIStroke", r) s.Color = UI.StrokeDim s.Thickness = 0.9
+            local t = Instance.new("TextLabel") t.RichText = true t.Size = UDim2.new(0.6, 0, 0, 18) t.Position = UDim2.new(0,
+            10, 0, 4) t.BackgroundTransparency = 1 t.Text = p t.TextColor3 = UI.Text t.Font = Enum.Font.GothamMedium t.TextSize = 12 t.TextXAlignment = Enum.TextXAlignment.Left t.Parent = r
             local function u(c)
                 local d = tonumber(c) or 0
                 if type(m) == "number" and (m > 0 and m < 0.1) then
@@ -8258,21 +8213,21 @@ return (function (...)
                 return tostring(math.round(d * 100) / 100) ..n
             end
             local v = h
-            local w = Instance.new("TextBox") w.Size = UDim2.new(0, 110, 0, 16) w.Position = UDim2.new(1, -14,
-            0, 5) w.BackgroundTransparency = 1 w.Text = u(h) w.TextColor3 = UI.TextSub w.Font = UI.Font w.TextSize = 11.5 w.TextXAlignment = Enum.TextXAlignment.Right w.ClearTextOnFocus = false w.Parent = r
-            local x = Instance.new("TextButton") x.Name = "Bar" x.Size = UDim2.new(1, -28, 0, 6) x.Position = UDim2.new(0, 14,
-            0, 30) x.BackgroundColor3 = UI.Elevated x.BackgroundTransparency = 0.45 x.BorderSizePixel = 0 x.Text = "" x.AutoButtonColor = false x.Parent = r;
+            local w = Instance.new("TextBox") w.Size = UDim2.new(0, 100, 0, 18) w.Position = UDim2.new(1, - 110,
+            0, 4) w.BackgroundTransparency = 1 w.Text = u(h) w.TextColor3 = UI.TextSub w.Font = Enum.Font.GothamMedium w.TextSize = 11 w.TextXAlignment = Enum.TextXAlignment.Right w.ClearTextOnFocus = false w.Parent = r
+            local x = Instance.new("TextButton") x.Size = UDim2.new(1, - 20, 0, 4) x.Position = UDim2.new(0, 10,
+            0, 26) x.BackgroundColor3 = Color3.fromRGB(31, 33, 44) x.BorderSizePixel = 0 x.Text = "" x.AutoButtonColor = false x.Parent = r;
             (Instance.new("UICorner", x)).CornerRadius = UDim.new(1, 0)
-            local xs = Instance.new("UIStroke", x) xs.Color = UI.Stroke xs.Thickness = 1 xs.Transparency = 0.8
-            local y = Instance.new("Frame") y.Name = "Fill" y.Size = UDim2.new(0, 0, 1, 0) y.BackgroundColor3 = UI.Accent y.BorderSizePixel = 0 y.Parent = x;
+            local y = Instance.new("Frame") y.Size = UDim2.new(0, 0, 1, 0) y.BackgroundColor3 = UI.Accent y.BorderSizePixel = 0 y.Parent = x;
             (Instance.new("UICorner", y)).CornerRadius = UDim.new(1, 0)
-            local yg = Instance.new("UIGradient", y) yg.Rotation = 90 yg.Color = ColorSequence.new(Color3.fromRGB(200, 200, 200), Color3.fromRGB(255, 255, 255))
-            local z = Instance.new("Frame") z.Name = "Knob" z.AnchorPoint = Vector2.new(0, 0.5) z.Size = UDim2.new(0, 14, 0, 14) z.Position = UDim2.new(0, -7, 0.5, 0) z.BackgroundColor3 = Color3.fromRGB(255, 255, 255) z.BorderSizePixel = 0 z.ZIndex = 2 z.Parent = x;
+            local yg = Instance.new("UIGradient", y) yg.Color = ColorSequence.new(Color3.fromRGB(124, 108, 255), Color3.fromRGB(56, 220, 255))
+            local z = Instance.new("Frame") z.Size = UDim2.new(0, 12, 0, 12) z.Position = UDim2.new(0, - 6, 0.5, - 6) z.BackgroundColor3 = Color3.fromRGB(255,
+            255, 255) z.BorderSizePixel = 0 z.ZIndex = 2 z.Parent = x;
             (Instance.new("UICorner", z)).CornerRadius = UDim.new(1, 0)
-            local zs = Instance.new("UIStroke", z) zs.Color = UI.Accent zs.Thickness = 1.6 zs.Transparency = 0.15
+            local zs = Instance.new("UIStroke", z) zs.Color = UI.Accent zs.Thickness = 1.4 zs.Transparency = 0.2
             local function A(c, d) v = c
                 local h = math.clamp(((c - f)) / ((g - f)), 0, 1) y.Size = UDim2.new(h, 0, 1, 0) z.Position = UDim2.new(h,
-                - 7, 0.5, 0)
+                - 6, 0.5, - 6)
                 if not w:IsFocused() then
                     w.Text = u(c)
                 end
@@ -8306,14 +8261,14 @@ return (function (...)
                 else
                     k = math.round(k)
                 end
-                v = k y.Size = UDim2.new(j, 0, 1, 0) z.Position = UDim2.new(j, - 7, 0.5, 0)
+                v = k y.Size = UDim2.new(j, 0, 1, 0) z.Position = UDim2.new(j, - 6, 0.5, - 6)
                 if not w:IsFocused() then
                     w.Text = u(k)
                 end
                 i(k)
             end
             local D = math.clamp(((h - f)) / ((g - f)), 0, 1) y.Size = UDim2.new(D, 0, 1, 0) z.Position = UDim2.new(D,
-            - 7, 0.5, 0)
+            - 6, 0.5, - 6)
             local E = false x.InputBegan:Connect(function (c)
                 if c.UserInputType == Enum.UserInputType.MouseButton1 or c.UserInputType == Enum.UserInputType.Touch then
                     if not q() and o then
@@ -8331,9 +8286,6 @@ return (function (...)
                     E = false
                 end
             end))
-            r.MouseEnter:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.6})):Play()
-            end) r.MouseLeave:Connect(function ()(TweenService:Create(hv, TweenInfo.new(0.15), {["BackgroundTransparency"] = 1})):Play()
-            end)
             local F = {["setValue"] = A;
             ["container"] = r} registerSearchableFeature({["name"] = d;
             ["parent"] = c, ["controlType"] = "Slider";
@@ -8350,28 +8302,22 @@ return (function (...)
             local k = B(d)
             local l = d
             local m = i ~= nil
-            local n = m and 52 or 34
-            local o = Instance.new("Frame") o.Size = UDim2.new(1, 0, 0, n) o.BackgroundTransparency = 1 o.BorderSizePixel = 0 o.Parent = c
-            local hv = Instance.new("Frame") hv.Name = "RowHover" hv.Position = UDim2.new(0, 2, 0, 1) hv.Size = UDim2.new(1, -4, 1, -2) hv.BackgroundColor3 = UI.Elevated hv.BackgroundTransparency = 1 hv.BorderSizePixel = 0 hv.Parent = o;
-            (Instance.new("UICorner", hv)).CornerRadius = UDim.new(0, 9)
+            local n = m and 48 or 32
+            local o = Instance.new("Frame") o.Size = UDim2.new(1, 0, 0, n) o.BackgroundColor3 = UI.Card o.BackgroundTransparency = 0.5 o.BorderSizePixel = 0 o.Parent = c;
+            (Instance.new("UICorner", o)).CornerRadius = UDim.new(0, UI.CardRadius)
+            local p = Instance.new("UIStroke", o) p.Color = UI.StrokeDim p.Thickness = 0.9
             if m then
-                local m = Instance.new("TextLabel") m.RichText = true m.Size = UDim2.new(1, -16, 0, 18) m.Position = UDim2.new(0,
-                14, 0, 5) m.BackgroundTransparency = 1 m.Text = l m.TextColor3 = UI.Text m.Font = UI.Font m.TextSize = 12.5 m.TextXAlignment = Enum.TextXAlignment.Left m.Parent = o
-                local n = Instance.new("Frame") n.Name = "Field" n.Size = UDim2.new(1, -92, 0, 24) n.Position = UDim2.new(0, 14,
-                0, 25) n.BackgroundColor3 = UI.Elevated n.BackgroundTransparency = 0.3 n.BorderSizePixel = 0 n.Parent = o;
+                local m = Instance.new("TextLabel") m.RichText = true m.Size = UDim2.new(1, - 16, 0, 18) m.Position = UDim2.new(0,
+                10, 0, 4) m.BackgroundTransparency = 1 m.Text = l m.TextColor3 = UI.Text m.Font = Enum.Font.GothamMedium m.TextSize = 12 m.TextXAlignment = Enum.TextXAlignment.Left m.Parent = o
+                local n = Instance.new("Frame") n.Size = UDim2.new(1, - 74, 0, 20) n.Position = UDim2.new(0, 10,
+                0, 23) n.BackgroundColor3 = UI.Elevated n.BorderSizePixel = 0 n.Parent = o;
                 (Instance.new("UICorner", n)).CornerRadius = UDim.new(0, 8)
-                local ng = Instance.new("UIGradient", n) ng.Rotation = 90 ng.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(196, 199, 208))
-                local ns = Instance.new("UIStroke", n) ns.Color = UI.Stroke ns.Thickness = 0.9 ns.Transparency = 0.7
-                local p = Instance.new("TextBox") p.Size = UDim2.new(1, -12, 1, 0) p.Position = UDim2.new(0, 6,
-                0, 0) p.BackgroundTransparency = 1 p.Text = tostring(g or "") p.PlaceholderText = f or "0" p.PlaceholderColor3 = UI.Muted p.TextColor3 = UI.Text p.Font = UI.Font p.TextSize = 11.5 p.ClearTextOnFocus = false p.Parent = n
-                local r = Instance.new("TextButton") r.Name = "ActionBtn" r.Size = UDim2.new(0, 62, 0, 24) r.AnchorPoint = Vector2.new(1, 0) r.Position = UDim2.new(1, -14,
-                0, 25) r.BackgroundColor3 = UI.Accent r.BackgroundTransparency = 0 r.Text = "" r.AutoButtonColor = false r.Parent = o;
-                (Instance.new("UICorner", r)).CornerRadius = UDim.new(0, 8)
-                local rt = Instance.new("TextLabel") rt.Size = UDim2.new(1, 0, 1, 0) rt.BackgroundTransparency = 1 rt.Text = i or "PLAY" rt.TextColor3 = Color3.fromRGB(255, 255, 255) rt.Font = UI.FontBold rt.TextSize = 10.5 rt.Parent = r r.MouseEnter:Connect(function ()
-                    (TweenService:Create(r, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0.18})):Play()
-                end) r.MouseLeave:Connect(function ()
-                    (TweenService:Create(r, TweenInfo.new(0.15), {["BackgroundTransparency"] = 0})):Play()
-                end) r.MouseButton1Click:Connect(function ()
+                local p = Instance.new("TextBox") p.Size = UDim2.new(1, - 10, 1, 0) p.Position = UDim2.new(0, 5,
+                0, 0) p.BackgroundTransparency = 1 p.Text = tostring(g or "") p.PlaceholderText = f or "0" p.PlaceholderColor3 = UI.Muted p.TextColor3 = UI.Text p.Font = Enum.Font.GothamMedium p.TextSize = 11 p.ClearTextOnFocus = false p.Parent = n
+                local r = Instance.new("TextButton") r.Size = UDim2.new(0, 54, 0, 20) r.Position = UDim2.new(1, - 60,
+                0, 23) r.BackgroundColor3 = UI.Text r.Text = i or "\226\150\182 PLAY" r.TextColor3 = Color3.fromRGB(15,
+                16, 21) r.Font = Enum.Font.GothamMedium r.TextSize = 10 r.AutoButtonColor = true r.Parent = o;
+                (Instance.new("UICorner", r)).CornerRadius = UDim.new(0, 8) r.MouseButton1Click:Connect(function ()
                     if not q() and k then
                         showNotification("Premium Feature", "Unlock Premium in Settings tab!", "warning")
                         return
@@ -8393,14 +8339,12 @@ return (function (...)
                 return s
             else
                 local i = Instance.new("TextLabel") i.RichText = true i.Size = UDim2.new(0.55, 0, 1, 0) i.Position = UDim2.new(0,
-                14, 0, 0) i.BackgroundTransparency = 1 i.Text = l i.TextColor3 = UI.Text i.Font = UI.Font i.TextSize = 12.5 i.TextXAlignment = Enum.TextXAlignment.Left i.Parent = o
-                local j = Instance.new("Frame") j.Name = "Field" j.Size = UDim2.new(0, 120, 0, 24) j.AnchorPoint = Vector2.new(1, 0.5) j.Position = UDim2.new(1, -14,
-                0.5, 0) j.BackgroundColor3 = UI.Elevated j.BackgroundTransparency = 0.3 j.BorderSizePixel = 0 j.Parent = o;
+                10, 0, 0) i.BackgroundTransparency = 1 i.Text = l i.TextColor3 = UI.Text i.Font = Enum.Font.GothamMedium i.TextSize = 12 i.TextXAlignment = Enum.TextXAlignment.Left i.Parent = o
+                local j = Instance.new("Frame") j.Size = UDim2.new(0, 96, 0, 20) j.Position = UDim2.new(1, - 106,
+                0.5, - 10) j.BackgroundColor3 = UI.Elevated j.BorderSizePixel = 0 j.Parent = o;
                 (Instance.new("UICorner", j)).CornerRadius = UDim.new(0, 8)
-                local jg = Instance.new("UIGradient", j) jg.Rotation = 90 jg.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(196, 199, 208))
-                local js = Instance.new("UIStroke", j) js.Color = UI.Stroke js.Thickness = 0.9 js.Transparency = 0.7
-                local m = Instance.new("TextBox") m.Size = UDim2.new(1, -12, 1, 0) m.Position = UDim2.new(0, 6,
-                0, 0) m.BackgroundTransparency = 1 m.Text = tostring(g or "") m.PlaceholderText = f or "value" m.PlaceholderColor3 = UI.Muted m.TextColor3 = UI.Text m.Font = UI.Font m.TextSize = 11.5 m.ClearTextOnFocus = false m.Parent = j m.FocusLost:Connect(function () pcall(h,
+                local m = Instance.new("TextBox") m.Size = UDim2.new(1, - 10, 1, 0) m.Position = UDim2.new(0, 5,
+                0, 0) m.BackgroundTransparency = 1 m.Text = tostring(g or "") m.PlaceholderText = f or "value" m.PlaceholderColor3 = UI.Muted m.TextColor3 = UI.Text m.Font = Enum.Font.GothamMedium m.TextSize = 11 m.ClearTextOnFocus = false m.Parent = j m.FocusLost:Connect(function () pcall(h,
                     m.Text)
                 end)
                 local n = {["container"] = o, ["textBox"] = m, ["setValue"] = function (c)
@@ -8425,12 +8369,12 @@ return (function (...)
                 f = Color3.fromRGB(255, 255, 255)
             end
             local j, k, l = Color3.toHSV(f)
-            local n = Instance.new("Frame") n.Size = UDim2.new(1, 0, 0, m and 185 or 195) n.BackgroundColor3 = UI.Elevated n.BackgroundTransparency = 0.78 n.BorderSizePixel = 0 n.Parent = c;
-            (Instance.new("UICorner", n)).CornerRadius = UDim.new(0, 10)
-            local o = Instance.new("UIStroke", n) o.Color = UI.Stroke o.Thickness = 0.9 o.Transparency = 0.7
+            local n = Instance.new("Frame") n.Size = UDim2.new(1, 0, 0, m and 185 or 195) n.BackgroundColor3 = UI.Card n.BackgroundTransparency = 0.35 n.BorderSizePixel = 0 n.Parent = c;
+            (Instance.new("UICorner", n)).CornerRadius = UDim.new(0, UI.CardRadius)
+            local o = Instance.new("UIStroke", n) o.Color = UI.StrokeDim o.Thickness = 0.8
             local p = Instance.new("Frame") p.Size = UDim2.new(1, - 16, 0, 24) p.Position = UDim2.new(0, 8, 0, 6) p.BackgroundTransparency = 1 p.Parent = n
             local r = Instance.new("TextLabel") r.RichText = true r.Size = UDim2.new(0.65, 0, 1, 0) r.Position = UDim2.new(0,
-            0, 0, 0) r.BackgroundTransparency = 1 r.Text = i r.TextColor3 = UI.Text r.Font = UI.Font r.TextSize = 12 r.TextXAlignment = Enum.TextXAlignment.Left r.Parent = p
+            0, 0, 0) r.BackgroundTransparency = 1 r.Text = i r.TextColor3 = UI.Text r.Font = Enum.Font.GothamMedium r.TextSize = 12 r.TextXAlignment = Enum.TextXAlignment.Left r.Parent = p
             local s = Instance.new("TextLabel") s.Size = UDim2.new(0.35, 0, 1, 0) s.Position = UDim2.new(0.65, 0,
             0, 0) s.BackgroundTransparency = 1 s.Text = string.format("#%02X%02X%02X", math.floor(f.R * 255), math.floor(f.G * 255),
             math.floor(f.B * 255)) s.TextColor3 = UI.TextSub s.Font = Enum.Font.Code s.TextSize = 10.5 s.TextXAlignment = Enum.TextXAlignment.Right s.Parent = p
@@ -8439,7 +8383,7 @@ return (function (...)
             local u = Instance.new("Frame") u.Size = UDim2.new(1, - 54, 1, 0) u.Position = UDim2.new(0, 0, 0, 0) u.BackgroundColor3 = Color3.fromHSV(j,
             1, 1) u.BorderSizePixel = 0 u.ClipsDescendants = true u.Parent = t;
             (Instance.new("UICorner", u)).CornerRadius = UDim.new(0, 8)
-            local v = Instance.new("UIStroke", u) v.Color = UI.Stroke v.Thickness = 0.9 v.Transparency = 0.7
+            local v = Instance.new("UIStroke", u) v.Color = UI.StrokeDim v.Thickness = 0.8
             local w = Instance.new("Frame") w.Size = UDim2.new(1, 0, 1, 0) w.BackgroundColor3 = Color3.fromRGB(255,
             255, 255) w.BorderSizePixel = 0 w.Parent = u
             local x = Instance.new("UIGradient") x.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(255,
@@ -8456,12 +8400,12 @@ return (function (...)
             local C = Instance.new("UIStroke", A) C.Color = Color3.fromRGB(20, 22, 28) C.Thickness = 1.8
             local D = Instance.new("TextButton") D.Size = UDim2.new(1, 0, 1, 0) D.BackgroundTransparency = 1 D.Text = "" D.AutoButtonColor = false D.ZIndex = 4 D.Parent = u
             local E = Instance.new("Frame") E.Size = UDim2.new(0, 44, 1, 0) E.Position = UDim2.new(1, - 44, 0, 0) E.BackgroundColor3 = f E.BorderSizePixel = 0 E.Parent = t;
-            (Instance.new("UICorner", E)).CornerRadius = UDim.new(1, 0)
-            local F = Instance.new("UIStroke", E) F.Color = UI.Stroke F.Thickness = 1 F.Transparency = 0.4
+            (Instance.new("UICorner", E)).CornerRadius = UDim.new(0, 8)
+            local F = Instance.new("UIStroke", E) F.Color = UI.Stroke F.Thickness = 1
             local G = Instance.new("Frame") G.Size = UDim2.new(1, - 16, 0, 16) G.Position = UDim2.new(0, 8, 1, - 24) G.BackgroundColor3 = Color3.fromRGB(255,
             255, 255) G.BorderSizePixel = 0 G.Parent = n;
-            (Instance.new("UICorner", G)).CornerRadius = UDim.new(1, 0)
-            local H = Instance.new("UIStroke", G) H.Color = UI.Stroke H.Thickness = 0.9 H.Transparency = 0.7
+            (Instance.new("UICorner", G)).CornerRadius = UDim.new(0, 8)
+            local H = Instance.new("UIStroke", G) H.Color = UI.StrokeDim H.Thickness = 0.8
             local I = Instance.new("UIGradient") I.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, Color3.fromHSV(0,
             1, 1));
             ColorSequenceKeypoint.new(0.17, Color3.fromHSV(0.17, 1, 1)), ColorSequenceKeypoint.new(0.33, Color3.fromHSV(0.33,
@@ -8470,7 +8414,7 @@ return (function (...)
             1, 1))}) I.Rotation = 0 I.Parent = G
             local J = Instance.new("Frame") J.Size = UDim2.new(0, 8, 0, 20) J.AnchorPoint = Vector2.new(0.5, 0.5) J.Position = UDim2.new(j,
             0, 0.5, 0) J.BackgroundColor3 = Color3.fromRGB(255, 255, 255) J.BorderSizePixel = 0 J.ZIndex = 5 J.Parent = G;
-            (Instance.new("UICorner", J)).CornerRadius = UDim.new(1, 0)
+            (Instance.new("UICorner", J)).CornerRadius = UDim.new(0, 4)
             local K = Instance.new("UIStroke", J) K.Color = Color3.fromRGB(20, 22, 28) K.Thickness = 1.5
             local L = Instance.new("TextButton") L.Size = UDim2.new(1, 0, 1, 0) L.BackgroundTransparency = 1 L.Text = "" L.AutoButtonColor = false L.ZIndex = 4 L.Parent = G
             local function M()
@@ -8644,11 +8588,11 @@ return (function (...)
                 local c = Instance.new("Frame") c.Size = UDim2.new(1, 0, 0, 64) c.BackgroundColor3 = UI.Card c.Parent = tabHome;
                 (Instance.new("UICorner", c)).CornerRadius = UDim.new(0, UI.CardRadius);
                 (Instance.new("UIStroke", c)).Color = UI.Stroke
-                local cgd = Instance.new("UIGradient", c) cgd.Rotation = 0 cgd.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), UI.Accent)
+                local cgd = Instance.new("UIGradient", c) cgd.Rotation = 0 cgd.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(124, 108, 255))
                 local d = Instance.new("TextLabel") d.Name = "WelcomeBackLabel" d.Size = UDim2.new(1, - 74, 0, 20) d.Position = UDim2.new(0,
-                10, 0, 12) d.BackgroundTransparency = 1 d.Text = v.StreamerMode and "Welcome back, Anonymous User!" or ("Welcome back, " ..(localPlayer.DisplayName .."!")) d.TextColor3 = UI.Text d.Font = UI.Font d.TextSize = 15 d.TextXAlignment = Enum.TextXAlignment.Left d.Parent = c
+                10, 0, 12) d.BackgroundTransparency = 1 d.Text = v.StreamerMode and "Welcome back, Anonymous User!" or ("Welcome back, " ..(localPlayer.DisplayName .."!")) d.TextColor3 = UI.Text d.Font = Enum.Font.GothamMedium d.TextSize = 15 d.TextXAlignment = Enum.TextXAlignment.Left d.Parent = c
                 local f = Instance.new("TextLabel") f.Size = UDim2.new(1, - 74, 0, 16) f.Position = UDim2.new(0,
-                10, 0, 32) f.BackgroundTransparency = 1 f.Text = "Active Session [" ..(((q() and "Premium Version" or "Free Version")) ..("] - Executor:" ..(l() .." | Live Users:Loading..."))) f.TextColor3 = UI.TextSub f.Font = UI.Font f.TextSize = 12 f.TextXAlignment = Enum.TextXAlignment.Left f.Parent = c _G.VD_HomeSubtitleLabel = f pcall(startLiveUserTracker,
+                10, 0, 32) f.BackgroundTransparency = 1 f.Text = "Active Session [" ..(((q() and "Premium Version" or "Free Version")) ..("] - Executor:" ..(l() .." | Live Users:Loading..."))) f.TextColor3 = UI.TextSub f.Font = Enum.Font.GothamMedium f.TextSize = 12 f.TextXAlignment = Enum.TextXAlignment.Left f.Parent = c _G.VD_HomeSubtitleLabel = f pcall(startLiveUserTracker,
                 f)
                 local g = Instance.new("ImageLabel") g.Name = "WelcomeBackAvatar" g.Size = UDim2.new(0, 44, 0, 44) g.Position = UDim2.new(1,
                 - 54, 0.5, - 22) g.BackgroundTransparency = 1 g.Parent = c;
@@ -8682,7 +8626,7 @@ return (function (...)
                 local o = Instance.new("TextLabel") o.Name = "HomeHeaderName" o.Size = UDim2.new(1, - 60, 0, 24) o.Position = UDim2.new(0,
                 44, 0, 8) o.BackgroundTransparency = 1 o.Text = v.StreamerMode and "Anonymous User (@Anonymous)" or (localPlayer.DisplayName ..(" (@" ..(localPlayer.Name ..")"))) o:SetAttribute("RealText",
                 localPlayer.DisplayName ..(" (@" ..(localPlayer.Name ..")"))) o:SetAttribute("AnonymousText", "Anonymous User (@Anonymous)") o.TextColor3 = Color3.fromRGB(255,
-                255, 255) o.Font = UI.Font o.TextSize = 12.5 o.TextXAlignment = Enum.TextXAlignment.Left o.ZIndex = 2 o.Parent = k
+                255, 255) o.Font = Enum.Font.GothamMedium o.TextSize = 12.5 o.TextXAlignment = Enum.TextXAlignment.Left o.ZIndex = 2 o.Parent = k
                 local p = Instance.new("Frame") p.Size = UDim2.new(1, - 24, 0, 1) p.Position = UDim2.new(0, 12, 0,
                 36) p.BackgroundColor3 = UI.Stroke p.BorderSizePixel = 0 p.ZIndex = 2 p.Parent = k
                 local r = {}
@@ -8695,7 +8639,7 @@ return (function (...)
                             if c == ((s and s.Name)) then
                                 d.BackgroundColor3 = UI.HoverCard d.BackgroundTransparency = 0.1
                                 if f then
-                                    f.Color = UI.AccentCyan f.Thickness = 1.2
+                                    f.Color = Color3.fromRGB(167, 173, 255) f.Thickness = 1.2
                                 end
                             else
                                 d.BackgroundColor3 = UI.Card d.BackgroundTransparency = 0.5
@@ -8747,7 +8691,7 @@ return (function (...)
                         0, 0.5, - 10) o.BackgroundTransparency = 1 o.Image = k o.ZIndex = 7 o.Parent = l;
                         (Instance.new("UICorner", o)).CornerRadius = UDim.new(1, 0)
                         local p = Instance.new("TextLabel") p.Size = UDim2.new(0, 0, 1, 0) p.AutomaticSize = Enum.AutomaticSize.X p.Position = UDim2.new(0,
-                        24, 0, 0) p.BackgroundTransparency = 1 p.Text = j p.TextColor3 = UI.Text p.Font = UI.Font p.TextSize = 11 p.TextXAlignment = Enum.TextXAlignment.Left p.ZIndex = 7 p.Parent = l l.MouseEnter:Connect(function ()
+                        24, 0, 0) p.BackgroundTransparency = 1 p.Text = j p.TextColor3 = UI.Text p.Font = Enum.Font.GothamMedium p.TextSize = 11 p.TextXAlignment = Enum.TextXAlignment.Left p.ZIndex = 7 p.Parent = l l.MouseEnter:Connect(function ()
                             if s ~= f then
                                 l.BackgroundColor3 = UI.HoverCard
                             end
@@ -8778,7 +8722,7 @@ return (function (...)
                         d.ZIndex = 3 d.Parent = c
                     end
                     local l = Instance.new("TextLabel") l.Size = i - UDim2.new(0, k, 0, 0) l.Position = h + UDim2.new(0,
-                    k, 0, 0) l.BackgroundTransparency = 1 l.RichText = true l.TextColor3 = UI.TextSub l.Font = UI.Font l.TextSize = 12 l.TextXAlignment = Enum.TextXAlignment.Left l.ZIndex = 2 l.Parent = c
+                    k, 0, 0) l.BackgroundTransparency = 1 l.RichText = true l.TextColor3 = UI.TextSub l.Font = Enum.Font.GothamMedium l.TextSize = 12 l.TextXAlignment = Enum.TextXAlignment.Left l.ZIndex = 2 l.Parent = c
                     local m = nil
                     local function n()
                         if not s or not s.Parent then
@@ -8836,7 +8780,7 @@ return (function (...)
                         d.ZIndex = 3 d.Parent = c
                     end
                     local k = Instance.new("TextLabel") k.Size = h - UDim2.new(0, j, 0, 0) k.Position = g + UDim2.new(0,
-                    j, 0, 0) k.BackgroundTransparency = 1 k.RichText = true k.TextColor3 = UI.TextSub k.Font = UI.Font k.TextSize = 12 k.TextXAlignment = Enum.TextXAlignment.Left k.ZIndex = 2 k.Parent = c
+                    j, 0, 0) k.BackgroundTransparency = 1 k.RichText = true k.TextColor3 = UI.TextSub k.Font = Enum.Font.GothamMedium k.TextSize = 12 k.TextXAlignment = Enum.TextXAlignment.Left k.ZIndex = 2 k.Parent = c
                     local function l(c) k.Text = d ..(":<font color='#ffffff'><b>" ..(tostring(c) .."</b></font>"))
                     end
                     l(f)
@@ -9147,7 +9091,7 @@ return (function (...)
                 (Instance.new("UICorner", w)).CornerRadius = UDim.new(0, UI.CardRadius)
                 local x = Instance.new("UIStroke", w) x.Color = UI.Stroke x.Thickness = 1
                 local y = Instance.new("TextLabel") y.Size = UDim2.new(1, 0, 1, 0) y.BackgroundTransparency = 1 y.Text = "Color Preview" y.TextColor3 = Color3.fromRGB(0,
-                0, 0) y.Font = UI.Font y.TextSize = 12 y.Parent = w
+                0, 0) y.Font = Enum.Font.GothamMedium y.TextSize = 12 y.Parent = w
                 local function z(c)
                     local d = ((c.R * 0.299) + (c.G * 0.587)) + (c.B * 0.114) y.TextColor3 = d > 0.5 and Color3.fromRGB(0,
                     0, 0) or Color3.fromRGB(255, 255, 255)
@@ -9412,7 +9356,7 @@ return (function (...)
                 local t = Instance.new("Frame") t.Size = UDim2.new(1, 0, 0, 32) t.BackgroundColor3 = UI.Card t.BackgroundTransparency = 0.5 t.Parent = tabFarm;
                 (Instance.new("UICorner", t)).CornerRadius = UDim.new(0, UI.CardRadius)
                 local u = Instance.new("UIStroke", t) u.Color = UI.StrokeDim u.Thickness = 0.8 d = Instance.new("TextLabel") d.Size = UDim2.new(1,
-                - 20, 1, 0) d.Position = UDim2.new(0, 10, 0, 0) d.BackgroundTransparency = 1 d.Text = "Status:Idle" d.TextColor3 = UI.TextSub d.Font = UI.Font d.TextSize = 11.5 d.TextXAlignment = Enum.TextXAlignment.Left d.Parent = t
+                - 20, 1, 0) d.Position = UDim2.new(0, 10, 0, 0) d.BackgroundTransparency = 1 d.Text = "Status:Idle" d.TextColor3 = UI.TextSub d.Font = Enum.Font.GothamMedium d.TextSize = 11.5 d.TextXAlignment = Enum.TextXAlignment.Left d.Parent = t
             end
         end
         Hc()
@@ -9482,7 +9426,7 @@ return (function (...)
                     (Instance.new("UICorner", j)).CornerRadius = UDim.new(0, UI.CardRadius)
                     local k = Instance.new("UIStroke", j) k.Color = UI.StrokeDim k.Thickness = 0.9
                     local l = Instance.new("TextLabel") l.RichText = true l.Size = UDim2.new(1, - 120, 0, 18) l.Position = UDim2.new(0,
-                    10, 0, 4) l.BackgroundTransparency = 1 l.Text = "Custom Speed Slot " ..(tostring(d) .." +") l.TextColor3 = UI.Text l.Font = UI.Font l.TextSize = 12 l.TextXAlignment = Enum.TextXAlignment.Left l.Parent = j table.insert(registeredPremiumLabels,
+                    10, 0, 4) l.BackgroundTransparency = 1 l.Text = "Custom Speed Slot " ..(tostring(d) .." +") l.TextColor3 = UI.Text l.Font = Enum.Font.GothamMedium l.TextSize = 12 l.TextXAlignment = Enum.TextXAlignment.Left l.Parent = j table.insert(registeredPremiumLabels,
                     {["labelObj"] = l;
                     ["originalText"] = "Custom Speed Slot " ..tostring(d), ["isPrem"] = true})
                     local m = createKeybindButton(j, h, function () g(d)
@@ -9507,11 +9451,11 @@ return (function (...)
                     local k = Instance.new("UICorner", j) k.CornerRadius = UDim.new(0, UI.CardRadius)
                     local l = Instance.new("UIStroke", j) l.Color = UI.StrokeDim l.Thickness = 0.8
                     local m = Instance.new("TextLabel") m.RichText = true m.Size = UDim2.new(0.5, 0, 1, 0) m.Position = UDim2.new(0,
-                    10, 0, 0) m.BackgroundTransparency = 1 m.Text = d m.TextColor3 = UI.Text m.Font = UI.Font m.TextSize = 13 m.TextXAlignment = Enum.TextXAlignment.Left m.Parent = j
+                    10, 0, 0) m.BackgroundTransparency = 1 m.Text = d m.TextColor3 = UI.Text m.Font = Enum.Font.GothamMedium m.TextSize = 13 m.TextXAlignment = Enum.TextXAlignment.Left m.Parent = j
                     local n = Instance.new("TextLabel") n.Size = UDim2.new(0.5, - 20, 1, 0) n.Position = UDim2.new(0.5,
-                    0, 0, 0) n.BackgroundTransparency = 1 n.Text = g or "None" n.TextColor3 = UI.Text n.Font = UI.Font n.TextSize = 12 n.TextXAlignment = Enum.TextXAlignment.Right n.Parent = j
+                    0, 0, 0) n.BackgroundTransparency = 1 n.Text = g or "None" n.TextColor3 = UI.Text n.Font = Enum.Font.GothamMedium n.TextSize = 12 n.TextXAlignment = Enum.TextXAlignment.Right n.Parent = j
                     local o = Instance.new("TextLabel") o.Size = UDim2.new(0, 16, 0, 16) o.Position = UDim2.new(1,
-                    - 18, 0.5, 0) o.AnchorPoint = Vector2.new(0.5, 0.5) o.BackgroundTransparency = 1 o.Text = "\226\150\188" o.TextColor3 = UI.TextSub o.Font = UI.Font o.TextSize = 9 o.Parent = j
+                    - 18, 0.5, 0) o.AnchorPoint = Vector2.new(0.5, 0.5) o.BackgroundTransparency = 1 o.Text = "\226\150\188" o.TextColor3 = UI.TextSub o.Font = Enum.Font.GothamMedium o.TextSize = 9 o.Parent = j
                     local p = Instance.new("Frame") p.Size = UDim2.new(1, 0, 0, 0) p.Position = UDim2.new(0, 0, 0,
                     34) p.BackgroundTransparency = 1 p.BorderSizePixel = 0 p.ClipsDescendants = true p.Parent = i
                     local q = Instance.new("ScrollingFrame") q.Size = UDim2.new(1, 0, 0, 150) q.BackgroundColor3 = UI.Elevated q.BackgroundTransparency = 0.1 q.BorderSizePixel = 0 q.ScrollBarThickness = 4 q.ScrollBarImageColor3 = UI.Accent q.CanvasSize = UDim2.new(0,
@@ -9544,7 +9488,7 @@ return (function (...)
                         y = {}
                         for c, d in ipairs(c) do
                             local f = Instance.new("TextButton") f.Size = UDim2.new(1, 0, 0, 26) f.BackgroundColor3 = d == w and UI.Accent or Color3.fromRGB(0,
-                            0, 0) f.BackgroundTransparency = d == w and 0.5 or 0.95 f.BorderSizePixel = 0 f.Text = d f.TextColor3 = d == w and UI.Text or UI.TextSub f.Font = UI.Font f.TextSize = 12 f.AutoButtonColor = true f.LayoutOrder = c f.Parent = q;
+                            0, 0) f.BackgroundTransparency = d == w and 0.5 or 0.95 f.BorderSizePixel = 0 f.Text = d f.TextColor3 = d == w and UI.Text or UI.TextSub f.Font = Enum.Font.GothamMedium f.TextSize = 12 f.AutoButtonColor = true f.LayoutOrder = c f.Parent = q;
                             (Instance.new("UICorner", f)).CornerRadius = UDim.new(0, 8) f.MouseButton1Click:Connect(function () w = d n.Text = d x(false)
                                 for c, d in ipairs(y) do
                                     local f = (d.Text == w) d.BackgroundColor3 = f and UI.Accent or Color3.fromRGB(0,
@@ -10210,13 +10154,13 @@ return (function (...)
                     local f = Instance.new("UIStroke", d) f.Color = UI.StrokeDim f.Thickness = 0.8
                     local g = _G.VD_DBD and (_G.VD_DBD.isCached and _G.VD_DBD.isCached())
                     local h = Instance.new("TextLabel") h.Size = UDim2.new(1, - 145, 0, 18) h.Position = UDim2.new(0,
-                    10, 0, 6) h.BackgroundTransparency = 1 h.Font = UI.Font h.TextSize = 11.5 h.TextColor3 = UI.Text h.TextXAlignment = Enum.TextXAlignment.Left h.Text = g and
+                    10, 0, 6) h.BackgroundTransparency = 1 h.Font = Enum.Font.GothamMedium h.TextSize = 11.5 h.TextColor3 = UI.Text h.TextXAlignment = Enum.TextXAlignment.Left h.Text = g and
                     "Status:Ready (10/10 Cached)" or "Status:Not Downloaded" h.Parent = d
                     local i = Instance.new("Frame") i.Size = UDim2.new(0, 125, 0, 22) i.Position = UDim2.new(1, - 133,
                     0, 5) i.BackgroundColor3 = UI.Elevated i.BorderSizePixel = 0 i.Parent = d;
                     (Instance.new("UICorner", i)).CornerRadius = UDim.new(0, 8)
                     local j = Instance.new("UIStroke", i) j.Color = UI.Stroke j.Thickness = 0.8
-                    local k = Instance.new("TextButton") k.Size = UDim2.new(1, 0, 1, 0) k.BackgroundTransparency = 1 k.Text = "DOWNLOAD SOUNDS" k.TextColor3 = UI.Text k.Font = UI.Font k.TextSize = 9 k.AutoButtonColor = false k.Parent = i
+                    local k = Instance.new("TextButton") k.Size = UDim2.new(1, 0, 1, 0) k.BackgroundTransparency = 1 k.Text = "DOWNLOAD SOUNDS" k.TextColor3 = UI.Text k.Font = Enum.Font.GothamMedium k.TextSize = 9 k.AutoButtonColor = false k.Parent = i
                     local l = Instance.new("Frame") l.Size = UDim2.new(1, - 55, 0, 6) l.Position = UDim2.new(0, 10,
                     0, 34) l.BackgroundColor3 = (UI and UI.Bg) or Color3.fromRGB(10, 10, 14) l.BorderSizePixel = 0 l.Parent = d;
                     (Instance.new("UICorner", l)).CornerRadius = UDim.new(1, 0)
@@ -10224,7 +10168,7 @@ return (function (...)
                     255, 255) m.BorderSizePixel = 0 m.Parent = l;
                     (Instance.new("UICorner", m)).CornerRadius = UDim.new(1, 0)
                     local n = Instance.new("TextLabel") n.Size = UDim2.new(0, 40, 0, 14) n.Position = UDim2.new(1,
-                    - 42, 0, 30) n.BackgroundTransparency = 1 n.Font = UI.Font n.TextSize = 10 n.TextColor3 = g and UI.Text or UI.TextSub n.TextXAlignment = Enum.TextXAlignment.Right n.Text = g and
+                    - 42, 0, 30) n.BackgroundTransparency = 1 n.Font = Enum.Font.GothamMedium n.TextSize = 10 n.TextColor3 = g and UI.Text or UI.TextSub n.TextXAlignment = Enum.TextXAlignment.Right n.Text = g and
                     "100%" or "0%" n.Parent = d
                     local function o(c, d)
                         local f = math.clamp(c or 0, 0, 1);
@@ -10303,13 +10247,13 @@ return (function (...)
                     local f = Instance.new("UIStroke", d) f.Color = UI.StrokeDim f.Thickness = 0.8
                     local g = _G.VD_DBD_HUD and (_G.VD_DBD_HUD.isCached and _G.VD_DBD_HUD.isCached())
                     local h = Instance.new("TextLabel") h.Size = UDim2.new(1, - 145, 0, 18) h.Position = UDim2.new(0,
-                    10, 0, 6) h.BackgroundTransparency = 1 h.Font = UI.Font h.TextSize = 11.5 h.TextColor3 = UI.Text h.TextXAlignment = Enum.TextXAlignment.Left h.Text = g and
+                    10, 0, 6) h.BackgroundTransparency = 1 h.Font = Enum.Font.GothamMedium h.TextSize = 11.5 h.TextColor3 = UI.Text h.TextXAlignment = Enum.TextXAlignment.Left h.Text = g and
                     "Status:Ready (7/7 Cached)" or "Status:Not Downloaded" h.Parent = d
                     local i = Instance.new("Frame") i.Size = UDim2.new(0, 125, 0, 22) i.Position = UDim2.new(1, - 133,
                     0, 5) i.BackgroundColor3 = UI.Elevated i.BorderSizePixel = 0 i.Parent = d;
                     (Instance.new("UICorner", i)).CornerRadius = UDim.new(0, 8)
                     local j = Instance.new("UIStroke", i) j.Color = UI.Stroke j.Thickness = 0.8
-                    local k = Instance.new("TextButton") k.Size = UDim2.new(1, 0, 1, 0) k.BackgroundTransparency = 1 k.Text = "DOWNLOAD ICONS" k.TextColor3 = UI.Text k.Font = UI.Font k.TextSize = 9 k.AutoButtonColor = false k.Parent = i
+                    local k = Instance.new("TextButton") k.Size = UDim2.new(1, 0, 1, 0) k.BackgroundTransparency = 1 k.Text = "DOWNLOAD ICONS" k.TextColor3 = UI.Text k.Font = Enum.Font.GothamMedium k.TextSize = 9 k.AutoButtonColor = false k.Parent = i
                     local l = Instance.new("Frame") l.Size = UDim2.new(1, - 55, 0, 6) l.Position = UDim2.new(0, 10,
                     0, 34) l.BackgroundColor3 = (UI and UI.Bg) or Color3.fromRGB(10, 10, 14) l.BorderSizePixel = 0 l.Parent = d;
                     (Instance.new("UICorner", l)).CornerRadius = UDim.new(1, 0)
@@ -10317,7 +10261,7 @@ return (function (...)
                     255, 255) m.BorderSizePixel = 0 m.Parent = l;
                     (Instance.new("UICorner", m)).CornerRadius = UDim.new(1, 0)
                     local n = Instance.new("TextLabel") n.Size = UDim2.new(0, 40, 0, 14) n.Position = UDim2.new(1,
-                    - 42, 0, 30) n.BackgroundTransparency = 1 n.Font = UI.Font n.TextSize = 10 n.TextColor3 = g and UI.Text or UI.TextSub n.TextXAlignment = Enum.TextXAlignment.Right n.Text = g and
+                    - 42, 0, 30) n.BackgroundTransparency = 1 n.Font = Enum.Font.GothamMedium n.TextSize = 10 n.TextColor3 = g and UI.Text or UI.TextSub n.TextXAlignment = Enum.TextXAlignment.Right n.Text = g and
                     "100%" or "0%" n.Parent = d
                     local function o(c, d)
                         local f = math.clamp(c or 0, 0, 1);
@@ -10416,9 +10360,9 @@ return (function (...)
                     (Instance.new("UICorner", i)).CornerRadius = UDim.new(0, UI.Radius)
                     local j = Instance.new("UIStroke", i) j.Color = UI.Stroke j.Thickness = 1
                     local k = Instance.new("TextLabel") k.Size = UDim2.new(1, - 60, 0, 24) k.Position = UDim2.new(0,
-                    14, 0, 12) k.BackgroundTransparency = 1 k.Text = string.format("Choose Emote for Slot %d", c) k.TextColor3 = UI.AccentCyan k.Font = UI.Font k.TextSize = 14 k.TextXAlignment = Enum.TextXAlignment.Left k.ZIndex = 8002 k.Parent = i
+                    14, 0, 12) k.BackgroundTransparency = 1 k.Text = string.format("Choose Emote for Slot %d", c) k.TextColor3 = UI.AccentCyan k.Font = Enum.Font.GothamMedium k.TextSize = 14 k.TextXAlignment = Enum.TextXAlignment.Left k.ZIndex = 8002 k.Parent = i
                     local l = Instance.new("TextButton") l.Size = UDim2.new(0, 26, 0, 26) l.Position = UDim2.new(1,
-                    - 38, 0, 12) l.BackgroundColor3 = UI.Elevated l.Text = "\226\156\149" l.TextColor3 = UI.TextSub l.Font = UI.Font l.TextSize = 12 l.AutoButtonColor = true l.ZIndex = 8002 l.Parent = i;
+                    - 38, 0, 12) l.BackgroundColor3 = UI.Elevated l.Text = "\226\156\149" l.TextColor3 = UI.TextSub l.Font = Enum.Font.GothamMedium l.TextSize = 12 l.AutoButtonColor = true l.ZIndex = 8002 l.Parent = i;
                     (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, 8)
                     local function n() pcall(function () f:Destroy()
                         end)
@@ -10429,7 +10373,7 @@ return (function (...)
                     (Instance.new("UICorner", o)).CornerRadius = UDim.new(0, 8)
                     local p = Instance.new("UIStroke", o) p.Color = UI.StrokeDim p.Thickness = 0.8
                     local q = Instance.new("TextBox") q.Size = UDim2.new(1, - 20, 1, 0) q.Position = UDim2.new(0,
-                    10, 0, 0) q.BackgroundTransparency = 1 q.PlaceholderText = "Type to filter emotes (e.g.Griddy)..." q.PlaceholderColor3 = UI.Muted q.Text = "" q.TextColor3 = UI.Text q.Font = UI.Font q.TextSize = 11.5 q.TextXAlignment = Enum.TextXAlignment.Left q.ClearTextOnFocus = false q.ZIndex = 8003 q.Parent = o
+                    10, 0, 0) q.BackgroundTransparency = 1 q.PlaceholderText = "Type to filter emotes (e.g.Griddy)..." q.PlaceholderColor3 = UI.Muted q.Text = "" q.TextColor3 = UI.Text q.Font = Enum.Font.GothamMedium q.TextSize = 11.5 q.TextXAlignment = Enum.TextXAlignment.Left q.ClearTextOnFocus = false q.ZIndex = 8003 q.Parent = o
                     local r = Instance.new("ScrollingFrame") r.Size = UDim2.new(1, - 28, 1, - 86) r.Position = UDim2.new(0,
                     14, 0, 78) r.BackgroundTransparency = 1 r.BorderSizePixel = 0 r.ScrollBarThickness = 3 r.ScrollBarImageColor3 = UI.AccentCyan r.CanvasSize = UDim2.new(0,
                     0, 0, 0) r.AutomaticCanvasSize = Enum.AutomaticSize.Y r.ZIndex = 8002 r.Parent = i
@@ -10444,10 +10388,10 @@ return (function (...)
                         (Instance.new("UICorner", h)).CornerRadius = UDim.new(0, 8)
                         local i = Instance.new("UIStroke", h) i.Color = g and UI.AccentCyan or UI.StrokeDim i.Thickness = g and 1.2 or 0.8
                         local j = Instance.new("TextLabel") j.Size = UDim2.new(1, - 85, 1, 0) j.Position = UDim2.new(0,
-                        10, 0, 0) j.BackgroundTransparency = 1 j.Text = f.name j.TextColor3 = UI.Text j.Font = UI.Font j.TextSize = 11.5 j.TextXAlignment = Enum.TextXAlignment.Left j.TextTruncate = Enum.TextTruncate.AtEnd j.ZIndex = 8004 j.Parent = h
+                        10, 0, 0) j.BackgroundTransparency = 1 j.Text = f.name j.TextColor3 = UI.Text j.Font = Enum.Font.GothamMedium j.TextSize = 11.5 j.TextXAlignment = Enum.TextXAlignment.Left j.TextTruncate = Enum.TextTruncate.AtEnd j.ZIndex = 8004 j.Parent = h
                         local k = Instance.new("TextLabel") k.Size = UDim2.new(0, 65, 0, 20) k.Position = UDim2.new(1,
                         - 72, 0.5, - 10) k.BackgroundColor3 = g and Color3.fromRGB(35, 38, 50) or UI.Elevated k.Text = g and "EQUIPPED" or "SELECT" k.TextColor3 = g and UI.Text or
-                        UI.TextSub k.Font = UI.Font k.TextSize = 9.5 k.ZIndex = 8004 k.Parent = h;
+                        UI.TextSub k.Font = Enum.Font.GothamMedium k.TextSize = 9.5 k.ZIndex = 8004 k.Parent = h;
                         (Instance.new("UICorner", k)).CornerRadius = UDim.new(0, 8) h.MouseButton1Click:Connect(function ()
                             if d then
                                 d(f.name)
@@ -10481,11 +10425,11 @@ return (function (...)
                     (Instance.new("UICorner", h)).CornerRadius = UDim.new(0, UI.Radius)
                     local i = Instance.new("UIStroke", h) i.Color = UI.Stroke i.Thickness = 1
                     local j = Instance.new("TextLabel") j.Size = UDim2.new(1, - 50, 0, 22) j.Position = UDim2.new(0,
-                    14, 0, 12) j.BackgroundTransparency = 1 j.Text = "Equip Emote to Slot" j.TextColor3 = UI.Text j.Font = UI.Font j.TextSize = 13.5 j.TextXAlignment = Enum.TextXAlignment.Left j.ZIndex = 8002 j.Parent = h
+                    14, 0, 12) j.BackgroundTransparency = 1 j.Text = "Equip Emote to Slot" j.TextColor3 = UI.Text j.Font = Enum.Font.GothamMedium j.TextSize = 13.5 j.TextXAlignment = Enum.TextXAlignment.Left j.ZIndex = 8002 j.Parent = h
                     local k = Instance.new("TextLabel") k.Size = UDim2.new(1, - 50, 0, 16) k.Position = UDim2.new(0,
-                    14, 0, 34) k.BackgroundTransparency = 1 k.Text = string.format("Choose a slot for \"%s\":", c) k.TextColor3 = UI.TextSub k.Font = UI.Font k.TextSize = 11 k.TextXAlignment = Enum.TextXAlignment.Left k.TextTruncate = Enum.TextTruncate.AtEnd k.ZIndex = 8002 k.Parent = h
+                    14, 0, 34) k.BackgroundTransparency = 1 k.Text = string.format("Choose a slot for \"%s\":", c) k.TextColor3 = UI.TextSub k.Font = Enum.Font.GothamMedium k.TextSize = 11 k.TextXAlignment = Enum.TextXAlignment.Left k.TextTruncate = Enum.TextTruncate.AtEnd k.ZIndex = 8002 k.Parent = h
                     local l = Instance.new("TextButton") l.Size = UDim2.new(0, 24, 0, 24) l.Position = UDim2.new(1,
-                    - 34, 0, 12) l.BackgroundColor3 = UI.Elevated l.Text = "\226\156\149" l.TextColor3 = UI.TextSub l.Font = UI.Font l.TextSize = 11 l.ZIndex = 8002 l.Parent = h;
+                    - 34, 0, 12) l.BackgroundColor3 = UI.Elevated l.Text = "\226\156\149" l.TextColor3 = UI.TextSub l.Font = Enum.Font.GothamMedium l.TextSize = 11 l.ZIndex = 8002 l.Parent = h;
                     (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, 8)
                     local function n() pcall(function () d:Destroy()
                         end)
@@ -10503,11 +10447,11 @@ return (function (...)
                         (Instance.new("UICorner", h)).CornerRadius = UDim.new(0, 8)
                         local i = Instance.new("UIStroke", h) i.Color = g and UI.AccentCyan or UI.StrokeDim i.Thickness = g and 1.2 or 0.8
                         local j = Instance.new("TextLabel") j.Size = UDim2.new(0, 24, 1, 0) j.Position = UDim2.new(0,
-                        8, 0, 0) j.BackgroundTransparency = 1 j.Text = "[" ..(d .."]") j.TextColor3 = UI.Text j.Font = UI.Font j.TextSize = 11 j.TextXAlignment = Enum.TextXAlignment.Left j.ZIndex = 8004 j.Parent = h
+                        8, 0, 0) j.BackgroundTransparency = 1 j.Text = "[" ..(d .."]") j.TextColor3 = UI.Text j.Font = Enum.Font.GothamMedium j.TextSize = 11 j.TextXAlignment = Enum.TextXAlignment.Left j.ZIndex = 8004 j.Parent = h
                         local k = Instance.new("TextLabel") k.Size = UDim2.new(1, - 95, 1, 0) k.Position = UDim2.new(0,
-                        36, 0, 0) k.BackgroundTransparency = 1 k.Text = f k.TextColor3 = g and UI.AccentCyan or UI.TextSub k.Font = UI.Font k.TextSize = 11 k.TextXAlignment = Enum.TextXAlignment.Left k.TextTruncate = Enum.TextTruncate.AtEnd k.ZIndex = 8004 k.Parent = h
+                        36, 0, 0) k.BackgroundTransparency = 1 k.Text = f k.TextColor3 = g and UI.AccentCyan or UI.TextSub k.Font = Enum.Font.GothamMedium k.TextSize = 11 k.TextXAlignment = Enum.TextXAlignment.Left k.TextTruncate = Enum.TextTruncate.AtEnd k.ZIndex = 8004 k.Parent = h
                         local l = Instance.new("TextLabel") l.Size = UDim2.new(0, 55, 0, 20) l.Position = UDim2.new(1,
-                        - 60, 0.5, - 10) l.BackgroundColor3 = g and Color3.fromRGB(35, 38, 50) or UI.Elevated l.Text = g and "CURRENT" or "SET" l.TextColor3 = UI.Text l.Font = UI.Font l.TextSize = 9.5 l.ZIndex = 8004 l.Parent = h;
+                        - 60, 0.5, - 10) l.BackgroundColor3 = g and Color3.fromRGB(35, 38, 50) or UI.Elevated l.Text = g and "CURRENT" or "SET" l.TextColor3 = UI.Text l.Font = Enum.Font.GothamMedium l.TextSize = 9.5 l.ZIndex = 8004 l.Parent = h;
                         (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, 8) h.MouseButton1Click:Connect(function ()
                             if not v.CustomEmoteSlots then
                                 v.CustomEmoteSlots = {}
@@ -10546,12 +10490,12 @@ return (function (...)
                     (Instance.new("UICorner", f)).CornerRadius = UDim.new(0, UI.CardRadius or 6)
                     local g = Instance.new("UIStroke", f) g.Color = UI.StrokeDim g.Thickness = 0.8
                     local h = Instance.new("TextLabel") h.Size = UDim2.new(0, 52, 0, 20) h.Position = UDim2.new(0,
-                    6, 0.5, - 10) h.BackgroundColor3 = UI.Elevated h.Text = "Slot " ..c h.TextColor3 = UI.Text h.Font = UI.Font h.TextSize = 10 h.Parent = f;
+                    6, 0.5, - 10) h.BackgroundColor3 = UI.Elevated h.Text = "Slot " ..c h.TextColor3 = UI.Text h.Font = Enum.Font.GothamMedium h.TextSize = 10 h.Parent = f;
                     (Instance.new("UICorner", h)).CornerRadius = UDim.new(0, 8)
                     local i = Instance.new("TextLabel") i.Size = UDim2.new(1, - 145, 1, 0) i.Position = UDim2.new(0,
-                    66, 0, 0) i.BackgroundTransparency = 1 i.Text = d i.TextColor3 = UI.Text i.Font = UI.Font i.TextSize = 11.5 i.TextXAlignment = Enum.TextXAlignment.Left i.TextTruncate = Enum.TextTruncate.AtEnd i.Parent = f V[c] = i
+                    66, 0, 0) i.BackgroundTransparency = 1 i.Text = d i.TextColor3 = UI.Text i.Font = Enum.Font.GothamMedium i.TextSize = 11.5 i.TextXAlignment = Enum.TextXAlignment.Left i.TextTruncate = Enum.TextTruncate.AtEnd i.Parent = f V[c] = i
                     local j = Instance.new("TextButton") j.Size = UDim2.new(0, 68, 0, 22) j.Position = UDim2.new(1,
-                    - 74, 0.5, - 11) j.BackgroundColor3 = UI.Elevated j.Text = "Select" j.TextColor3 = UI.TextSub j.Font = UI.Font j.TextSize = 10.5 j.AutoButtonColor = true j.Parent = f;
+                    - 74, 0.5, - 11) j.BackgroundColor3 = UI.Elevated j.Text = "Select" j.TextColor3 = UI.TextSub j.Font = Enum.Font.GothamMedium j.TextSize = 10.5 j.AutoButtonColor = true j.Parent = f;
                     (Instance.new("UICorner", j)).CornerRadius = UDim.new(0, 8)
                     local k = Instance.new("UIStroke", j) k.Color = UI.StrokeDim k.Thickness = 0.8
                     local function l() S(c, function (d)
@@ -10621,7 +10565,7 @@ return (function (...)
                 local cb = Instance.new("UIStroke", bb) cb.Color = UI.StrokeDim cb.Thickness = 0.8
                 local db = Instance.new("TextBox") db.Size = UDim2.new(1, - 20, 1, 0) db.Position = UDim2.new(0,
                 10, 0, 0) db.BackgroundTransparency = 1 db.PlaceholderText = "Search animation (e.g.Griddy, Dab)..." db.PlaceholderColor3 = UI.Muted or Color3.fromRGB(130,
-                130, 150) db.Text = "" db.TextColor3 = UI.Text db.Font = UI.Font db.TextSize = 12 db.TextXAlignment = Enum.TextXAlignment.Left db.ClearTextOnFocus = false db.Parent = bb
+                130, 150) db.Text = "" db.TextColor3 = UI.Text db.Font = Enum.Font.GothamMedium db.TextSize = 12 db.TextXAlignment = Enum.TextXAlignment.Left db.ClearTextOnFocus = false db.Parent = bb
                 local eb = Instance.new("ScrollingFrame") eb.Size = UDim2.new(1, 0, 0, 220) eb.BackgroundTransparency = 1 eb.BorderSizePixel = 0 eb.ScrollBarThickness = 4 eb.ScrollBarImageColor3 = UI.AccentCyan or
                 UI.Accent eb.CanvasSize = UDim2.new(0, 0, 0, 0) eb.AutomaticCanvasSize = Enum.AutomaticSize.Y eb.Parent = Q.content
                 local fb = Instance.new("UIListLayout", eb) fb.SortOrder = Enum.SortOrder.LayoutOrder fb.Padding = UDim.new(0,
@@ -10631,15 +10575,15 @@ return (function (...)
                     (Instance.new("UICorner", d)).CornerRadius = UDim.new(0, UI.CardRadius or 6)
                     local f = Instance.new("UIStroke", d) f.Color = UI.StrokeDim f.Thickness = 0.8
                     local g = Instance.new("TextLabel") g.Size = UDim2.new(1, - 145, 1, 0) g.Position = UDim2.new(0,
-                    10, 0, 0) g.BackgroundTransparency = 1 g.Text = c.name g.TextColor3 = UI.Text g.Font = UI.Font g.TextSize = 11.5 g.TextXAlignment = Enum.TextXAlignment.Left g.TextTruncate = Enum.TextTruncate.AtEnd g.Parent = d
+                    10, 0, 0) g.BackgroundTransparency = 1 g.Text = c.name g.TextColor3 = UI.Text g.Font = Enum.Font.GothamMedium g.TextSize = 11.5 g.TextXAlignment = Enum.TextXAlignment.Left g.TextTruncate = Enum.TextTruncate.AtEnd g.Parent = d
                     local h = Instance.new("TextButton") h.Size = UDim2.new(0, 62, 0, 22) h.Position = UDim2.new(1,
-                    - 132, 0.5, - 11) h.BackgroundColor3 = UI.Elevated h.Text = "Equip" h.TextColor3 = UI.Text h.Font = UI.Font h.TextSize = 10.5 h.AutoButtonColor = true h.Parent = d;
+                    - 132, 0.5, - 11) h.BackgroundColor3 = UI.Elevated h.Text = "Equip" h.TextColor3 = UI.Text h.Font = Enum.Font.GothamMedium h.TextSize = 10.5 h.AutoButtonColor = true h.Parent = d;
                     (Instance.new("UICorner", h)).CornerRadius = UDim.new(0, 8)
                     local i = Instance.new("UIStroke", h) i.Color = UI.StrokeDim i.Thickness = 0.8 h.MouseButton1Click:Connect(function () T(c.name)
                     end)
                     local j = Instance.new("TextButton") j.Size = UDim2.new(0, 58, 0, 22) j.Position = UDim2.new(1,
                     - 64, 0.5, - 11) j.BackgroundColor3 = UI.Elevated j.Text = "Play" j.TextColor3 = UI.Text
-                    local k = Instance.new("UIStroke", j) k.Color = UI.StrokeDim k.Thickness = 0.8 j.Font = UI.Font j.TextSize = 10.5 j.AutoButtonColor = true j.Parent = d;
+                    local k = Instance.new("UIStroke", j) k.Color = UI.StrokeDim k.Thickness = 0.8 j.Font = Enum.Font.GothamMedium j.TextSize = 10.5 j.AutoButtonColor = true j.Parent = d;
                     (Instance.new("UICorner", j)).CornerRadius = UDim.new(0, 8) j.MouseButton1Click:Connect(function ()
                         if playCustomEmote then
                             playCustomEmote(c.id, c.name)
@@ -11593,7 +11537,7 @@ return (function (...)
                 {["name"] = "HOOKS", ["value"] = "Hook"}}
                 local function n()
                     for c, d in pairs(i) do
-                        local f = (activeTPFilter == c) d.BackgroundColor3 = f and UI.AccentCyan or UI.Card d.TextColor3 = f and Color3.fromRGB(15,
+                        local f = (activeTPFilter == c) d.BackgroundColor3 = f and Color3.fromRGB(167, 173, 255) or UI.Card d.TextColor3 = f and Color3.fromRGB(15,
                         16, 22) or UI.TextSub
                         local g = d:FindFirstChildOfClass("UIStroke")
                         if g then
@@ -11602,7 +11546,7 @@ return (function (...)
                     end
                 end
                 for c, d in ipairs(l) do
-                    local f = Instance.new("TextButton") f.Size = UDim2.new(0, m and 60 or 75, 1, 0) f.BackgroundColor3 = UI.Card f.Text = d.name f.TextColor3 = UI.TextSub f.Font = UI.Font f.TextSize = 10 f.AutoButtonColor = false f.Parent = j;
+                    local f = Instance.new("TextButton") f.Size = UDim2.new(0, m and 60 or 75, 1, 0) f.BackgroundColor3 = UI.Card f.Text = d.name f.TextColor3 = UI.TextSub f.Font = Enum.Font.GothamMedium f.TextSize = 10 f.AutoButtonColor = false f.Parent = j;
                     (Instance.new("UICorner", f)).CornerRadius = UDim.new(0, 8)
                     local g = Instance.new("UIStroke", f) g.Color = UI.Stroke g.Thickness = 1 i[d.value] = f f.MouseButton1Click:Connect(function () activeTPFilter = d.value n()
                         if refreshTPMenu then
@@ -11619,7 +11563,7 @@ return (function (...)
                 local p = Instance.new("UIListLayout") p.Padding = UDim.new(0, 3) p.SortOrder = Enum.SortOrder.LayoutOrder p.Parent = tpScroll;
                 (p:GetPropertyChangedSignal("AbsoluteContentSize")):Connect(function () tpScroll.CanvasSize = UDim2.new(0,
                     0, 0, p.AbsoluteContentSize.Y + 6)
-                end) tpEmptyLabel = Instance.new("TextLabel") tpEmptyLabel.Size = UDim2.new(1, 0, 0, 30) tpEmptyLabel.BackgroundTransparency = 1 tpEmptyLabel.Text = "No map objects scanned yet." tpEmptyLabel.TextColor3 = UI.Muted tpEmptyLabel.Font = UI.Font tpEmptyLabel.TextSize = 13 tpEmptyLabel.Parent = tpScroll
+                end) tpEmptyLabel = Instance.new("TextLabel") tpEmptyLabel.Size = UDim2.new(1, 0, 0, 30) tpEmptyLabel.BackgroundTransparency = 1 tpEmptyLabel.Text = "No map objects scanned yet." tpEmptyLabel.TextColor3 = UI.Muted tpEmptyLabel.Font = Enum.Font.GothamMedium tpEmptyLabel.TextSize = 13 tpEmptyLabel.Parent = tpScroll
             end
             do
                 createSection(tabVisuals, "Cinematic Visuals", UI.Accent) controlRegistry.RTXGraphics = createToggle(tabVisuals,
@@ -12124,7 +12068,7 @@ return (function (...)
                 (Instance.new("UICorner", f)).CornerRadius = UDim.new(0, UI.CardRadius);
                 (Instance.new("UIStroke", f)).Color = UI.Stroke
                 local g = Instance.new("TextLabel") g.Size = UDim2.new(1, - 24, 0, 20) g.Position = UDim2.new(0,
-                12, 0, 10) g.BackgroundTransparency = 1 g.TextColor3 = UI.Text g.Font = UI.Font g.TextSize = 13 g.TextXAlignment = Enum.TextXAlignment.Left g.Parent = f
+                12, 0, 10) g.BackgroundTransparency = 1 g.TextColor3 = UI.Text g.Font = Enum.Font.GothamMedium g.TextSize = 13 g.TextXAlignment = Enum.TextXAlignment.Left g.Parent = f
                 local function h()
                     if q() then
                         g.Text = "Status:Premium Active (Key:" ..(i ..")") g.TextColor3 = UI.Text
@@ -12135,11 +12079,11 @@ return (function (...)
                 _G.VD_UpdatePremStatusText = h h()
                 local j = Instance.new("TextBox") j.Size = UDim2.new(1, - 210, 0, 26) j.Position = UDim2.new(0, 12,
                 0, 40) j.BackgroundColor3 = UI.Elevated j.BorderSizePixel = 0 j.Text = "" j.PlaceholderText = "Enter premium key here..." j.PlaceholderColor3 = Color3.fromRGB(150,
-                155, 170) j.TextColor3 = UI.Text j.Font = UI.Font j.TextSize = 12 j.ClearTextOnFocus = false j.Parent = f;
+                155, 170) j.TextColor3 = UI.Text j.Font = Enum.Font.GothamMedium j.TextSize = 12 j.ClearTextOnFocus = false j.Parent = f;
                 (Instance.new("UICorner", j)).CornerRadius = UDim.new(0, 8)
                 local k = Instance.new("UIStroke", j) k.Color = UI.StrokeDim k.Thickness = 0.8
                 local l = Instance.new("TextButton") l.Size = UDim2.new(0, 80, 0, 26) l.Position = UDim2.new(1, - 182,
-                0, 40) l.BackgroundColor3 = UI.Elevated l.Text = "GET KEY" l.TextColor3 = UI.Accent l.Font = UI.Font l.TextSize = 11 l.AutoButtonColor = false l.Parent = f;
+                0, 40) l.BackgroundColor3 = UI.Elevated l.Text = "GET KEY" l.TextColor3 = UI.Accent l.Font = Enum.Font.GothamMedium l.TextSize = 11 l.AutoButtonColor = false l.Parent = f;
                 (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, 8)
                 local m = Instance.new("UIStroke", l) m.Color = UI.StrokeDim m.Thickness = 0.8 l.MouseButton1Click:Connect(function ()
                     local c = "https://t.me/gethypnosis"
@@ -12163,7 +12107,7 @@ return (function (...)
                 end)
                 local n = Instance.new("TextButton") n.Size = UDim2.new(0, 80, 0, 26) n.Position = UDim2.new(1, - 92,
                 0, 40) n.BackgroundColor3 = UI.Elevated n.Text = "REDEEM" n.TextColor3 = UI.Text
-                local o = Instance.new("UIStroke", n) o.Color = UI.StrokeDim o.Thickness = 0.8 n.Font = UI.Font n.TextSize = 11.5 n.AutoButtonColor = false n.Parent = f;
+                local o = Instance.new("UIStroke", n) o.Color = UI.StrokeDim o.Thickness = 0.8 n.Font = Enum.Font.GothamMedium n.TextSize = 11.5 n.AutoButtonColor = false n.Parent = f;
                 (Instance.new("UICorner", n)).CornerRadius = UDim.new(0, 8) n.MouseButton1Click:Connect(function ()
                     local c = j.Text:gsub("^%s*(.-)%s*$", "%1")
                     if c == "" then
@@ -12182,7 +12126,7 @@ return (function (...)
                     (Instance.new("UICorner", g)).CornerRadius = UDim.new(0, UI.CardRadius)
                     local h = Instance.new("UIStroke", g) h.Color = UI.Stroke h.Thickness = 1
                     local i = Instance.new("TextLabel") i.Size = UDim2.new(1, - 64, 1, 0) i.Position = UDim2.new(0,
-                    10, 0, 0) i.BackgroundTransparency = 1 i.Text = d i.TextColor3 = UI.Text i.Font = UI.Font i.TextSize = 13 i.TextXAlignment = Enum.TextXAlignment.Left i.Parent = g
+                    10, 0, 0) i.BackgroundTransparency = 1 i.Text = d i.TextColor3 = UI.Text i.Font = Enum.Font.GothamMedium i.TextSize = 13 i.TextXAlignment = Enum.TextXAlignment.Left i.Parent = g
                     local j = createKeybindButton(g, f, function ()
                         if f == "ToggleUI" then
                             pcall(toggleUI)
@@ -12338,10 +12282,10 @@ return (function (...)
                     for c, f in ipairs(f) do
                         local g = Instance.new("Frame") g.Name = "HotkeyRow" g.Size = UDim2.new(1, 0, 0, 24) g.BackgroundTransparency = 1 g.Parent = Y
                         local h = Instance.new("TextLabel") h.Size = UDim2.new(0.65, 0, 1, 0) h.BackgroundTransparency = 1 h.Text = d[f.key] or f.key
-                        local i = f.val and (f.val ~= "None" and f.val ~= "") h.TextColor3 = i and UI.Text or UI.Muted h.Font = UI.Font h.TextSize = 11.5 h.TextXAlignment = Enum.TextXAlignment.Left h.Parent = g
+                        local i = f.val and (f.val ~= "None" and f.val ~= "") h.TextColor3 = i and UI.Text or UI.Muted h.Font = Enum.Font.GothamMedium h.TextSize = 11.5 h.TextXAlignment = Enum.TextXAlignment.Left h.Parent = g
                         local j = Instance.new("TextLabel") j.Size = UDim2.new(0.35, 0, 1, 0) j.Position = UDim2.new(0.65,
                         0, 0, 0) j.BackgroundTransparency = 1 j.Text = ((f.val and (f.val ~= "" and f.val ~= "None"))) and ((zc(f.val)):upper()) or "NONE" j.TextColor3 = ((f.val and
-                        (f.val ~= "" and f.val ~= "None"))) and UI.AccentCyan or UI.Muted j.Font = i and UI.Font or UI.Font j.TextSize = 11.5 j.TextXAlignment = Enum.TextXAlignment.Right j.Parent = g
+                        (f.val ~= "" and f.val ~= "None"))) and Color3.fromRGB(167, 173, 255) or UI.Muted j.Font = i and Enum.Font.GothamMedium or Enum.Font.GothamMedium j.TextSize = 11.5 j.TextXAlignment = Enum.TextXAlignment.Right j.Parent = g
                     end
                 end
                 bb() createButton(tabConfig, "Refresh Hotkey List", "Refresh", function () bb()
@@ -12387,13 +12331,13 @@ return (function (...)
                         for d, f in ipairs(l) do
                             local g = Instance.new("Frame") g.Size = UDim2.new(1, 0, 0, 18) g.BackgroundTransparency = 1 g.ZIndex = 999 g.Parent = c
                             local h = Instance.new("TextLabel") h.Size = UDim2.new(0.6, 0, 1, 0) h.BackgroundTransparency = 1 h.Text = k[f.key] or f.key h.TextColor3 = Color3.fromRGB(210,
-                            210, 220) h.Font = UI.Font h.TextSize = 10 h.TextXAlignment = Enum.TextXAlignment.Left h.ZIndex = 999 h.Parent = g
+                            210, 220) h.Font = Enum.Font.GothamMedium h.TextSize = 10 h.TextXAlignment = Enum.TextXAlignment.Left h.ZIndex = 999 h.Parent = g
                             local i = Instance.new("TextLabel") i.Size = UDim2.new(0.4, 0, 1, 0) i.Position = UDim2.new(0.6,
                             0, 0, 0) i.BackgroundTransparency = 1 i.Text = ((f.val and (f.val ~= "" and f.val ~= "None"))) and ((zc(f.val)):upper()) or "NONE" i.TextColor3 = ((f.val and
-                            (f.val ~= "" and f.val ~= "None"))) and UI.AccentCyan or UI.Muted i.Font = UI.Font i.TextSize = 10 i.TextXAlignment = Enum.TextXAlignment.Right i.ZIndex = 999 i.Parent = g
+                            (f.val ~= "" and f.val ~= "None"))) and Color3.fromRGB(167, 173, 255) or UI.Muted i.Font = Enum.Font.GothamMedium i.TextSize = 10 i.TextXAlignment = Enum.TextXAlignment.Right i.ZIndex = 999 i.Parent = g
                         end
                         if # l == 0 then
-                            local d = Instance.new("TextLabel") d.Size = UDim2.new(1, 0, 0, 16) d.BackgroundTransparency = 1 d.Text = "No hotkeys set" d.TextColor3 = UI.Muted d.Font = UI.Font d.TextSize = 10 d.ZIndex = 999 d.Parent = c
+                            local d = Instance.new("TextLabel") d.Size = UDim2.new(1, 0, 0, 16) d.BackgroundTransparency = 1 d.Text = "No hotkeys set" d.TextColor3 = UI.Muted d.Font = Enum.Font.GothamMedium d.TextSize = 10 d.ZIndex = 999 d.Parent = c
                         end
                         local m, n, o = false, nil, nil c.InputBegan:Connect(function (d)
                             if d.UserInputType == Enum.UserInputType.MouseButton1 or d.UserInputType == Enum.UserInputType.Touch then
@@ -12525,12 +12469,12 @@ return (function (...)
                         for d, f in ipairs(k) do
                             local g = Instance.new("Frame") g.Size = UDim2.new(1, 0, 0, 18) g.BackgroundTransparency = 1 g.ZIndex = 999 g.Parent = c
                             local h = Instance.new("TextLabel") h.Size = UDim2.new(0.65, 0, 1, 0) h.BackgroundTransparency = 1 h.Text = f h.TextColor3 = Color3.fromRGB(210,
-                            210, 220) h.Font = UI.Font h.TextSize = 10 h.TextXAlignment = Enum.TextXAlignment.Left h.TextTruncate = Enum.TextTruncate.AtEnd h.ZIndex = 999 h.Parent = g
+                            210, 220) h.Font = Enum.Font.GothamMedium h.TextSize = 10 h.TextXAlignment = Enum.TextXAlignment.Left h.TextTruncate = Enum.TextTruncate.AtEnd h.ZIndex = 999 h.Parent = g
                             local i = Instance.new("TextLabel") i.Size = UDim2.new(0.35, 0, 1, 0) i.Position = UDim2.new(0.65,
-                            0, 0, 0) i.BackgroundTransparency = 1 i.Text = "[ON]" i.TextColor3 = UI.AccentCyan i.Font = UI.Font i.TextSize = 10 i.TextXAlignment = Enum.TextXAlignment.Right i.ZIndex = 999 i.Parent = g
+                            0, 0, 0) i.BackgroundTransparency = 1 i.Text = "[ON]" i.TextColor3 = UI.AccentCyan i.Font = Enum.Font.GothamMedium i.TextSize = 10 i.TextXAlignment = Enum.TextXAlignment.Right i.ZIndex = 999 i.Parent = g
                         end
                         if # k == 0 then
-                            local d = Instance.new("TextLabel") d.Size = UDim2.new(1, 0, 0, 16) d.BackgroundTransparency = 1 d.Text = "No active features" d.TextColor3 = UI.Muted d.Font = UI.Font d.TextSize = 10 d.ZIndex = 999 d.Parent = c
+                            local d = Instance.new("TextLabel") d.Size = UDim2.new(1, 0, 0, 16) d.BackgroundTransparency = 1 d.Text = "No active features" d.TextColor3 = UI.Muted d.Font = Enum.Font.GothamMedium d.TextSize = 10 d.ZIndex = 999 d.Parent = c
                         end
                         local l, m, n = false, nil, nil c.InputBegan:Connect(function (d)
                             if d.UserInputType == Enum.UserInputType.MouseButton1 or d.UserInputType == Enum.UserInputType.Touch then
@@ -12612,12 +12556,12 @@ return (function (...)
                         for d, f in ipairs(k) do
                             local g = Instance.new("Frame") g.Size = UDim2.new(1, 0, 0, 18) g.BackgroundTransparency = 1 g.ZIndex = 999 g.Parent = c
                             local h = Instance.new("TextLabel") h.Size = UDim2.new(0.65, 0, 1, 0) h.BackgroundTransparency = 1 h.Text = f.name h.TextColor3 = Color3.fromRGB(210,
-                            210, 220) h.Font = UI.Font h.TextSize = 10 h.TextXAlignment = Enum.TextXAlignment.Left h.TextTruncate = Enum.TextTruncate.AtEnd h.ZIndex = 999 h.Parent = g
+                            210, 220) h.Font = Enum.Font.GothamMedium h.TextSize = 10 h.TextXAlignment = Enum.TextXAlignment.Left h.TextTruncate = Enum.TextTruncate.AtEnd h.ZIndex = 999 h.Parent = g
                             local i = Instance.new("TextLabel") i.Size = UDim2.new(0.35, 0, 1, 0) i.Position = UDim2.new(0.65,
-                            0, 0, 0) i.BackgroundTransparency = 1 i.Text = f.tag i.TextColor3 = f.color i.Font = UI.Font i.TextSize = 10 i.TextXAlignment = Enum.TextXAlignment.Right i.ZIndex = 999 i.Parent = g
+                            0, 0, 0) i.BackgroundTransparency = 1 i.Text = f.tag i.TextColor3 = f.color i.Font = Enum.Font.GothamMedium i.TextSize = 10 i.TextXAlignment = Enum.TextXAlignment.Right i.ZIndex = 999 i.Parent = g
                         end
                         if # k == 0 then
-                            local d = Instance.new("TextLabel") d.Size = UDim2.new(1, 0, 0, 16) d.BackgroundTransparency = 1 d.Text = "No spectators" d.TextColor3 = UI.Muted d.Font = UI.Font d.TextSize = 10 d.ZIndex = 999 d.Parent = c
+                            local d = Instance.new("TextLabel") d.Size = UDim2.new(1, 0, 0, 16) d.BackgroundTransparency = 1 d.Text = "No spectators" d.TextColor3 = UI.Muted d.Font = Enum.Font.GothamMedium d.TextSize = 10 d.ZIndex = 999 d.Parent = c
                         end
                         local l, m, n = false, nil, nil c.InputBegan:Connect(function (d)
                             if d.UserInputType == Enum.UserInputType.MouseButton1 or d.UserInputType == Enum.UserInputType.Touch then
@@ -12650,7 +12594,7 @@ return (function (...)
                 (Instance.new("UIStroke", cb)).Color = UI.Stroke
                 local db = Instance.new("TextButton") db.Size = UDim2.new(1, - 24, 0, 26) db.Position = UDim2.new(0,
                 12, 0, 11) db.BackgroundColor3 = UI.Danger db.Text = "RESET TO DEFAULT SETTINGS" db.TextColor3 = Color3.fromRGB(255,
-                255, 255) db.Font = UI.Font db.TextSize = 11.5 db.AutoButtonColor = false db.Parent = cb;
+                255, 255) db.Font = Enum.Font.GothamMedium db.TextSize = 11.5 db.AutoButtonColor = false db.Parent = cb;
                 (Instance.new("UICorner", db)).CornerRadius = UDim.new(0, 8)
                 local eb = Instance.new("UIStroke", db) eb.Color = UI.Stroke eb.Thickness = 0.5 db.MouseEnter:Connect(function ()(TweenService:Create(db,
                     TweenInfo.new(0.15), {["BackgroundColor3"] = Color3.fromRGB(255, 100, 120)})):Play()
@@ -12666,7 +12610,7 @@ return (function (...)
                 (Instance.new("UIStroke", fb)).Color = UI.Stroke
                 local gb = Instance.new("TextButton") gb.Size = UDim2.new(1, - 24, 0, 26) gb.Position = UDim2.new(0,
                 12, 0, 11) gb.BackgroundColor3 = Color3.fromRGB(40, 40, 40) gb.Text = "UNLOAD SCRIPT & DESTROY UI" gb.TextColor3 = Color3.fromRGB(255,
-                255, 255) gb.Font = UI.Font gb.TextSize = 11.5 gb.AutoButtonColor = false gb.Parent = fb;
+                255, 255) gb.Font = Enum.Font.GothamMedium gb.TextSize = 11.5 gb.AutoButtonColor = false gb.Parent = fb;
                 (Instance.new("UICorner", gb)).CornerRadius = UDim.new(0, 8)
                 local hb = Instance.new("UIStroke", gb) hb.Color = UI.Stroke hb.Thickness = 0.5 gb.MouseEnter:Connect(function ()(TweenService:Create(gb,
                     TweenInfo.new(0.15), {["BackgroundColor3"] = Color3.fromRGB(60, 60, 60)})):Play()
@@ -12914,7 +12858,7 @@ return (function (...)
             local i = Instance.new("Frame") i.Size = UDim2.new(0, 3, 1, - 6) i.Position = UDim2.new(0, 4, 0, 3) i.BackgroundColor3 = f i.BorderSizePixel = 0 i.Parent = g;
             (Instance.new("UICorner", i)).CornerRadius = UDim.new(0, 1.5)
             local j = Instance.new("TextLabel") j.Size = UDim2.new(1, - 16, 1, 0) j.Position = UDim2.new(0, 12, 0,
-            0) j.BackgroundTransparency = 1 j.Text = string.format("%s  [%dm]", c.label, c.dist) j.TextColor3 = f j.Font = UI.Font j.TextSize = 11 j.TextXAlignment = Enum.TextXAlignment.Left j.Parent = g g.MouseEnter:Connect(function ()(TweenService:Create(g,
+            0) j.BackgroundTransparency = 1 j.Text = string.format("%s  [%dm]", c.label, c.dist) j.TextColor3 = f j.Font = Enum.Font.GothamMedium j.TextSize = 11 j.TextXAlignment = Enum.TextXAlignment.Left j.Parent = g g.MouseEnter:Connect(function ()(TweenService:Create(g,
                 TweenInfo.new(0.1), {["BackgroundColor3"] = UI.HoverCard})):Play()
             end) g.MouseLeave:Connect(function ()(TweenService:Create(g, TweenInfo.new(0.1), {["BackgroundColor3"] = UI.Card})):Play()
             end) g.MouseButton1Click:Connect(function ()
@@ -13098,7 +13042,7 @@ return (function (...)
             end))
         end
         local Uc = Instance.new("TextButton") Uc.Name = "ResizeHandle" Uc.AnchorPoint = Vector2.new(1, 1) Uc.Size = UDim2.new(0,
-        115, 0, 22) Uc.Position = UDim2.new(1, - 10, 1, - 10) Uc.BackgroundColor3 = UI.Elevated Uc.BackgroundTransparency = 0.3 Uc.Text = "\226\164\161 Drag to Resize" Uc.TextColor3 = UI.TextSub Uc.Font = UI.Font Uc.TextSize = 10 Uc.AutoButtonColor = false Uc.Active = true Uc.ZIndex = 100 Uc.Parent = mainFrame
+        115, 0, 22) Uc.Position = UDim2.new(1, - 10, 1, - 10) Uc.BackgroundColor3 = UI.Elevated Uc.BackgroundTransparency = 0.3 Uc.Text = "\226\164\161 Drag to Resize" Uc.TextColor3 = UI.TextSub Uc.Font = Enum.Font.GothamMedium Uc.TextSize = 10 Uc.AutoButtonColor = false Uc.Active = true Uc.ZIndex = 100 Uc.Parent = mainFrame
         local Vc = Instance.new("UICorner", Uc) Vc.CornerRadius = UDim.new(0, 8)
         local Wc = Instance.new("UIStroke", Uc) Wc.Color = UI.Stroke Wc.Thickness = 1.2 Uc.MouseEnter:Connect(function ()(TweenService:Create(Uc,
             TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {["Size"] = UDim2.new(0, 121, 0,
@@ -15919,9 +15863,9 @@ return (function (...)
                         else
                             if c < i then
                                 local d = math.ceil(i - c) g.Text = "COOLDOWN\n" ..(tostring(d) .."s") g.TextColor3 = Color3.fromRGB(255,
-                                60, 60) g.Font = UI.Font g.Visible = true
+                                60, 60) g.Font = Enum.Font.GothamMedium g.Visible = true
                             else
-                                g.Text = "READY!" g.TextColor3 = Color3.fromRGB(0, 255, 120) g.Font = UI.Font g.Visible = true
+                                g.Text = "READY!" g.TextColor3 = Color3.fromRGB(0, 255, 120) g.Font = Enum.Font.GothamMedium g.Visible = true
                             end
                         end
                     end
@@ -15943,9 +15887,9 @@ return (function (...)
                         else
                             if c < i then
                                 local d = math.ceil(i - c) f.Text = "COOLDOWN:" ..(tostring(d) .."s") f.TextColor3 = Color3.fromRGB(255,
-                                60, 60) f.Font = UI.Font f.Visible = true
+                                60, 60) f.Font = Enum.Font.GothamMedium f.Visible = true
                             else
-                                f.Text = "READY!" f.TextColor3 = Color3.fromRGB(0, 255, 120) f.Font = UI.Font f.Visible = true
+                                f.Text = "READY!" f.TextColor3 = Color3.fromRGB(0, 255, 120) f.Font = Enum.Font.GothamMedium f.Visible = true
                             end
                         end
                     end
@@ -16017,9 +15961,9 @@ return (function (...)
                             end
                             if c < gd then
                                 local d = math.ceil(gd - c) g.Text = "FLOWSTATE:" ..(tostring(d) .."s") g.TextColor3 = Color3.fromRGB(255,
-                                60, 60) g.Font = UI.Font g.Visible = true
+                                60, 60) g.Font = Enum.Font.GothamMedium g.Visible = true
                             else
-                                g.Text = "FLOWSTATE:READY" g.TextColor3 = Color3.fromRGB(0, 255, 120) g.Font = UI.Font g.Visible = true
+                                g.Text = "FLOWSTATE:READY" g.TextColor3 = Color3.fromRGB(0, 255, 120) g.Font = Enum.Font.GothamMedium g.Visible = true
                             end
                         else
                             if g then
@@ -16048,7 +15992,7 @@ return (function (...)
                             local g = d:FindFirstChild("VD_FlowstateFloatingUI", true)
                             if not g then
                                 g = Instance.new("TextLabel") g.Name = "VD_FlowstateFloatingUI" g.BackgroundTransparency = 1 g.TextXAlignment = Enum.TextXAlignment.Center g.TextYAlignment = Enum.TextYAlignment.Center g.TextSize = m and
-                                11 or 13 g.TextStrokeTransparency = 0 g.TextStrokeColor3 = Color3.fromRGB(0, 0, 0) g.Font = UI.Font
+                                11 or 13 g.TextStrokeTransparency = 0 g.TextStrokeColor3 = Color3.fromRGB(0, 0, 0) g.Font = Enum.Font.GothamMedium
                             end
                             if f and f.Visible then
                                 pcall(function () f.ClipsDescendants = false
@@ -17826,7 +17770,7 @@ return (function (...)
                                 c = Instance.new("TextButton") c.Name = "VD_StopHopButton" c.Size = UDim2.new(0, 200, 0,
                                 40) c.Position = UDim2.new(0.5, - 100, 0.15, 0) c.BackgroundColor3 = Color3.fromRGB(15,
                                 15, 15) c.BackgroundTransparency = 0.8 c.Text = "STOP AUTO HOP" c.TextColor3 = Color3.fromRGB(255,
-                                60, 60) c.Font = UI.Font c.TextSize = 16 c.TextStrokeTransparency = 0 c.TextStrokeColor3 = Color3.fromRGB(0,
+                                60, 60) c.Font = Enum.Font.GothamMedium c.TextSize = 16 c.TextStrokeTransparency = 0 c.TextStrokeColor3 = Color3.fromRGB(0,
                                 0, 0) c.AutoButtonColor = false c.Active = true c.ZIndex = 9999
                                 local d = Instance.new("UICorner", c) d.CornerRadius = UDim.new(0, 8)
                                 local g = Instance.new("UIStroke", c) g.Color = Color3.fromRGB(255, 60, 60) g.Thickness = 1.5 g.ApplyStrokeMode = Enum.ApplyStrokeMode.Border c.MouseEnter:Connect(function () c.BackgroundTransparency = 0.5 g.Color = Color3.fromRGB(255,
@@ -18301,7 +18245,7 @@ return (function (...)
                     local d = Instance.new("TextButton") d.Name = "AimbotButton" d.Size = UDim2.new(0, 75, 0, 75) d.Position = UDim2.new(0.8,
                     - 37, 0.55, - 37) d.BackgroundColor3 = db and Color3.fromRGB(0, 180, 255) or Color3.fromRGB(0, 0,
                     0) d.BackgroundTransparency = db and 0.3 or 0.5 d.Text = "AIM" d.TextColor3 = Color3.fromRGB(255,
-                    255, 255) d.Font = UI.Font d.TextSize = 16 d.Parent = c
+                    255, 255) d.Font = Enum.Font.GothamMedium d.TextSize = 16 d.Parent = c
                     local f = Instance.new("UICorner") f.CornerRadius = UDim.new(0.5, 0) f.Parent = d
                     local g = Instance.new("UIStroke") g.Thickness = 2 g.Color = Color3.fromRGB(255, 255, 255) g.Transparency = 0.3 g.Parent = d
                     local h = nil
@@ -19075,11 +19019,11 @@ return (function (...)
                     r = Instance.new("ScreenGui") r.Name = "VD_MobileWeaponHUD" r.ResetOnSpawn = false r.DisplayOrder = 99996 pcall(function () r.IgnoreGuiInset = true
                     end) r.Parent = k s = Instance.new("TextButton") s.Name = "MobileAimButton" s.Size = UDim2.new(0,
                     56, 0, 56) s.Position = UDim2.new(1, - 145, 1, - 190) s.BackgroundColor3 = Color3.fromRGB(20, 22,
-                    30) s.BackgroundTransparency = 0.25 s.Text = "AIM" s.TextColor3 = Color3.fromRGB(200, 205, 220) s.Font = UI.Font s.TextSize = 13 s.AutoButtonColor = false s.Parent = r;
+                    30) s.BackgroundTransparency = 0.25 s.Text = "AIM" s.TextColor3 = Color3.fromRGB(200, 205, 220) s.Font = Enum.Font.GothamMedium s.TextSize = 13 s.AutoButtonColor = false s.Parent = r;
                     (Instance.new("UICorner", s)).CornerRadius = UDim.new(0.5, 0)
                     local c = Instance.new("UIStroke", s) c.Color = UI.StrokeDim c.Thickness = 1.2 t = Instance.new("TextButton") t.Name = "MobileFireButton" t.Size = UDim2.new(0,
                     64, 0, 64) t.Position = UDim2.new(1, - 80, 1, - 195) t.BackgroundColor3 = Color3.fromRGB(30, 18,
-                    20) t.BackgroundTransparency = 0.25 t.Text = "FIRE" t.TextColor3 = Color3.fromRGB(255, 100, 100) t.Font = UI.Font t.TextSize = 14 t.AutoButtonColor = false t.Parent = r;
+                    20) t.BackgroundTransparency = 0.25 t.Text = "FIRE" t.TextColor3 = Color3.fromRGB(255, 100, 100) t.Font = Enum.Font.GothamMedium t.TextSize = 14 t.AutoButtonColor = false t.Parent = r;
                     (Instance.new("UICorner", t)).CornerRadius = UDim.new(0.5, 0)
                     local d = Instance.new("UIStroke", t) d.Color = Color3.fromRGB(180, 50, 50) d.Thickness = 1.2
                     local function g(c)
@@ -19349,7 +19293,7 @@ return (function (...)
                         local d = Instance.new("TextButton") d.Name = "AimAssistButton" d.Size = UDim2.new(0, 75, 0,
                         75) d.Position = UDim2.new(0.85, - 37, 0.4, - 37) d.BackgroundColor3 = j and Color3.fromRGB(0,
                         220, 255) or Color3.fromRGB(15, 15, 25) d.BackgroundTransparency = j and 0.25 or 0.5 d.Text = "\240\159\142\175 AIM" d.TextColor3 = Color3.fromRGB(255,
-                        255, 255) d.Font = UI.Font d.TextSize = 15 d.Parent = c
+                        255, 255) d.Font = Enum.Font.GothamMedium d.TextSize = 15 d.Parent = c
                         local f = Instance.new("UICorner", d) f.CornerRadius = UDim.new(0.5, 0)
                         local g = Instance.new("UIStroke", d) g.Thickness = 2 g.Color = Color3.fromRGB(255, 255, 255) g.Transparency = 0.3
                         local h = nil
@@ -19772,21 +19716,21 @@ return (function (...)
                 (Instance.new("UICorner", g)).CornerRadius = UDim.new(0, UI.Radius)
                 local h = Instance.new("UIStroke", g) h.Color = UI.Accent h.Thickness = 1.2 h.Transparency = 0.35
                 local i = Instance.new("TextLabel") i.Size = UDim2.new(1, 0, 0, 30) i.Position = UDim2.new(0, 0,
-                0, 15) i.BackgroundTransparency = 1 i.Text = "Suggestions & Feedback" i.TextColor3 = UI.Accent i.Font = UI.Font i.TextSize = 16 i.ZIndex = 11 i.Parent = g
+                0, 15) i.BackgroundTransparency = 1 i.Text = "Suggestions & Feedback" i.TextColor3 = UI.Accent i.Font = Enum.Font.GothamMedium i.TextSize = 16 i.ZIndex = 11 i.Parent = g
                 local j = Instance.new("TextLabel") j.Size = UDim2.new(1, - 30, 0, 28) j.Position = UDim2.new(0,
-                15, 0, 42) j.BackgroundTransparency = 1 j.Text = "Help us improve! Write your ideas or bug reports here:" j.TextColor3 = UI.TextSub j.Font = UI.Font j.TextSize = 11.5 j.TextWrapped = true j.TextXAlignment = Enum.TextXAlignment.Center j.ZIndex = 11 j.Parent = g
+                15, 0, 42) j.BackgroundTransparency = 1 j.Text = "Help us improve! Write your ideas or bug reports here:" j.TextColor3 = UI.TextSub j.Font = Enum.Font.GothamMedium j.TextSize = 11.5 j.TextWrapped = true j.TextXAlignment = Enum.TextXAlignment.Center j.ZIndex = 11 j.Parent = g
                 local k = Instance.new("Frame") k.Size = UDim2.new(1, - 30, 0, 95) k.Position = UDim2.new(0, 15,
                 0, 78) k.BackgroundColor3 = UI.Elevated k.BorderSizePixel = 0 k.ZIndex = 11 k.Parent = g;
                 (Instance.new("UICorner", k)).CornerRadius = UDim.new(0, 8)
                 local l = Instance.new("UIStroke", k) l.Color = UI.Stroke l.Thickness = 1
                 local m = Instance.new("TextBox") m.Size = UDim2.new(1, - 16, 1, - 12) m.Position = UDim2.new(0,
-                8, 0, 6) m.BackgroundTransparency = 1 m.Text = "" m.PlaceholderText = "Type your suggestion here..." m.PlaceholderColor3 = UI.Muted m.TextColor3 = UI.Text m.Font = UI.Font m.TextSize = 12 m.TextWrapped = true m.MultiLine = true m.ClearTextOnFocus = false m.TextXAlignment = Enum.TextXAlignment.Left m.TextYAlignment = Enum.TextYAlignment.Top m.ZIndex = 12 m.Parent = k
+                8, 0, 6) m.BackgroundTransparency = 1 m.Text = "" m.PlaceholderText = "Type your suggestion here..." m.PlaceholderColor3 = UI.Muted m.TextColor3 = UI.Text m.Font = Enum.Font.GothamMedium m.TextSize = 12 m.TextWrapped = true m.MultiLine = true m.ClearTextOnFocus = false m.TextXAlignment = Enum.TextXAlignment.Left m.TextYAlignment = Enum.TextYAlignment.Top m.ZIndex = 12 m.Parent = k
                 local n = Instance.new("TextButton") n.Size = UDim2.new(0, 110, 0, 30) n.Position = UDim2.new(0.5,
-                - 120, 1, - 45) n.BackgroundColor3 = UI.Accent n.TextColor3 = Color3.fromRGB(255, 255, 255) n.Font = UI.Font n.TextSize = 13 n.Text = "Submit" n.AutoButtonColor = false n.ZIndex = 11 n.Parent = g;
+                - 120, 1, - 45) n.BackgroundColor3 = UI.Accent n.TextColor3 = Color3.fromRGB(255, 255, 255) n.Font = Enum.Font.GothamMedium n.TextSize = 13 n.Text = "Submit" n.AutoButtonColor = false n.ZIndex = 11 n.Parent = g;
                 (Instance.new("UICorner", n)).CornerRadius = UDim.new(0, 8)
                 local o = Instance.new("UIStroke", n) o.Color = UI.Stroke
                 local p = Instance.new("TextButton") p.Size = UDim2.new(0, 110, 0, 30) p.Position = UDim2.new(0.5,
-                10, 1, - 45) p.BackgroundColor3 = UI.Elevated p.TextColor3 = UI.Text p.Font = UI.Font p.TextSize = 13 p.Text = "Close" p.ZIndex = 11 p.Parent = g;
+                10, 1, - 45) p.BackgroundColor3 = UI.Elevated p.TextColor3 = UI.Text p.Font = Enum.Font.GothamMedium p.TextSize = 13 p.Text = "Close" p.ZIndex = 11 p.Parent = g;
                 (Instance.new("UICorner", p)).CornerRadius = UDim.new(0, 8)
                 local q = Instance.new("UIStroke", p) q.Color = UI.Stroke n.MouseEnter:Connect(function ()(TweenService:Create(n,
                     TweenInfo.new(0.15), {["BackgroundColor3"] = UI.HoverCard})):Play()
@@ -19802,7 +19746,7 @@ return (function (...)
                     1, - 80) r.BackgroundColor3 = UI.Elevated r.Text = "" r.ZIndex = 11 r.Parent = g;
                     (Instance.new("UICorner", r)).CornerRadius = UDim.new(0, 4)
                     local c = Instance.new("UIStroke", r) c.Color = UI.Stroke s = Instance.new("TextLabel") s.Size = UDim2.new(0,
-                    200, 0, 16) s.Position = UDim2.new(0.5, - 87, 1, - 80) s.BackgroundTransparency = 1 s.Text = "Don't show again on startup" s.TextColor3 = UI.Muted s.Font = UI.Font s.TextSize = 11 s.TextXAlignment = Enum.TextXAlignment.Left s.ZIndex = 11 s.Parent = g
+                    200, 0, 16) s.Position = UDim2.new(0.5, - 87, 1, - 80) s.BackgroundTransparency = 1 s.Text = "Don't show again on startup" s.TextColor3 = UI.Muted s.Font = Enum.Font.GothamMedium s.TextSize = 11 s.TextXAlignment = Enum.TextXAlignment.Left s.ZIndex = 11 s.Parent = g
                     local d = false
                     local function h() d = not d r.Text = d and "\226\156\147" or "" r.TextColor3 = UI.AccentGreen f.HideSuggestion = d savePopupPreferences()
                     end
@@ -19848,11 +19792,11 @@ return (function (...)
                 (Instance.new("UICorner", d)).CornerRadius = UDim.new(0, UI.Radius)
                 local g = Instance.new("UIStroke", d) g.Color = UI.AccentCyan g.Thickness = 1.2 g.Transparency = 0.35
                 local h = Instance.new("TextLabel") h.Size = UDim2.new(1, 0, 0, 30) h.Position = UDim2.new(0, 0,
-                0, 15) h.BackgroundTransparency = 1 h.Text = "Configuration Tip" h.TextColor3 = UI.AccentCyan h.Font = UI.Font h.TextSize = 16 h.ZIndex = 11 h.Parent = d
+                0, 15) h.BackgroundTransparency = 1 h.Text = "Configuration Tip" h.TextColor3 = UI.AccentCyan h.Font = Enum.Font.GothamMedium h.TextSize = 16 h.ZIndex = 11 h.Parent = d
                 local i = Instance.new("TextLabel") i.Size = UDim2.new(1, - 30, 0, 110) i.Position = UDim2.new(0,
-                15, 0, 50) i.BackgroundTransparency = 1 i.Text = "To ensure maximum performance and clean execution, the script now starts with default settings on every launch.\n\nYou can save your custom settings and load them anytime using the 'Configs' tab in the sidebar!" i.TextColor3 = UI.TextSub i.Font = UI.Font i.TextSize = 12 i.TextWrapped = true i.TextXAlignment = Enum.TextXAlignment.Center i.TextYAlignment = Enum.TextYAlignment.Top i.ZIndex = 11 i.Parent = d
+                15, 0, 50) i.BackgroundTransparency = 1 i.Text = "To ensure maximum performance and clean execution, the script now starts with default settings on every launch.\n\nYou can save your custom settings and load them anytime using the 'Configs' tab in the sidebar!" i.TextColor3 = UI.TextSub i.Font = Enum.Font.GothamMedium i.TextSize = 12 i.TextWrapped = true i.TextXAlignment = Enum.TextXAlignment.Center i.TextYAlignment = Enum.TextYAlignment.Top i.ZIndex = 11 i.Parent = d
                 local j = Instance.new("TextButton") j.Size = UDim2.new(0, 100, 0, 30) j.Position = UDim2.new(0.5,
-                - 50, 1, - 45) j.BackgroundColor3 = UI.Accent j.TextColor3 = Color3.fromRGB(255, 255, 255) j.Font = UI.Font j.TextSize = 13 j.Text = "Got it" j.ZIndex = 11 j.Parent = d;
+                - 50, 1, - 45) j.BackgroundColor3 = UI.Accent j.TextColor3 = Color3.fromRGB(255, 255, 255) j.Font = Enum.Font.GothamMedium j.TextSize = 13 j.Text = "Got it" j.ZIndex = 11 j.Parent = d;
                 (Instance.new("UICorner", j)).CornerRadius = UDim.new(0, 8)
                 local k = Instance.new("UIStroke", j) k.Color = UI.Stroke j.MouseEnter:Connect(function ()(TweenService:Create(j,
                     TweenInfo.new(0.15), {["BackgroundColor3"] = UI.HoverCard})):Play()
@@ -19863,7 +19807,7 @@ return (function (...)
                 (Instance.new("UICorner", l)).CornerRadius = UDim.new(0, 4)
                 local m = Instance.new("UIStroke", l) m.Color = UI.Stroke
                 local n = Instance.new("TextLabel") n.Size = UDim2.new(0, 200, 0, 16) n.Position = UDim2.new(0.5,
-                - 87, 1, - 80) n.BackgroundTransparency = 1 n.Text = "Don't show again on startup" n.TextColor3 = UI.Muted n.Font = UI.Font n.TextSize = 11 n.TextXAlignment = Enum.TextXAlignment.Left n.ZIndex = 11 n.Parent = d
+                - 87, 1, - 80) n.BackgroundTransparency = 1 n.Text = "Don't show again on startup" n.TextColor3 = UI.Muted n.Font = Enum.Font.GothamMedium n.TextSize = 11 n.TextXAlignment = Enum.TextXAlignment.Left n.ZIndex = 11 n.Parent = d
                 local o = false
                 local function p() o = not o l.Text = o and "\226\156\147" or "" l.TextColor3 = UI.AccentGreen f.HideConfigsInfo = o savePopupPreferences()
                 end
@@ -19893,7 +19837,7 @@ return (function (...)
                         return c
                     end
                 end
-                local g = { {["version"] = "1.0"; ["date"] = "2026-12-12"; ["changes"] = { "[-] Removed Config system (profiles, save/load, import/export)", "[-] Removed Config Hub tab (online config sharing)", "[-] Removed team-based config auto-switcher", "[*] Config tab renamed to Settings (theme, keybinds, overlays kept)", "[*] Script now always starts with default settings", "[*] Rebranded to AURORA X", "[*] NEW interface v2: labeled sidebar, brand block, accent tab states", "[+] Interface v3 rebuilt in Pulse Hub (Nova) style: ambient backdrop, labeled sidebar with search, Nova rows, glass fields, pill switches", "[*] Loading screen polished (logo glow, Nova progress)", "[*] Unified corner scale: window 14 / cards 10 / fields 8 / pills round", "[*] Version 1.0"}}; {["version"] = "v1.6.5";
+                local g = { {["version"] = "1.0"; ["date"] = "2026-12-12"; ["changes"] = { "[-] Removed Config system (profiles, save/load, import/export)", "[-] Removed Config Hub tab (online config sharing)", "[-] Removed team-based config auto-switcher", "[*] Config tab renamed to Settings (theme, keybinds, overlays kept)", "[*] Script now always starts with default settings", "[*] Rebranded to AURORA X", "[*] Redesigned loading screen (logo, aurora gradient, progress + status)", "[*] NEW interface v2: labeled sidebar rail, brand logo chip, accent tab states", "[*] Pro controls: pill toggle switches, gradient sliders, pill keybinds, accent hovers", "[*] Unified corner scale: window 16 / cards 10 / controls 8 / pills round", "[*] Version 1.0"}}; {["version"] = "v1.6.5";
                 ["date"] = "2026-09-06";
                 ["changes"] = { "[+] Added Custom Speed Keybinds", "[/] Quick Map Teleports doesnt say anymre ' No map objects scanned yet.'",
                 "[/] Fixed Themes changing custom background color", "[/] Speed Boost is now (0.01) sensitive, and can be set manually"}};
@@ -20165,9 +20109,9 @@ return (function (...)
                 (Instance.new("UICorner", h)).CornerRadius = UDim.new(0, UI.Radius)
                 local i = Instance.new("UIStroke", h) i.Color = UI.Stroke i.Thickness = 1.2 i.Transparency = 0.35
                 local j = Instance.new("TextLabel") j.Size = UDim2.new(1, 0, 0, 30) j.Position = UDim2.new(0, 0,
-                0, 10) j.BackgroundTransparency = 1 j.Text = "Changelog" j.TextColor3 = UI.Accent j.Font = UI.Font j.TextSize = 18 j.ZIndex = 11 j.Parent = h
+                0, 10) j.BackgroundTransparency = 1 j.Text = "Changelog" j.TextColor3 = UI.Accent j.Font = Enum.Font.GothamMedium j.TextSize = 18 j.ZIndex = 11 j.Parent = h
                 local k = Instance.new("TextLabel") k.Size = UDim2.new(1, 0, 0, 18) k.Position = UDim2.new(0, 0,
-                0, 38) k.BackgroundTransparency = 1 k.Text = "Violence District" k.TextColor3 = UI.Muted k.Font = UI.Font k.TextSize = 13 k.ZIndex = 11 k.Parent = h
+                0, 38) k.BackgroundTransparency = 1 k.Text = "Violence District" k.TextColor3 = UI.Muted k.Font = Enum.Font.GothamMedium k.TextSize = 13 k.ZIndex = 11 k.Parent = h
                 local l = Instance.new("ScrollingFrame") l.Size = UDim2.new(1, - 20, 1, - 150) l.Position = UDim2.new(0,
                 10, 0, 65) l.BackgroundTransparency = 1 l.BorderSizePixel = 0 l.ScrollBarThickness = 3 l.ScrollBarImageColor3 = UI.Accent l.ScrollBarImageTransparency = 0.3 l.ZIndex = 11 l.Parent = h
                 local m = Instance.new("UIListLayout") m.Padding = UDim.new(0, 6) m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = l;
@@ -20176,24 +20120,24 @@ return (function (...)
                 end)
                 for c, f in ipairs(g) do
                     local g = Instance.new("Frame") g.Size = UDim2.new(1, 0, 0, 20) g.BackgroundTransparency = 1 g.ZIndex = 11 g.Parent = l
-                    local h = Instance.new("TextLabel") h.Size = UDim2.new(0, 60, 1, 0) h.BackgroundTransparency = 1 h.Text = f.version h.TextColor3 = UI.Accent h.Font = UI.Font h.TextSize = 13 h.TextXAlignment = Enum.TextXAlignment.Left h.ZIndex = 11 h.Parent = g
+                    local h = Instance.new("TextLabel") h.Size = UDim2.new(0, 60, 1, 0) h.BackgroundTransparency = 1 h.Text = f.version h.TextColor3 = UI.Accent h.Font = Enum.Font.GothamMedium h.TextSize = 13 h.TextXAlignment = Enum.TextXAlignment.Left h.ZIndex = 11 h.Parent = g
                     local i = Instance.new("TextLabel") i.Size = UDim2.new(0, 70, 1, 0) i.Position = UDim2.new(0,
-                    65, 0, 0) i.BackgroundTransparency = 1 i.Text = f.date i.TextColor3 = UI.Muted i.Font = UI.Font i.TextSize = 12 i.TextXAlignment = Enum.TextXAlignment.Left i.ZIndex = 11 i.Parent = g
+                    65, 0, 0) i.BackgroundTransparency = 1 i.Text = f.date i.TextColor3 = UI.Muted i.Font = Enum.Font.GothamMedium i.TextSize = 12 i.TextXAlignment = Enum.TextXAlignment.Left i.ZIndex = 11 i.Parent = g
                     local j = ""
                     for c, f in ipairs(f.changes) do
                         j = j ..(d(f) .."<br />")
                     end
                     local k = Instance.new("TextLabel") k.Size = UDim2.new(1, - 140, 0, 0) k.Position = UDim2.new(0,
-                    140, 0, 0) k.BackgroundTransparency = 1 k.RichText = true k.Text = j k.TextColor3 = UI.Text k.Font = UI.Font k.TextSize = 12.5 k.TextXAlignment = Enum.TextXAlignment.Left k.TextYAlignment = Enum.TextYAlignment.Top k.ZIndex = 11 k.Parent = g k.Size = UDim2.new(1,
+                    140, 0, 0) k.BackgroundTransparency = 1 k.RichText = true k.Text = j k.TextColor3 = UI.Text k.Font = Enum.Font.GothamMedium k.TextSize = 12.5 k.TextXAlignment = Enum.TextXAlignment.Left k.TextYAlignment = Enum.TextYAlignment.Top k.ZIndex = 11 k.Parent = g k.Size = UDim2.new(1,
                     - 140, 0, math.max(20, k.TextBounds.Y + 4)) g.Size = UDim2.new(1, 0, 0, k.TextBounds.Y + 4)
                 end
                 local n = Instance.new("TextButton") n.Size = UDim2.new(0, 100, 0, 30) n.Position = UDim2.new(0,
-                20, 1, - 45) n.BackgroundColor3 = UI.Elevated n.TextColor3 = UI.Text n.Font = UI.Font n.TextSize = 13 n.Text = "Got it" n.ZIndex = 11 n.Parent = h;
+                20, 1, - 45) n.BackgroundColor3 = UI.Elevated n.TextColor3 = UI.Text n.Font = Enum.Font.GothamMedium n.TextSize = 13 n.Text = "Got it" n.ZIndex = 11 n.Parent = h;
                 (Instance.new("UICorner", n)).CornerRadius = UDim.new(0, 8)
                 local o = Instance.new("UIStroke", n) o.Color = UI.Stroke
                 local p = Instance.new("TextButton") p.Size = UDim2.new(0, 120, 0, 30) p.Position = UDim2.new(1,
                 - 140, 1, - 45) p.BackgroundColor3 = Color3.fromRGB(88, 101, 242) p.TextColor3 = Color3.fromRGB(255,
-                255, 255) p.Font = UI.Font p.TextSize = 13 p.Text = "Join Telegram" p.ZIndex = 11 p.Parent = h;
+                255, 255) p.Font = Enum.Font.GothamMedium p.TextSize = 13 p.Text = "Join Telegram" p.ZIndex = 11 p.Parent = h;
                 (Instance.new("UICorner", p)).CornerRadius = UDim.new(0, 8) p.MouseButton1Click:Connect(function ()
                     local c = "https://t.me/gethypnosis"
                     local d = (syn and syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
@@ -20222,7 +20166,7 @@ return (function (...)
                 (Instance.new("UICorner", q)).CornerRadius = UDim.new(0, 4)
                 local r = Instance.new("UIStroke", q) r.Color = UI.Stroke
                 local s = Instance.new("TextLabel") s.Size = UDim2.new(0, 200, 0, 16) s.Position = UDim2.new(0.5,
-                - 87, 1, - 80) s.BackgroundTransparency = 1 s.Text = "Don't show again on startup" s.TextColor3 = UI.Muted s.Font = UI.Font s.TextSize = 11 s.TextXAlignment = Enum.TextXAlignment.Left s.ZIndex = 11 s.Parent = h
+                - 87, 1, - 80) s.BackgroundTransparency = 1 s.Text = "Don't show again on startup" s.TextColor3 = UI.Muted s.Font = Enum.Font.GothamMedium s.TextSize = 11 s.TextXAlignment = Enum.TextXAlignment.Left s.ZIndex = 11 s.Parent = h
                 local t = false
                 local function u() t = not t q.Text = t and "\226\156\147" or "" q.TextColor3 = UI.AccentGreen f.HideChangelog = t savePopupPreferences()
                 end
@@ -20246,11 +20190,11 @@ return (function (...)
                 (Instance.new("UICorner", d)).CornerRadius = UDim.new(0, UI.Radius)
                 local g = Instance.new("UIStroke", d) g.Color = UI.AccentCyan g.Thickness = 1.2 g.Transparency = 0.35
                 local h = Instance.new("TextLabel") h.Size = UDim2.new(1, 0, 0, 30) h.Position = UDim2.new(0, 0,
-                0, 15) h.BackgroundTransparency = 1 h.Text = "Suggestion Feedback" h.TextColor3 = UI.AccentCyan h.Font = UI.Font h.TextSize = 16 h.ZIndex = 11 h.Parent = d
+                0, 15) h.BackgroundTransparency = 1 h.Text = "Suggestion Feedback" h.TextColor3 = UI.AccentCyan h.Font = Enum.Font.GothamMedium h.TextSize = 16 h.ZIndex = 11 h.Parent = d
                 local i = Instance.new("TextLabel") i.Size = UDim2.new(1, - 30, 0, 110) i.Position = UDim2.new(0,
-                15, 0, 50) i.BackgroundTransparency = 1 i.Text = "Hello!\n\nThanks to your report, I was able to fix the cooldown of the parrying dagger.\n\nThank you for helping us improve!" i.TextColor3 = UI.TextSub i.Font = UI.Font i.TextSize = 12 i.TextWrapped = true i.TextXAlignment = Enum.TextXAlignment.Center i.TextYAlignment = Enum.TextYAlignment.Top i.ZIndex = 11 i.Parent = d
+                15, 0, 50) i.BackgroundTransparency = 1 i.Text = "Hello!\n\nThanks to your report, I was able to fix the cooldown of the parrying dagger.\n\nThank you for helping us improve!" i.TextColor3 = UI.TextSub i.Font = Enum.Font.GothamMedium i.TextSize = 12 i.TextWrapped = true i.TextXAlignment = Enum.TextXAlignment.Center i.TextYAlignment = Enum.TextYAlignment.Top i.ZIndex = 11 i.Parent = d
                 local j = Instance.new("TextButton") j.Size = UDim2.new(0, 120, 0, 30) j.Position = UDim2.new(0.5,
-                - 60, 1, - 45) j.BackgroundColor3 = UI.Elevated j.TextColor3 = UI.Muted j.Font = UI.Font j.TextSize = 13 j.Text = "Got it (5s)" j.Active = false j.AutoButtonColor = false j.ZIndex = 11 j.Parent = d;
+                - 60, 1, - 45) j.BackgroundColor3 = UI.Elevated j.TextColor3 = UI.Muted j.Font = Enum.Font.GothamMedium j.TextSize = 13 j.Text = "Got it (5s)" j.Active = false j.AutoButtonColor = false j.ZIndex = 11 j.Parent = d;
                 (Instance.new("UICorner", j)).CornerRadius = UDim.new(0, 8)
                 local k = Instance.new("UIStroke", j) k.Color = UI.Stroke
                 local function l() j.MouseEnter:Connect(function ()
@@ -20303,11 +20247,11 @@ return (function (...)
                 (Instance.new("UICorner", d)).CornerRadius = UDim.new(0, UI.Radius)
                 local g = Instance.new("UIStroke", d) g.Color = UI.AccentCyan g.Thickness = 1.2 g.Transparency = 0.35
                 local h = Instance.new("TextLabel") h.Size = UDim2.new(1, 0, 0, 30) h.Position = UDim2.new(0, 0,
-                0, 15) h.BackgroundTransparency = 1 h.Text = "Request Update" h.TextColor3 = UI.AccentCyan h.Font = UI.Font h.TextSize = 16 h.ZIndex = 11 h.Parent = d
+                0, 15) h.BackgroundTransparency = 1 h.Text = "Request Update" h.TextColor3 = UI.AccentCyan h.Font = Enum.Font.GothamMedium h.TextSize = 16 h.ZIndex = 11 h.Parent = d
                 local i = Instance.new("TextLabel") i.Size = UDim2.new(1, - 30, 0, 110) i.Position = UDim2.new(0,
-                15, 0, 50) i.BackgroundTransparency = 1 i.Text = "Hello MiguelPersonalDoctor!\n\nWe have taken your request into consideration for the UI resizing (Resize UI) done properly, with mobile support, etc.\n\nWe will work on this very soon! Thank you for the feedback!" i.TextColor3 = UI.TextSub i.Font = UI.Font i.TextSize = 12 i.TextWrapped = true i.TextXAlignment = Enum.TextXAlignment.Center i.TextYAlignment = Enum.TextYAlignment.Top i.ZIndex = 11 i.Parent = d
+                15, 0, 50) i.BackgroundTransparency = 1 i.Text = "Hello MiguelPersonalDoctor!\n\nWe have taken your request into consideration for the UI resizing (Resize UI) done properly, with mobile support, etc.\n\nWe will work on this very soon! Thank you for the feedback!" i.TextColor3 = UI.TextSub i.Font = Enum.Font.GothamMedium i.TextSize = 12 i.TextWrapped = true i.TextXAlignment = Enum.TextXAlignment.Center i.TextYAlignment = Enum.TextYAlignment.Top i.ZIndex = 11 i.Parent = d
                 local j = Instance.new("TextButton") j.Size = UDim2.new(0, 120, 0, 30) j.Position = UDim2.new(0.5,
-                - 60, 1, - 45) j.BackgroundColor3 = UI.Elevated j.TextColor3 = UI.Muted j.Font = UI.Font j.TextSize = 13 j.Text = "Got it (5s)" j.Active = false j.AutoButtonColor = false j.ZIndex = 11 j.Parent = d;
+                - 60, 1, - 45) j.BackgroundColor3 = UI.Elevated j.TextColor3 = UI.Muted j.Font = Enum.Font.GothamMedium j.TextSize = 13 j.Text = "Got it (5s)" j.Active = false j.AutoButtonColor = false j.ZIndex = 11 j.Parent = d;
                 (Instance.new("UICorner", j)).CornerRadius = UDim.new(0, 8)
                 local k = Instance.new("UIStroke", j) k.Color = UI.Stroke
                 local function l() j.MouseEnter:Connect(function ()
@@ -20371,46 +20315,45 @@ return (function (...)
                         c = false d = false g = false i = false
                     end
                     local function l()
-                        local c = Instance.new("Frame") c.Name = "AURORA_Loader" c.Size = UDim2.new(0, 484, 0, 232) c.Position = UDim2.new(0.5,
-                        0, 0.5, 0) c.AnchorPoint = Vector2.new(0.5, 0.5) c.BackgroundColor3 = Color3.fromRGB(12, 13,
-                        16) c.BackgroundTransparency = 1 c.BorderSizePixel = 0 c.ZIndex = 200 c.Parent = screenGui;
-                        (Instance.new("UICorner", c)).CornerRadius = UDim.new(0, 14)
+                        local c = Instance.new("Frame") c.Name = "AURORA_Loader" c.Size = UDim2.new(0, 460, 0, 208) c.Position = UDim2.new(0.5,
+                        0, 0.5, 0) c.AnchorPoint = Vector2.new(0.5, 0.5) c.BackgroundColor3 = Color3.fromRGB(10, 11,
+                        15) c.BackgroundTransparency = 1 c.BorderSizePixel = 0 c.ZIndex = 200 c.Parent = screenGui;
+                        (Instance.new("UICorner", c)).CornerRadius = UDim.new(0, UI.Radius)
                         local d = Instance.new("UIStroke", c) d.Color = UI.Stroke d.Thickness = 1 d.Transparency = 1
-                        local lglow = Instance.new("Frame") lglow.Size = UDim2.new(0, 180, 0, 180) lglow.Position = UDim2.new(0, 46, 0, 46) lglow.AnchorPoint = Vector2.new(0.5, 0.5) lglow.BackgroundColor3 = UI.Accent lglow.BackgroundTransparency = 0.92 lglow.BorderSizePixel = 0 lglow.ZIndex = 200 lglow.Parent = c;
-                        (Instance.new("UICorner", lglow)).CornerRadius = UDim.new(1, 0)
                         local lg = Instance.new("Frame") lg.Name = "LoaderLogo" lg.Size = UDim2.new(0, 44, 0, 44) lg.Position = UDim2.new(0,
                         24, 0, 24) lg.BackgroundColor3 = Color3.fromRGB(255, 255, 255) lg.BackgroundTransparency = 1 lg.BorderSizePixel = 0 lg.ZIndex = 202 lg.Parent = c;
                         (Instance.new("UICorner", lg)).CornerRadius = UDim.new(0, 12)
                         local lsg = Instance.new("UIStroke", lg) lsg.Color = UI.StrokeActive lsg.Thickness = 1 lsg.Transparency = 1
-                        local lgrad = Instance.new("UIGradient", lg) lgrad.Rotation = 45 lgrad.Color = ColorSequence.new(UI.Accent, UI.AccentCyan)
+                        local lgrad = Instance.new("UIGradient", lg) lgrad.Rotation = 45 lgrad.Color = ColorSequence.new(Color3.fromRGB(124,
+                        108, 255), Color3.fromRGB(56, 220, 255))
                         local lt = Instance.new("TextLabel") lt.Size = UDim2.new(1, 0, 1, 0) lt.BackgroundTransparency = 1 lt.Text = "A" lt.TextColor3 = Color3.fromRGB(255,
-                        255, 255) lt.Font = UI.FontBold lt.TextSize = 24 lt.TextTransparency = 1 lt.ZIndex = 203 lt.Parent = lg
+                        255, 255) lt.Font = Enum.Font.GothamBold lt.TextSize = 24 lt.TextTransparency = 1 lt.ZIndex = 203 lt.Parent = lg
                         local f = Instance.new("TextLabel") f.Size = UDim2.new(1, - 128, 0, 26) f.Position = UDim2.new(0,
                         82, 0, 25) f.BackgroundTransparency = 1 f.RichText = true f.Text = "<b>AURORA X</b>  <font color='#7b7e8c'><font size='12'>1.0</font></font>" f.TextColor3 = Color3.fromRGB(255,
-                        255, 255) f.Font = UI.Font f.TextSize = 21 f.TextXAlignment = Enum.TextXAlignment.Left f.TextTransparency = 1 f.ZIndex = 202 f.Parent = c
+                        255, 255) f.Font = Enum.Font.GothamMedium f.TextSize = 21 f.TextXAlignment = Enum.TextXAlignment.Left f.TextTransparency = 1 f.ZIndex = 202 f.Parent = c
                         local sub = Instance.new("TextLabel") sub.Size = UDim2.new(1, - 128, 0, 16) sub.Position = UDim2.new(0,
-                        82, 0, 53) sub.BackgroundTransparency = 1 sub.Text = "Violence District \226\128\162 Premium Build" sub.TextColor3 = UI.TextSub sub.Font = UI.Font sub.TextSize = 11 sub.TextXAlignment = Enum.TextXAlignment.Left sub.TextTransparency = 1 sub.ZIndex = 202 sub.Parent = c
+                        82, 0, 51) sub.BackgroundTransparency = 1 sub.Text = "Violence District \226\128\162 Premium Build" sub.TextColor3 = UI.TextSub sub.Font = Enum.Font.GothamMedium sub.TextSize = 11 sub.TextXAlignment = Enum.TextXAlignment.Left sub.TextTransparency = 1 sub.ZIndex = 202 sub.Parent = c
                         local g = Instance.new("TextLabel") g.Size = UDim2.new(1, - 130, 0, 18) g.Position = UDim2.new(0,
-                        24, 0, 124) g.BackgroundTransparency = 1 g.Text = "Initializing core systems..." g.TextColor3 = UI.TextSub g.Font = UI.Font g.TextSize = 11.5 g.TextXAlignment = Enum.TextXAlignment.Left g.TextTransparency = 1 g.ZIndex = 202 g.Parent = c
+                        24, 0, 112) g.BackgroundTransparency = 1 g.Text = "Initializing core systems..." g.TextColor3 = UI.TextSub g.Font = Enum.Font.GothamMedium g.TextSize = 11.5 g.TextXAlignment = Enum.TextXAlignment.Left g.TextTransparency = 1 g.ZIndex = 202 g.Parent = c
                         local h = Instance.new("TextLabel") h.Size = UDim2.new(0, 80, 0, 18) h.Position = UDim2.new(1,
-                        - 24, 0, 124) h.AnchorPoint = Vector2.new(1, 0) h.BackgroundTransparency = 1 h.Text = "0%" h.TextColor3 = UI.Accent h.Font = UI.FontBold h.TextSize = 12.5 h.TextXAlignment = Enum.TextXAlignment.Right h.TextTransparency = 1 h.ZIndex = 202 h.Parent = c
+                        - 24, 0, 112) h.AnchorPoint = Vector2.new(1, 0) h.BackgroundTransparency = 1 h.Text = "0%" h.TextColor3 = UI.Accent h.Font = Enum.Font.GothamBold h.TextSize = 12.5 h.TextXAlignment = Enum.TextXAlignment.Right h.TextTransparency = 1 h.ZIndex = 202 h.Parent = c
                         local i = Instance.new("Frame") i.Size = UDim2.new(1, - 48, 0, 6) i.Position = UDim2.new(0,
-                        24, 0, 158) i.BackgroundColor3 = UI.Elevated i.BackgroundTransparency = 0.55 i.BorderSizePixel = 0 i.ZIndex = 202 i.Parent = c;
+                        24, 0, 142) i.BackgroundColor3 = Color3.fromRGB(22, 24, 32) i.BackgroundTransparency = 1 i.BorderSizePixel = 0 i.ZIndex = 202 i.Parent = c;
                         (Instance.new("UICorner", i)).CornerRadius = UDim.new(1, 0)
                         local j = Instance.new("Frame") j.Size = UDim2.new(0, 0, 1, 0) j.BackgroundColor3 = Color3.fromRGB(255,
                         255, 255) j.BackgroundTransparency = 1 j.BorderSizePixel = 0 j.ZIndex = 203 j.Parent = i;
                         (Instance.new("UICorner", j)).CornerRadius = UDim.new(1, 0)
-                        local jg = Instance.new("UIGradient", j) jg.Rotation = 0 jg.Color = ColorSequence.new(UI.Accent, UI.AccentCyan)
+                        local jg = Instance.new("UIGradient", j) jg.Rotation = 0 jg.Color = ColorSequence.new(Color3.fromRGB(124,
+                        108, 255), Color3.fromRGB(56, 220, 255))
                         local k = Instance.new("TextLabel") k.Size = UDim2.new(1, - 48, 0, 16) k.Position = UDim2.new(0,
-                        24, 0, 182) k.BackgroundTransparency = 1 k.Text = "Violence District \226\128\162 Optimized for Delta X" k.TextColor3 = Color3.fromRGB(90,
-                        94, 110) k.Font = UI.Font k.TextSize = 10.5 k.TextXAlignment = Enum.TextXAlignment.Left k.TextTransparency = 1 k.ZIndex = 202 k.Parent = c
+                        24, 0, 168) k.BackgroundTransparency = 1 k.Text = "Violence District \226\128\162 Optimized for Delta X" k.TextColor3 = Color3.fromRGB(90,
+                        94, 110) k.Font = Enum.Font.GothamMedium k.TextSize = 10.5 k.TextXAlignment = Enum.TextXAlignment.Left k.TextTransparency = 1 k.ZIndex = 202 k.Parent = c
                         local l = Instance.new("Sound") l.Looped = true l.Parent = game:GetService("SoundService")
                         local function m(a, b)
                             local n = TweenInfo.new(b, Enum.EasingStyle.Quad, Enum.EasingDirection.Out);
                             (TweenService:Create(c, n, {["BackgroundTransparency"] = (a == 1) and 1 or 0.05})):Play();
                             (TweenService:Create(d, n, {["Transparency"] = a})):Play();
                             (TweenService:Create(lg, n, {["BackgroundTransparency"] = a})):Play();
-                            (TweenService:Create(lglow, n, {["BackgroundTransparency"] = math.min(a + 0.92, 1)})):Play();
                             (TweenService:Create(lsg, n, {["Transparency"] = a})):Play();
                             (TweenService:Create(lt, n, {["TextTransparency"] = a})):Play();
                             (TweenService:Create(f, n, {["TextTransparency"] = a})):Play();
@@ -20423,7 +20366,7 @@ return (function (...)
                         end
                         m(0, 0.4)
                         local n = { {["pct"] = 15, ["text"] = "Establishing secure environment..."}, {["pct"] = 35,
-                        ["text"] = "Loading AURORA X interface (Nova engine)..."};
+                        ["text"] = "Loading AURORA X modules..."};
                         {["pct"] = 55, ["text"] = "Mapping game memory offsets..."};
                         {["pct"] = 75, ["text"] = "Injecting renderer & ESP hooks..."}, {["pct"] = 90,
                         ["text"] = "Applying default settings..."};
@@ -22311,14 +22254,14 @@ return (function (...)
                     (Instance.new("UICorner", d)).CornerRadius = UDim.new(0, UI.CardRadius)
                     local f = Instance.new("UIStroke", d) f.Color = UI.Accent f.Thickness = 1.4 f.Transparency = 0.1
                     local g = Instance.new("TextLabel") g.Size = UDim2.new(1, - 14, 0, 24) g.Position = UDim2.new(0,
-                    7, 0, 7) g.BackgroundTransparency = 1 g.Text = "Hey daniilchik0508!" g.TextColor3 = UI.AccentCyan g.Font = UI.Font g.TextSize = 12.5 g.TextXAlignment = Enum.TextXAlignment.Left g.Parent = d
+                    7, 0, 7) g.BackgroundTransparency = 1 g.Text = "Hey daniilchik0508!" g.TextColor3 = UI.AccentCyan g.Font = Enum.Font.GothamMedium g.TextSize = 12.5 g.TextXAlignment = Enum.TextXAlignment.Left g.Parent = d
                     local h = Instance.new("Frame") h.Size = UDim2.new(1, - 14, 0, 1) h.Position = UDim2.new(0, 7,
                     0, 34) h.BackgroundColor3 = UI.StrokeDim h.BorderSizePixel = 0 h.Parent = d
                     local i = Instance.new("TextLabel") i.Size = UDim2.new(1, - 14, 0, 78) i.Position = UDim2.new(0,
-                    7, 0, 42) i.BackgroundTransparency = 1 i.Text = "Hi, i reviewed ur suggestion and i have fixed the moonwalk and cancelgen button, now script should load faster and also by many other reports i also fixed the movement on mobile executors." i.TextColor3 = UI.TextSub i.Font = UI.Font i.TextSize = 11 i.TextWrapped = true i.TextXAlignment = Enum.TextXAlignment.Left i.TextYAlignment = Enum.TextYAlignment.Top i.Parent = d
+                    7, 0, 42) i.BackgroundTransparency = 1 i.Text = "Hi, i reviewed ur suggestion and i have fixed the moonwalk and cancelgen button, now script should load faster and also by many other reports i also fixed the movement on mobile executors." i.TextColor3 = UI.TextSub i.Font = Enum.Font.GothamMedium i.TextSize = 11 i.TextWrapped = true i.TextXAlignment = Enum.TextXAlignment.Left i.TextYAlignment = Enum.TextYAlignment.Top i.Parent = d
                     local j = Instance.new("TextLabel")
                     local k = Instance.new("TextButton") k.Size = UDim2.new(0, 90, 0, 22) k.Position = UDim2.new(0.5,
-                    - 45, 1, - 28) k.BackgroundColor3 = UI.Elevated k.Text = "Got it! (5s)" k.TextColor3 = UI.Muted k.Font = UI.Font k.TextSize = 11 k.AutoButtonColor = false k.Active = false k.Parent = d;
+                    - 45, 1, - 28) k.BackgroundColor3 = UI.Elevated k.Text = "Got it! (5s)" k.TextColor3 = UI.Muted k.Font = Enum.Font.GothamMedium k.TextSize = 11 k.AutoButtonColor = false k.Active = false k.Parent = d;
                     (Instance.new("UICorner", k)).CornerRadius = UDim.new(0, 8)
                     local l = Instance.new("UIStroke", k) l.Color = UI.StrokeDim l.Thickness = 1
                     local n = 159;
@@ -22613,7 +22556,7 @@ return (function (...)
                 local h = Instance.new("UIStroke", f) h.Color = UI.StrokeDim h.Thickness = 0.8
                 local i = Instance.new("UIPadding", f) i.PaddingLeft = UDim.new(0, 8) i.PaddingRight = UDim.new(0,
                 8) i.PaddingTop = UDim.new(0, 4) i.PaddingBottom = UDim.new(0, 4)
-                local j = Instance.new("TextLabel", f) j.Name = "Label" j.Size = UDim2.new(0, 0, 0, 0) j.AutomaticSize = Enum.AutomaticSize.XY j.BackgroundTransparency = 1 j.RichText = true j.Font = UI.Font j.TextSize = m and
+                local j = Instance.new("TextLabel", f) j.Name = "Label" j.Size = UDim2.new(0, 0, 0, 0) j.AutomaticSize = Enum.AutomaticSize.XY j.BackgroundTransparency = 1 j.RichText = true j.Font = Enum.Font.GothamMedium j.TextSize = m and
                 11 or 12 j.TextColor3 = UI.Text j.ZIndex = 1001
                 return f, j
             end
