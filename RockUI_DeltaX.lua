@@ -1,17 +1,4 @@
 local uiFunc = function(ctx)
-    local function ElevateThread()
-        pcall(function()
-            if setthreadidentity then
-                setthreadidentity(8)
-            elseif syn and syn.set_thread_identity then
-                syn.set_thread_identity(8)
-            elseif setidentity then
-                setidentity(8)
-            end
-        end)
-    end
-    ElevateThread()
-
     local Window = ctx.Window
     local Config = ctx.Config
     local Nexara = ctx.Nexara
@@ -40,13 +27,8 @@ local uiFunc = function(ctx)
     local _IsPumpkinValidAndIntact = ctx.IsPumpkinValidAndIntact
     local _CrushedPumpkinsCache = ctx.CrushedPumpkinsCache or {}
     local _ActivePumpkinsList = ctx.ActivePumpkinsList or {}
-    local ScriptConnections = ctx.ScriptConnections or {}
+    local ScriptConnections = ctx.ScriptConnections
     local ScriptRunning = ctx.ScriptRunning
-    local IsRestoringConfig = false
-    local function IsScriptRunning()
-        if type(ctx.IsRunning) == "function" then return ctx.IsRunning() end
-        return ScriptRunning and (_G.Nexara_VD_Cleanup ~= nil)
-    end
     local cachedRosterRows = ctx.cachedRosterRows
     local TopKillerSkillText = ctx.TopKillerSkillText
     local ItemIcons = ctx.ItemIcons
@@ -70,24 +52,20 @@ local uiFunc = function(ctx)
     local _CollectionService = game:GetService("CollectionService")
     local LocalPlayer = Players.LocalPlayer
     local Camera = Workspace.CurrentCamera
-    table.insert(ScriptConnections, Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
-        Camera = Workspace.CurrentCamera or Camera
-    end))
 
 local origCreateTab = Window.CreateTab
 function Window:CreateTab(tabName, tabIcon)
-    ElevateThread()
     local TabObj = origCreateTab(self, tabName, tabIcon)
     local al = TabObj.ActiveLine or (TabObj.Button and TabObj.Button:FindFirstChild("ActiveLine"))
     if al then
         al.AnchorPoint = Vector2.new(0.5, 1)
         al.Position = UDim2.new(0.5, 0, 1, 0)
-        table.insert(ScriptConnections, al:GetPropertyChangedSignal("Position"):Connect(function()
+        al:GetPropertyChangedSignal("Position"):Connect(function()
             if al.Position ~= UDim2.new(0.5, 0, 1, 0) then
                 al.AnchorPoint = Vector2.new(0.5, 1)
                 al.Position = UDim2.new(0.5, 0, 1, 0)
             end
-        end))
+        end)
     end
     local ForceSaveCurrentConfig
     local origSelect = TabObj.Select
@@ -596,9 +574,8 @@ QuickBtn(QuickCard, 66, "Unload Script", "Unload", function()
 end, true)
 
 task.spawn(function()
-    while IsScriptRunning() do
+    while ScriptRunning do
         task.wait(1)
-        if not IsScriptRunning() then break end
         pcall(function()
             if pingLabel and pingLabel.Parent then pingLabel.Text = math.floor(LocalPlayer:GetNetworkPing() * 1000) .. " ms" end
             if statRole and statRole.Parent then statRole.Text = IsInLobby() and "Lobby" or "In Match" end
@@ -668,16 +645,6 @@ colV2.Frame.Size = UDim2.new(0.5, -4, 1, 0)
 colV1.Frame.Visible = true
 colV2.Frame.Visible = true
 
-local function ensureMasterToggle(flagName, cfgKey)
-    if not IsRestoringConfig and not Config[cfgKey] then
-        Config[cfgKey] = true
-        local f = Window and Window.ConfigFlags and Window.ConfigFlags[flagName]
-        if f and f.Set and f.State ~= true then
-            f:Set(true, true)
-        end
-    end
-end
-
 local secSurv1 = colV1:CreateSection("Survivor ESP & Boxes")
 secSurv1:AddToggle({ Name = "Enable Survivor ESP", Default = false, Callback = function(v)
     Config.ESP_SurvivorEnabled = v
@@ -688,7 +655,6 @@ secSurv1:AddToggle({
     Color = Config.Color_SurvivorBox,
     Callback = function(v, col)
         Config.ESP_SurvivorBoxes = v
-        if v then ensureMasterToggle("Enable Survivor ESP", "ESP_SurvivorEnabled") end
         if col then Config.Color_SurvivorBox = col end
     end
 })
@@ -698,7 +664,6 @@ secSurv1:AddToggle({
     Color = Config.Color_SurvivorSkeleton,
     Callback = function(v, col)
         Config.ESP_SurvivorSkeleton = v
-        if v then ensureMasterToggle("Enable Survivor ESP", "ESP_SurvivorEnabled") end
         if col then Config.Color_SurvivorSkeleton = col end
     end
 })
@@ -708,7 +673,6 @@ secSurv1:AddToggle({
     Color = Config.Color_SurvivorChams,
     Callback = function(v, col)
         Config.ESP_SurvivorChams = v
-        if v then ensureMasterToggle("Enable Survivor ESP", "ESP_SurvivorEnabled") end
         if col then Config.Color_SurvivorChams = col end
     end
 })
@@ -718,7 +682,6 @@ secSurv1:AddToggle({
     Color = Config.Color_SurvivorNames,
     Callback = function(v, col)
         Config.ESP_SurvivorNames = v
-        if v then ensureMasterToggle("Enable Survivor ESP", "ESP_SurvivorEnabled") end
         if col then Config.Color_SurvivorNames = col end
     end
 })
@@ -726,11 +689,9 @@ secSurv1:AddToggle({
 local secSurv2 = colV2:CreateSection("Survivor Status & Items")
 secSurv2:AddToggle({ Name = "Survivor Status", Default = false, Callback = function(v)
     Config.ESP_SurvivorStatus = v
-    if v then ensureMasterToggle("Enable Survivor ESP", "ESP_SurvivorEnabled") end
 end })
 secSurv2:AddToggle({ Name = "Survivor Items & Cooldowns", Default = false, Callback = function(v)
     Config.ESP_SurvivorSkills = v
-    if v then ensureMasterToggle("Enable Survivor ESP", "ESP_SurvivorEnabled") end
 end })
 secSurv2:AddToggle({ Name = "Flashlight Blind Progress", Default = false, Callback = function(v)
     Config.BlindProgressEnabled = v
@@ -756,21 +717,17 @@ secSurv2:AddToggle({
 local secSurvCam = colV1:CreateSection("Camera")
 secSurvCam:AddToggle({ Name = "Enable Custom FOV", Default = false, Callback = function(v)
     Config.CustomFOVEnabled = v
-    local cam = Workspace.CurrentCamera or Camera
-    if cam then
-        if not v then
-            cam.FieldOfView = 70
-        else
-            cam.FieldOfView = tonumber(Config.FOV) or 80
-        end
+    if not v then
+        Camera.FieldOfView = 70
+    else
+        Camera.FieldOfView = Config.FOV
     end
 end })
 
 secSurvCam:AddSlider({ Name = "Field of View (FOV)", Min = 70, Max = 120, Default = 80, Callback = function(v)
     Config.FOV = v
     if Config.CustomFOVEnabled then
-        local cam = Workspace.CurrentCamera or Camera
-        if cam then cam.FieldOfView = v end
+        Camera.FieldOfView = v
     end
 end })
 
@@ -799,7 +756,6 @@ secKiller1:AddToggle({
     Color = Config.Color_KillerSkeleton,
     Callback = function(v, col)
         Config.ESP_KillerSkeleton = v
-        if v then ensureMasterToggle("Enable Killer ESP", "ESP_KillerEnabled") end
         if col then Config.Color_KillerSkeleton = col end
     end
 })
@@ -815,7 +771,7 @@ secKiller1:AddToggle({
     Color = Config.Color_KillerChams,
     Callback = function(v, col)
         Config.ESP_KillerChams = v
-        if v then ensureMasterToggle("Enable Killer ESP", "ESP_KillerEnabled") end
+        if v then Config.ESP_KillerEnabled = true end
         if col then Config.Color_KillerChams = col end
     end
 })
@@ -825,7 +781,7 @@ secKiller1:AddToggle({
     Color = Config.Color_KillerNames,
     Callback = function(v, col)
         Config.ESP_KillerNames = v
-        if v then ensureMasterToggle("Enable Killer ESP", "ESP_KillerEnabled") end
+        if v then Config.ESP_KillerEnabled = true end
         if col then Config.Color_KillerNames = col end
     end
 })
@@ -875,10 +831,7 @@ secObj1:AddToggle({
         if col then Config.Color_Generators = col end
     end
 })
-secObj1:AddToggle({ Name = "Generator Name", Default = false, Callback = function(v)
-    Config.ESP_GenName = v
-    if v then ensureMasterToggle("Generator ESP", "ESP_Generators") end
-end })
+secObj1:AddToggle({ Name = "Generator Name", Default = false, Callback = function(v) Config.ESP_GenName = v end })
 secObj1:AddToggle({
     Name = "Generator Chams",
     Default = false,
@@ -896,10 +849,7 @@ secObj1:AddToggle({
         end
     end
 })
-secObj1:AddToggle({ Name = "Generator Progress %", Default = false, Callback = function(v)
-    Config.ESP_GenProgress = v
-    if v then ensureMasterToggle("Generator ESP", "ESP_Generators") end
-end })
+secObj1:AddToggle({ Name = "Generator Progress %", Default = false, Callback = function(v) Config.ESP_GenProgress = v end })
 secObj1:AddToggle({
     Name = "Exit Gates ESP",
     Default = false,
@@ -1121,11 +1071,11 @@ local function playVisualsEntrance()
     }):Play()
 end
 
-table.insert(ScriptConnections, TabVisuals.View:GetPropertyChangedSignal("Visible"):Connect(function()
+TabVisuals.View:GetPropertyChangedSignal("Visible"):Connect(function()
     if TabVisuals.View.Visible then
         playVisualsEntrance()
     end
-end))
+end)
 end
 
 do
@@ -1385,7 +1335,6 @@ pcall(function()
                     if Window.OnSilentAutoSave then Window.OnSilentAutoSave() end
                 end
             end)
-            table.insert(ScriptConnections, conn)
         end)
 
         table.insert(ScriptConnections, UserInputService.InputBegan:Connect(function(input, gp)
@@ -1768,11 +1717,11 @@ local function playLegitEntrance()
     }):Play()
 end
 
-table.insert(ScriptConnections, TabLegit.View:GetPropertyChangedSignal("Visible"):Connect(function()
+TabLegit.View:GetPropertyChangedSignal("Visible"):Connect(function()
     if TabLegit.View.Visible then
         playLegitEntrance()
     end
-end))
+end)
 end
 
 do
@@ -2254,8 +2203,7 @@ do
     local function GetNearestPumpkinEntry()
         local list = ScanActivePumpkins(true)
         local myRoot = GetRoot(LocalPlayer)
-        local cam = Workspace.CurrentCamera or Camera
-        local myPos = (myRoot and myRoot.Position) or (cam and cam.CFrame.Position) or Vector3.zero
+        local myPos = myRoot and myRoot.Position or Camera.CFrame.Position
         local best, bestDist = nil, math.huge
         for _, entry in ipairs(list) do
             if entry.Part and entry.Part.Parent then
@@ -2269,40 +2217,29 @@ do
         return best, bestDist
     end
 
-    local function UpdatePumpkinStatusCard()
-        if IsInLobby() then
-            if evCountLbl then evCountLbl.Text = "Active Pumpkins in Map: 0 (In Lobby)" end
-            if evNearLbl then evNearLbl.Text = "Nearest Pumpkin: Waiting for Match" end
-            return
-        end
-
-        local list = ScanActivePumpkins(false)
-        local best, bestDist = GetNearestPumpkinEntry()
-        if evCountLbl then
-            evCountLbl.Text = string.format("Active Pumpkins in Map: %d", #list)
-        end
-        if evNearLbl then
-            if best and bestDist < math.huge then
-                evNearLbl.Text = string.format("Nearest Pumpkin: %dm away", math.floor(bestDist))
-            else
-                evNearLbl.Text = "Nearest Pumpkin: None"
-            end
-        end
-    end
-
-    if TabEvent.Button then
-        TabEvent.Button.MouseButton1Click:Connect(function()
-            task.defer(function() pcall(UpdatePumpkinStatusCard) end)
-        end)
-    end
-
     task.spawn(function()
-        while IsScriptRunning() do
+        while ScriptRunning do
             task.wait(0.5)
-            if not IsScriptRunning() then break end
-            if Window and Window.Visible and Window.ActiveTab == TabEvent then
-                pcall(UpdatePumpkinStatusCard)
-            end
+            pcall(function()
+                if IsInLobby() then
+                    if evCountLbl then evCountLbl.Text = "Active Pumpkins in Map: 0 (In Lobby)" end
+                    if evNearLbl then evNearLbl.Text = "Nearest Pumpkin: Waiting for Match" end
+                    return
+                end
+
+                local list = ScanActivePumpkins(false)
+                local best, bestDist = GetNearestPumpkinEntry()
+                if evCountLbl then
+                    evCountLbl.Text = string.format("Active Pumpkins in Map: %d", #list)
+                end
+                if evNearLbl then
+                    if best and bestDist < math.huge then
+                        evNearLbl.Text = string.format("Nearest Pumpkin: %dm away", math.floor(bestDist))
+                    else
+                        evNearLbl.Text = "Nearest Pumpkin: None"
+                    end
+                end
+            end)
         end
     end)
 end
@@ -3102,9 +3039,8 @@ TabPlayerlist.Button.MouseButton1Click:Connect(function()
 end)
 
 task.spawn(function()
-    while IsScriptRunning() do
+    while ScriptRunning do
         task.wait(1.5)
-        if not IsScriptRunning() then break end
         if Window.Visible and Window.ActiveTab == TabPlayerlist then
             pcall(function() UpdateRoster() end)
         end
@@ -3112,9 +3048,7 @@ task.spawn(function()
 end)
 end
 
-IsRestoringConfig = false
-local SynchronizeConfigState
-local SettingsProfileStatusLabel = nil
+local IsRestoringConfig = false
 local function WrapConfigFlagsForAutoLoad()
     if not Window or not Window.ConfigFlags then return end
     for flag, item in pairs(Window.ConfigFlags) do
@@ -3133,7 +3067,7 @@ local function WrapConfigFlagsForAutoLoad()
                     pcall(function()
                         rawSet(selfItem, val, false)
                     end)
-                    if flag ~= "SelectedConfigName" and Window.OnSilentAutoSave then
+                    if Window.OnSilentAutoSave then
                         pcall(Window.OnSilentAutoSave)
                     end
                 end
@@ -3204,53 +3138,6 @@ pcall(function()
 end)
 
 local SettingsTabObj = Window:CreateSettingsTab({ ConfigDirectory = ConfigDirName, DefaultTheme = (InitialSavedConfig and InitialSavedConfig["ThemePreset"]) or "NexaraTheme" })
-
-pcall(function()
-    local silentSavePending = false
-    Window.OnSilentAutoSave = function()
-        if IsRestoringConfig then return end
-        if Window.ConfigValues and Window.ConfigValues["ConfigAutoSaveEnabled"] == false then return end
-        if silentSavePending then return end
-        silentSavePending = true
-        task.delay(0.4, function()
-            silentSavePending = false
-            if not IsRestoringConfig and (not Window.ConfigValues or Window.ConfigValues["ConfigAutoSaveEnabled"] ~= false) then
-                if ForceSaveCurrentConfig then ForceSaveCurrentConfig() end
-            end
-        end)
-    end
-    local col2Frame = SettingsTabObj and SettingsTabObj.Col2 and SettingsTabObj.Col2.Frame
-    local secCfg = col2Frame and col2Frame:FindFirstChild("Section_Configs", true)
-    if secCfg then
-        for _, desc in ipairs(secCfg:GetDescendants()) do
-            if desc:IsA("TextLabel") and type(desc.Text) == "string" and desc.Text:find("^loaded:") then
-                SettingsProfileStatusLabel = desc
-                local function syncLoadedName()
-                    local loadedName = desc.Text:match("^loaded:%s*(.-)%s*|")
-                    if loadedName and loadedName ~= "" then
-                        ActiveConfigProfile = loadedName
-                    end
-                end
-                syncLoadedName()
-                table.insert(ScriptConnections, desc:GetPropertyChangedSignal("Text"):Connect(syncLoadedName))
-            elseif desc:IsA("TextButton") and desc.Text == "Load" then
-                desc.MouseButton1Click:Connect(function()
-                    task.delay(0.05, function()
-                        if SettingsProfileStatusLabel and SettingsProfileStatusLabel.Parent then
-                            local loadedName = SettingsProfileStatusLabel.Text:match("^loaded:%s*(.-)%s*|")
-                            if loadedName and loadedName ~= "" then
-                                ActiveConfigProfile = loadedName
-                            end
-                        end
-                        if SynchronizeConfigState then
-                            SynchronizeConfigState()
-                        end
-                    end)
-                end)
-            end
-        end
-    end
-end)
 
 pcall(function()
     if SettingsTabObj and SettingsTabObj.Col2 then
@@ -3799,7 +3686,7 @@ pcall(function()
         end
 
         if Window.MainFrame then
-            table.insert(ScriptConnections, Window.MainFrame:GetPropertyChangedSignal("Visible"):Connect(UpdateCircleVisual))
+            Window.MainFrame:GetPropertyChangedSignal("Visible"):Connect(UpdateCircleVisual)
         end
 
         -- Smooth Touch & Mouse Dragging + Tap Click Handling
@@ -3878,14 +3765,14 @@ pcall(function()
         end)
 
         if Window.Gui then
-            table.insert(ScriptConnections, Window.Gui.AncestryChanged:Connect(function(_, parent)
+            Window.Gui.AncestryChanged:Connect(function(_, parent)
                 if not parent then
                     StopDragging()
                     if circleBtn and circleBtn.Parent then
                         pcall(function() circleBtn:Destroy() end)
                     end
                 end
-            end))
+            end)
         end
 
         -- Row inside Menu section
@@ -4119,21 +4006,13 @@ ForceSaveCurrentConfig = function()
     if IsRestoringConfig then return end
     pcall(function()
         if not writefile or not Window or not Window.ConfigValues then return end
-        if Window.ConfigValues["ConfigAutoSaveEnabled"] == false then return end
         local hs = game:GetService("HttpService")
-        if SettingsProfileStatusLabel and SettingsProfileStatusLabel.Parent then
-            local loadedName = SettingsProfileStatusLabel.Text:match("^loaded:%s*(.-)%s*|")
-            if loadedName and loadedName ~= "" then
-                ActiveConfigProfile = loadedName
-            end
-        end
-        local prof = ActiveConfigProfile or "Default"
+        local prof = Window.ConfigValues["SelectedConfigName"] or ActiveConfigProfile or "Default"
         if prof == "" then prof = "Default" end
         local data = {}
         for k, v in pairs(Window.ConfigValues) do
             data[k] = v
         end
-        data["SelectedConfigName"] = prof
         if Window.ToggleKey and Window.ToggleKey.Name then
             data["_ToggleKey"] = Window.ToggleKey.Name
         end
@@ -5122,7 +5001,7 @@ do
     end
 end
 
-SynchronizeConfigState = function()
+local function SynchronizeConfigState()
     local cv = Window and Window.ConfigValues
     if not cv then return end
 
@@ -5134,9 +5013,6 @@ SynchronizeConfigState = function()
 
     if cv["Thickness"] ~= nil then
         Config.KillerSkeletonThickness = tonumber(cv["Thickness"]) or Config.KillerSkeletonThickness
-        for _, esp in pairs(ESP_Objects) do
-            for _, l in pairs(esp.Skeleton) do l.Thickness = Config.KillerSkeletonThickness end
-        end
     elseif cv["Skeleton Line Width"] ~= nil then
         Config.KillerSkeletonThickness = tonumber(cv["Skeleton Line Width"]) or Config.KillerSkeletonThickness
         for _, esp in pairs(ESP_Objects) do
@@ -5168,20 +5044,14 @@ SynchronizeConfigState = function()
     if cv["Field of View (FOV)"] ~= nil then
         Config.FOV = tonumber(cv["Field of View (FOV)"]) or Config.FOV
         if Config.CustomFOVEnabled then
-            local cam = Workspace.CurrentCamera or Camera
-            if cam then cam.FieldOfView = tonumber(Config.FOV) or 80 end
+            Camera.FieldOfView = Config.FOV
         end
     end
 
     if cv["Enable Custom FOV"] ~= nil then
         Config.CustomFOVEnabled = (cv["Enable Custom FOV"] == true)
-        local cam = Workspace.CurrentCamera or Camera
-        if cam then
-            if Config.CustomFOVEnabled then
-                cam.FieldOfView = tonumber(Config.FOV) or 80
-            else
-                cam.FieldOfView = 70
-            end
+        if Config.CustomFOVEnabled then
+            Camera.FieldOfView = Config.FOV
         end
     end
     if cv["Fullbright (Clear Vision)"] ~= nil then
@@ -5249,12 +5119,11 @@ SynchronizeConfigState = function()
     end
     if cv["Laser Tracer"] ~= nil then Config.Tof_Laser = (cv["Laser Tracer"] == true) end
     Config.Tof_TargetMode = "Auto (Killer)" 
-    if Config.Tof_SilentAim or not Config.Tof_Aimbot then
+    if cv["Show FOV Circle"] ~= nil then Config.Tof_ShowFOV = (cv["Show FOV Circle"] == true) end
+    if Config.Tof_SilentAim then
         Config.Tof_ShowFOV = false
-    elseif cv["Show FOV Circle"] ~= nil then
-        Config.Tof_ShowFOV = (cv["Show FOV Circle"] == true)
     else
-        Config.Tof_ShowFOV = true
+        Config.Tof_ShowFOV = (Config.Tof_Aimbot == true)
     end
     if TofCombat.SyncFovWithAimbot then
         TofCombat.SyncFovWithAimbot("Init")
@@ -5309,11 +5178,11 @@ SynchronizeConfigState = function()
     if cv["Stick Skeleton"] ~= nil then Config.ESP_KillerSkeleton = (cv["Stick Skeleton"] == true) end
     if cv["Killer Chams"] ~= nil then
         Config.ESP_KillerChams = (cv["Killer Chams"] == true)
-        if Config.ESP_KillerChams and cv["Enable Killer ESP"] == nil then Config.ESP_KillerEnabled = true end
+        if Config.ESP_KillerChams then Config.ESP_KillerEnabled = true end
     end
     if cv["Killer Name & Distance"] ~= nil then
         Config.ESP_KillerNames = (cv["Killer Name & Distance"] == true)
-        if Config.ESP_KillerNames and cv["Enable Killer ESP"] == nil then Config.ESP_KillerEnabled = true end
+        if Config.ESP_KillerNames then Config.ESP_KillerEnabled = true end
     end
     if cv["Killer Skills, Charges & CD"] ~= nil then Config.ESP_KillerSkills = (cv["Killer Skills, Charges & CD"] == true) end
     if cv["The Masked: Mask Alert"] ~= nil then Config.Alert_MaskChange = (cv["The Masked: Mask Alert"] == true) end
@@ -5324,11 +5193,6 @@ SynchronizeConfigState = function()
     if cv["Survivor Names & Distance"] ~= nil then Config.ESP_SurvivorNames = (cv["Survivor Names & Distance"] == true) end
     if cv["Survivor Status"] ~= nil then Config.ESP_SurvivorStatus = (cv["Survivor Status"] == true) elseif cv["Survivor Status (Knock/Hook)"] ~= nil then Config.ESP_SurvivorStatus = (cv["Survivor Status (Knock/Hook)"] == true) end
     if cv["Survivor Items & Cooldowns"] ~= nil then Config.ESP_SurvivorSkills = (cv["Survivor Items & Cooldowns"] == true) end
-    if cv["Flashlight Blind Progress"] ~= nil then Config.BlindProgressEnabled = (cv["Flashlight Blind Progress"] == true) end
-    if cv["Always Fast Vault"] ~= nil then
-        Config.AlwaysFastVault = (cv["Always Fast Vault"] == true)
-        _G.__Nexara_AlwaysFastVault = Config.AlwaysFastVault
-    end
     if cv["Zombie ESP"] ~= nil then Config.ESP_Zombies = (cv["Zombie ESP"] == true) end
     if cv["Generator ESP"] ~= nil then Config.ESP_Generators = (cv["Generator ESP"] == true) end
     if cv["Generator Name"] ~= nil then Config.ESP_GenName = (cv["Generator Name"] == true) end
@@ -5404,9 +5268,7 @@ SynchronizeConfigState = function()
         end
     end)
     IsRestoringConfig = false
-    if cv["ConfigAutoSaveEnabled"] ~= false then
-        ForceSaveCurrentConfig()
-    end
+    ForceSaveCurrentConfig()
 end
 
 task.defer(function()
